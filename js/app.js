@@ -45,7 +45,7 @@ const SCREENS = [
     id: 'quick-settings',
     label: 'Cài đặt nhanh',
     tag: 'Nền trắng rõ nét',
-    src: './assets/previews/quick-settings.png',
+    src: './assets/previews/quick-settings.jpg',
     caption:
       'Vuốt từ mép trên xuống: 7 nút bật/tắt đặc có nhãn rõ ràng cùng 2 thanh Độ sáng & Độ ấm dạng viên thuốc.',
   },
