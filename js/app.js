@@ -9,7 +9,7 @@ const SCREENS = [
     label: 'Trang chủ giá sách',
     tag: 'Giá sách gỗ',
     src: './assets/previews/home-2.jpg',
-    caption: 'Sách đang đọc dựng gáy trên kệ gỗ, cao thấp khác nhau, có chậu cây và chú mèo đen ngủ.',
+    caption: 'Sách đang đọc dựng gáy trên kệ gỗ, cạnh chậu cây và một chú mèo đen đang ngủ.',
   },
   {
     id: 'home-desk',
@@ -21,77 +21,77 @@ const SCREENS = [
   {
     id: 'home-classic',
     label: 'Trang chủ cổ điển',
-    tag: 'Gọn và rõ',
+    tag: 'Cổ điển',
     src: './assets/previews/home-1.jpg',
-    caption: 'Bìa sách đang đọc, tiến độ và lối tắt tới thư viện, trò chơi, tiện ích trên một màn hình.',
+    caption: 'Bìa sách đang đọc và phần trăm đã đọc ở trên, lối tắt tới thư viện, trò chơi, tiện ích ở dưới.',
   },
   {
     id: 'reader-paper',
     label: 'Trang đọc mép giấy',
-    tag: 'S31 Reader',
+    tag: 'Trang đọc',
     src: './assets/previews/reader-paper.jpg',
     caption:
-      'Khung mép sách với góc gấp phải; chương & tiến độ ở đáy, giờ/ngày/tên/pin tách gọn gàng.',
+      'Viền như mép sách giấy, góc gấp bên phải; tên chương và phần trăm đã đọc ở đáy trang.',
   },
   {
     id: 'reader-tools',
     label: 'Công cụ đọc',
-    tag: 'Không đổi phân trang',
+    tag: 'Menu không xô chữ',
     src: './assets/previews/reader-tools.jpg',
     caption:
-      'Bật/tắt thanh công cụ và tiêu đề ngay trên trang đọc mà không làm xê dịch dòng chữ hay nhảy trang.',
+      'Mở thanh công cụ và tiêu đề ngay trên trang, chữ vẫn đứng yên, không nhảy trang.',
   },
   {
     id: 'quick-settings',
     label: 'Cài đặt nhanh',
-    tag: 'Nền trắng rõ nét',
+    tag: 'Vuốt từ mép trên',
     src: './assets/previews/quick-settings.jpg',
     caption:
-      'Vuốt từ mép trên xuống: 7 nút bật/tắt đặc có nhãn rõ ràng cùng 2 thanh Độ sáng & Độ ấm dạng viên thuốc.',
+      'Bảy nút bật tắt Wi-Fi, Bluetooth, đèn nền, rung, khoá chạm, chế độ tối, làm mới; hai thanh chỉnh độ sáng và độ ấm.',
   },
   {
     id: 'pomodoro',
     label: 'Hẹn giờ',
     tag: 'Pomodoro',
     src: './assets/previews/pomodoro.jpg',
-    caption: 'Vòng đếm ngược với số phút cỡ lớn; 25/5, 50/10 hoặc tự đặt, đếm số phiên tập trung trong ngày.',
+    caption: 'Vòng đếm ngược với số phút thật to. Chọn 25/5, 50/10 hoặc tự đặt; máy đếm số phiên trong ngày.',
   },
   {
     id: 'id-card',
     label: 'Thẻ ID',
     tag: 'Thẻ nhân viên',
     src: './assets/previews/id-card.jpg',
-    caption: 'Thẻ nhân viên hoặc sinh viên có ảnh đại diện và mã vạch; mặt sau là mã QR danh thiếp.',
+    caption: 'Thẻ nhân viên hoặc sinh viên có ảnh và mã vạch; mặt sau là mã QR để người khác lưu danh bạ.',
   },
   {
     id: 'nameplate',
     label: 'Bảng tên',
     tag: 'Biển để bàn',
     src: './assets/previews/bang-ten.jpg',
-    caption: 'Biển Đang họp, Đi vắng, Không làm phiền hoặc tên để bàn; ngang, dọc và bốn kiểu khung.',
+    caption: 'Tên để bàn hoặc biển Đang họp, Đi vắng, Không làm phiền; xoay ngang dọc, bốn kiểu khung.',
   },
   {
     id: 'weather',
     label: 'Thời tiết',
     tag: 'Open-Meteo',
     src: './assets/previews/thoi-tiet.jpg',
-    caption: 'Nhiệt độ theo giờ và dự báo 7 ngày, độ ẩm, gió, chỉ số UV, không cần khoá API.',
+    caption: 'Nhiệt độ theo giờ, dự báo 7 ngày, độ ẩm, gió và chỉ số UV. Không cần đăng ký tài khoản.',
   },
   {
     id: 'game-caro',
     label: 'Cờ Caro 15×15',
-    tag: 'Trò chơi giấy',
+    tag: 'Đấu máy hoặc 2 người',
     src: './assets/previews/game-caro.jpg',
     caption:
-      'Đấu với máy hoặc 2 người trên cùng máy, hoàn tác dễ dàng, tự động lưu ván trên thẻ nhớ TF.',
+      'Bàn 15×15, chơi với máy hoặc hai người chung một máy. Đi nhầm thì hoàn tác, ván dở tự lưu.',
   },
   {
     id: 'game-nonogram',
     label: 'Nonogram 10×10',
-    tag: 'Suy luận thuần',
+    tag: 'Giải bằng suy luận',
     src: './assets/previews/game-nonogram.jpg',
     caption:
-      'Bảng 5×5 / 8×8 / 10×10 sinh đề đối xứng giải được hoàn toàn bằng suy luận, gạch số khi khớp cụm.',
+      'Bảng 5×5, 8×8 hoặc 10×10. Đề nào cũng giải được bằng suy luận, không phải đoán.',
   },
   {
     id: 'game-sea-battle',
@@ -99,15 +99,15 @@ const SCREENS = [
     tag: 'Bắn tàu',
     src: './assets/previews/game-sea-battle.jpg',
     caption:
-      'Xếp hạm đội tự do hoặc ngẫu nhiên, chuyển nhanh giữa bản đồ đối thủ và hạm đội của mình.',
+      'Tự xếp hạm đội hoặc để máy xếp ngẫu nhiên, rồi thay phiên bắn với máy.',
   },
   {
     id: 'web-transfer',
     label: 'Web truyền sách',
-    tag: '2–3 cột thư mục',
+    tag: 'Qua Wi-Fi',
     src: './assets/previews/web-transfer.jpg',
     caption:
-      'Duyệt thẻ nhớ TF qua Wi-Fi dạng thẻ thư mục trực quan trên điện thoại, hỗ trợ Đổi tên / Sao chép / Xóa.',
+      'Mở thẻ nhớ của máy ngay trên điện thoại để chép sách, đổi tên, sao chép, xoá.',
   },
 ];
 
@@ -240,15 +240,15 @@ function setupGallery() {
 const HOME_STYLES = {
   classic: {
     title: 'Cổ điển',
-    text: 'Bìa sách đang đọc nằm trên cùng, bên dưới là các lối tắt tới thư viện, trò chơi và tiện ích. Gọn, rõ, đọc ngay.',
+    text: 'Bìa cuốn đang đọc nằm trên cùng, bấm vào là đọc tiếp. Bên dưới là lối tắt tới thư viện, trò chơi và tiện ích.',
   },
   shelf: {
     title: 'Giá sách gỗ',
-    text: 'Sách đang đọc dựng thành gáy trên kệ gỗ, mỗi cuốn một chiều cao, tên sách in dọc gáy. Trên kệ có chậu cây và chú mèo đen đang ngủ.',
+    text: 'Những cuốn đang đọc dựng gáy trên kệ gỗ, cuốn cao cuốn thấp, tên sách in dọc gáy. Góc kệ có chậu cây và một chú mèo đen nằm ngủ.',
   },
   desk: {
     title: 'Bàn đọc',
-    text: 'Cuốn sách đang đọc mở trên bàn, bìa một bên và tiến độ một bên, cạnh tách cà phê, cuốn sổ và chú mèo mướp cuộn tròn ngủ.',
+    text: 'Cuốn đang đọc mở trên bàn, một trang là bìa, trang kia là phần đã đọc. Bên cạnh có tách cà phê, cuốn sổ và chú mèo mướp ngủ cuộn tròn.',
   },
 };
 

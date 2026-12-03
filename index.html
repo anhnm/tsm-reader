@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0e0d0c">
   <meta
     name="description"
-    content="TSM Reader — firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), xây dựng trên nền KiikoRead. Trang đọc mép giấy, ba kiểu trang chủ, chín trò chơi, cài thẳng từ trình duyệt qua Web USB."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB và TXT, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261203g">
+  <link rel="stylesheet" href="./css/styles.css?v=20261203h">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261203g"></script>
+  <script type="module" src="./js/app.js?v=20261203h"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -51,11 +51,12 @@
       <div class="hero-text" data-rise>
         <h1>Sách tiếng Việt trên màn mực</h1>
         <p class="hero-lead">
-          Firmware miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: trang đọc mép giấy, ba kiểu trang
-          chủ, chín trò chơi và một chú thỏ để nuôi. Cài thẳng từ trình duyệt, không cần phần mềm.
+          Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus. Máy đọc EPUB, nhận
+          sách qua Wi-Fi, có cờ caro, sudoku và một chú thỏ để nuôi. Cài lần đầu bằng cáp USB ngay
+          trên trình duyệt, các bản sau máy tự tải qua Wi-Fi.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">Cài qua Web USB</a>
+          <a class="btn btn-primary" href="#install">Cài đặt</a>
           <a class="text-link" href="#games">Xem trò chơi</a>
         </div>
         <dl class="hero-facts" aria-live="polite">
@@ -64,7 +65,7 @@
           <div><dt>Máy</dt><dd>Metalio 4 Plus · ESP32-S31</dd></div>
         </dl>
         <div class="hero-try">
-          <p class="hero-try-label">Bấm để xem thử từng màn:</p>
+          <p class="hero-try-label">Chọn một màn để xem trên máy:</p>
           <div id="screen-tabs" class="screen-tabs" role="group" aria-label="Chọn màn hình để xem trên máy"></div>
         </div>
       </div>
@@ -87,9 +88,9 @@
           </button>
         </div>
         <div class="stage-caption" aria-live="polite">
-          <strong id="device-screen-tag">Trang đọc</strong>
+          <strong id="device-screen-tag">Giá sách gỗ</strong>
           <p id="device-screen-caption">
-            Khung mép sách với góc gấp phải; chương và tiến độ ở đáy, giờ, ngày, tên và pin tách gọn.
+            Sách đang đọc dựng gáy trên kệ gỗ, cạnh chậu cây và một chú mèo đen đang ngủ.
           </p>
         </div>
       </div>
@@ -99,7 +100,7 @@
     <section class="homes wrap" id="homes">
       <div class="homes-text" data-rise>
         <h2>Ba kiểu trang chủ</h2>
-        <p>Đổi trong Cài đặt → Cá nhân hoá → Kiểu trang chủ. Bấm thử bên dưới.</p>
+        <p>Chọn kiểu ưng ý trong Cài đặt → Cá nhân hoá → Kiểu trang chủ.</p>
         <div class="homes-tabs" role="tablist" aria-label="Kiểu trang chủ">
           <button type="button" role="tab" data-home="classic" aria-selected="false">Cổ điển</button>
           <button type="button" role="tab" data-home="shelf" aria-selected="true">Giá sách</button>
@@ -107,10 +108,10 @@
         </div>
         <h3 id="home-style-title">Giá sách gỗ</h3>
         <p id="home-style-text">
-          Sách đang đọc dựng thành gáy trên kệ gỗ, mỗi cuốn một chiều cao, tên sách in dọc gáy. Trên kệ
-          có chậu cây và chú mèo đen đang ngủ.
+          Những cuốn đang đọc dựng gáy trên kệ gỗ, cuốn cao cuốn thấp, tên sách in dọc gáy. Góc kệ
+          có chậu cây và một chú mèo đen nằm ngủ.
         </p>
-        <button type="button" class="text-link" id="home-style-show">Xem kiểu này trên máy mô phỏng ↑</button>
+        <button type="button" class="text-link" id="home-style-show">Xem to trên máy ↑</button>
       </div>
       <figure class="homes-plate shot in-device" data-rise>
         <img
@@ -129,10 +130,10 @@
     <!-- Tính năng đọc: tiêu đề đứng yên, từng màn hình trôi qua bên cạnh -->
     <section class="features wrap" id="features">
       <div class="features-pin">
-        <h2>Trang sách là trung tâm</h2>
+        <h2>Đọc sách</h2>
         <p>
-          Mọi thứ trong TSM Reader xoay quanh trang sách: chữ rõ, không chớp, không xô dòng, và sách
-          vào máy dễ như gửi ảnh.
+          Phần lớn thời gian anh chị sẽ nhìn vào trang sách, nên phần này được làm kỹ nhất: chữ tiếng
+          Việt đủ dấu, lật trang không chớp đen, bật menu không làm xô dòng.
         </p>
       </div>
       <div class="features-list">
@@ -145,9 +146,9 @@
           <div class="feature-text">
             <h3>Trang đọc mép giấy</h3>
             <p>
-              Khung mép sách với góc gấp phải, chương và tiến độ gọn ở đáy trang. Cỡ chữ 20–120 px,
-              giãn dòng 100–300%, phông chữ riêng chép từ thẻ nhớ. Đọc EPUB và TXT, kể cả sách lớn
-              hàng nghìn chương.
+              Trang có viền như mép sách giấy và góc gấp bên phải. Tên chương và phần trăm đã đọc nằm
+              ở đáy. Cỡ chữ chỉnh từ 20 đến 120 px, giãn dòng từ 100 đến 300%, dùng được phông riêng
+              chép vào thẻ nhớ. Đọc EPUB và TXT, sách vài nghìn chương vẫn mở được.
             </p>
           </div>
         </article>
@@ -158,10 +159,10 @@
             <span class="shot-missing" data-glyph="sticky-note">Ảnh màn hình sẽ cập nhật</span>
           </figure>
           <div class="feature-text">
-            <h3>Công cụ đọc không xô chữ</h3>
+            <h3>Menu không làm xô chữ</h3>
             <p>
-              Bật thanh công cụ, mục lục hay tiêu đề ngay trên trang mà dòng chữ không xê dịch, trang
-              không nhảy. Bôi đen câu hay để lưu trích dẫn kèm tên sách và tác giả.
+              Mở thanh công cụ, mục lục hay tiêu đề, chữ trên trang vẫn đứng yên và không bị nhảy
+              trang. Gặp câu hay thì bôi đen để lưu làm trích dẫn, máy ghi kèm tên sách và tác giả.
             </p>
           </div>
         </article>
@@ -174,9 +175,9 @@
           <div class="feature-text">
             <h3>Chép sách qua Wi-Fi</h3>
             <p>
-              Mở trang web truyền sách trên điện thoại qua Wi-Fi, điểm phát hoặc ổ USB: thư mục dạng
-              thẻ, đổi tên, sao chép, xoá. Thư viện OPDS tải sách thẳng về máy và tự chuẩn hoá dấu
-              tiếng Việt.
+              Máy mở một trang web nhỏ, điện thoại hay máy tính cùng Wi-Fi vào đó để chép sách, đổi
+              tên, xoá. Không có Wi-Fi thì dùng điểm phát của máy hoặc cắm cáp như ổ USB. Kho Sách
+              tiếng Việt có sẵn trong mục Thư viện trực tuyến, chọn sách là tải thẳng về máy.
             </p>
           </div>
         </article>
@@ -189,8 +190,8 @@
           <div class="feature-text">
             <h3>Bàn phím Telex rõ nét</h3>
             <p>
-              Phím to viền đậm, tự viết hoa đầu câu. Bấm Shift hay Caps chỉ làm mới vùng chữ nên màn
-              hình không chớp đen. Gõ ghi chú, việc cần làm, tên thiết bị bằng tiếng Việt tự nhiên.
+              Gõ Telex như trên điện thoại, đầu câu tự viết hoa. Phím to, viền đậm, bấm Shift chỉ làm
+              mới hàng phím nên màn hình không chớp. Dùng để viết ghi chú, việc cần làm, đặt tên máy.
             </p>
           </div>
         </article>
@@ -201,11 +202,10 @@
             <span class="shot-missing" data-glyph="cloud-sun">Ảnh màn hình sẽ cập nhật</span>
           </figure>
           <div class="feature-text">
-            <h3>Vuốt xuống là chỉnh</h3>
+            <h3>Cài đặt nhanh</h3>
             <p>
-              Cài đặt nhanh từ mép trên: bảy nút bật tắt có nhãn rõ cùng thanh độ sáng và độ ấm đèn
-              nền. Khoá màn ghép bìa ba bố cục, mã PIN bốn số, bảy kiểu đồng hồ và thời tiết không
-              cần khoá API.
+              Vuốt từ mép trên xuống để bật tắt Wi-Fi, Bluetooth, đèn nền, rung, khoá chạm, chế độ tối
+              và làm mới màn hình. Hai thanh dọc bên phải chỉnh độ sáng và độ ấm của đèn.
             </p>
           </div>
         </article>
@@ -215,10 +215,10 @@
     <!-- Trò chơi: từng cặp màn hình so le trong bóng tối -->
     <section class="games wrap" id="games">
       <div class="games-head" data-rise>
-        <h2>Chín trò chơi và một chú thỏ</h2>
+        <h2>Tám trò chơi và một chú thỏ</h2>
         <p>
-          Tab Trò chơi riêng, chơi bằng chạm trên màn mực. Ván nào cũng tự lưu lên thẻ nhớ, kèm bản dự
-          phòng phòng khi tắt máy giữa chừng.
+          Tất cả nằm trong tab Trò chơi và chơi bằng cách chạm. Ván đang dở tự lưu vào thẻ nhớ, tắt
+          máy giữa chừng thì lần sau chơi tiếp.
         </p>
       </div>
       <ul class="tiles" id="game-tiles">
@@ -286,34 +286,16 @@
           <p class="caption"><strong>Xúc xắc</strong> Gieo một đến sáu viên</p>
         </li>
       </ul>
-
-      <div class="apps" data-rise>
-        <h2>Tiện ích đi kèm</h2>
-        <ul class="apps-list">
-          <li data-glyph="cloud-sun"><strong>Thời tiết</strong><span>Open-Meteo, hiện cả trên đồng hồ và Bàn đọc</span></li>
-          <li data-glyph="clock"><strong>Đồng hồ</strong><span>Bảy kiểu mặt, kim giây chạy trên màn mực</span></li>
-          <li data-glyph="chart-column"><strong>Thống kê đọc</strong><span>Phút mỗi ngày, mục tiêu, lịch đọc 24 tuần</span></li>
-          <li data-glyph="timer"><strong>Hẹn giờ</strong><span>Pomodoro 25/5, 50/10 hoặc tự đặt, vòng đếm ngược số lớn</span></li>
-          <li data-glyph="habits"><strong>Thói quen</strong><span>Tích từng ngày, chuỗi liên tiếp, xem cả tháng</span></li>
-          <li data-glyph="id-card"><strong>Thẻ ID</strong><span>Thẻ nhân viên hoặc sinh viên, mặt sau mã QR danh thiếp</span></li>
-          <li data-glyph="nameplate"><strong>Bảng tên</strong><span>Biển để bàn, Đang họp, Đi vắng, bốn kiểu khung</span></li>
-          <li data-glyph="sticky-note"><strong>Ghi chú</strong><span>Gõ Telex, trích dẫn từ sách, ghim lên màn khoá trong khung</span></li>
-          <li data-glyph="list-checks"><strong>Việc cần làm</strong><span>Danh sách gọn, đánh dấu bằng một chạm</span></li>
-          <li data-glyph="library-big"><strong>Thư viện OPDS</strong><span>Có sẵn Kho Sách tiếng Việt, thêm Calibre hay máy chủ OPDS khác</span></li>
-          <li data-glyph="lock"><strong>Khoá màn</strong><span>Ghép bìa ba bố cục, mã PIN bốn số</span></li>
-          <li data-glyph="wifi"><strong>Truyền sách</strong><span>Wi-Fi, điểm phát hoặc ổ USB</span></li>
-        </ul>
-      </div>
     </section>
 
     <!-- Màn hình khoá: máy khoá vẫn có ích, màn mực giữ hình không tốn pin -->
     <section class="games wrap" id="lock">
       <div class="games-head" data-rise>
-        <h2>Màn hình khoá có việc để làm</h2>
+        <h2>Màn hình khoá</h2>
         <p>
-          Bấm nút nguồn để khoá, màn mực giữ nguyên hình mà gần như không tốn pin. Thay vì một tấm
-          ảnh nền, máy có thể thành thẻ nhân viên, biển trên bàn họp hay tờ giấy nhắc việc. Đặt ngay
-          trong từng ứng dụng bằng nút Màn khoá, hoặc chọn trong Cài đặt → Kiểu màn hình khoá.
+          Màn mực giữ hình khi khoá mà gần như không tốn pin, nên máy để trên bàn có thể làm biển tên,
+          đeo trên cổ có thể làm thẻ nhân viên. Trong mỗi ứng dụng có nút Màn khoá để đặt luôn, hoặc
+          chọn trong Cài đặt → Kiểu màn hình khoá.
         </p>
       </div>
       <ul class="tiles" id="lock-tiles">
@@ -322,34 +304,34 @@
             <img src="./assets/previews/the-nhan-vien.jpg" alt="Thẻ nhân viên trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Thẻ nhân viên</strong> Kín màn hình, dọc hoặc ngang, đeo như thẻ thật</p>
+          <p class="caption"><strong>Thẻ nhân viên</strong> Kín màn hình, xoay dọc hoặc ngang</p>
         </li>
         <li class="tile" data-rise>
           <figure class="shot in-device" data-glyph="nameplate">
             <img src="./assets/previews/bang-ten.jpg" alt="Bảng tên trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Bảng tên</strong> Đặt máy trên bàn họp: Đang họp, Đi vắng, Không làm phiền</p>
+          <p class="caption"><strong>Bảng tên</strong> Tên để bàn, hoặc Đang họp, Đi vắng, Không làm phiền</p>
         </li>
         <li class="tile" data-rise>
           <figure class="shot in-device" data-glyph="sticky-note">
             <img src="./assets/previews/notes.jpg" alt="Ghi chú ghim trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Ghi chú ghim</strong> Một câu nhắc hay trích dẫn trong khung giấy nhớ</p>
+          <p class="caption"><strong>Ghi chú ghim</strong> Một câu nhắc hoặc trích dẫn, có bốn kiểu khung</p>
         </li>
       </ul>
 
       <div class="apps" data-rise>
-        <h2>Bảy kiểu khoá màn</h2>
+        <h2>Bảy kiểu màn khoá</h2>
         <ul class="apps-list">
           <li data-glyph="id-card"><strong>Thẻ ID</strong><span>Thẻ nhân viên hoặc sinh viên kín màn hình, mặt sau là mã QR danh thiếp</span></li>
           <li data-glyph="nameplate"><strong>Bảng tên</strong><span>Tên để bàn hoặc biển trạng thái, ngang hay dọc, bốn kiểu khung</span></li>
           <li data-glyph="sticky-note"><strong>Ghi chú ghim</strong><span>Khung vé xé, kẹp giấy, sổ lò xo hoặc giấy nhớ; chạm ghi chú để đổi khung</span></li>
-          <li data-glyph="library-big"><strong>Cuống vé đọc</strong><span>Tên sách đang đọc và tiến độ in như một tấm vé</span></li>
+          <li data-glyph="library-big"><strong>Cuống vé đọc</strong><span>Tên sách đang đọc và phần trăm đã đọc, in như tấm vé</span></li>
           <li data-glyph="library-big"><strong>Ghép bìa kệ sách</strong><span>Bìa những cuốn đọc gần đây ghép theo ba bố cục</span></li>
           <li data-glyph="library-big"><strong>Bìa sách toàn màn hình</strong><span>Bìa cuốn đang đọc phủ kín màn, hoặc bìa PNG nền trong suốt</span></li>
-          <li data-glyph="lock"><strong>Hình nền riêng</strong><span>Ảnh riêng chép từ thẻ nhớ; thêm mã PIN bốn số nếu muốn khoá thật</span></li>
+          <li data-glyph="lock"><strong>Hình nền riêng</strong><span>Ảnh chép vào thẻ nhớ; đặt thêm mã PIN bốn số nếu cần</span></li>
         </ul>
       </div>
     </section>
@@ -357,10 +339,10 @@
     <!-- Tiện ích: lưới ảnh màn hình các ứng dụng đi kèm -->
     <section class="games wrap" id="tools">
       <div class="games-head" data-rise>
-        <h2>Tiện ích trên máy</h2>
+        <h2>Tiện ích</h2>
         <p>
-          Ngoài đọc sách và chơi game, tab Ứng dụng biến máy thành đồng hồ để bàn, bảng tên, thẻ nhân
-          viên hay đồng hồ Pomodoro. Màn mực giữ hình mà gần như không tốn pin.
+          Tab Ứng dụng có đồng hồ để bàn, thời tiết, hẹn giờ học bài, thẻ nhân viên và vài thứ nhỏ
+          khác. Lúc không đọc, máy dựng trên bàn vẫn có việc để làm.
         </p>
       </div>
       <ul class="tiles" id="tool-tiles">
@@ -369,7 +351,7 @@
             <img src="./assets/previews/apps.jpg" alt="Tab Ứng dụng trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Tab Ứng dụng</strong> Tệp, ghi chú, đồng hồ, thời tiết, thẻ ID, bảng tên, thói quen, hẹn giờ</p>
+          <p class="caption"><strong>Tab Ứng dụng</strong> Mọi tiện ích nằm chung một màn</p>
         </li>
         <li class="tile" data-rise>
           <figure class="shot in-device" data-glyph="library-big">
@@ -390,28 +372,14 @@
             <img src="./assets/previews/clock-1.jpg" alt="Đồng hồ trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Đồng hồ</strong> Chữ số lớn, ngày và thời tiết, nhiều kiểu mặt</p>
+          <p class="caption"><strong>Đồng hồ</strong> Số to, kèm ngày và thời tiết</p>
         </li>
         <li class="tile" data-rise>
           <figure class="shot in-device" data-glyph="timer">
             <img src="./assets/previews/pomodoro.jpg" alt="Hẹn giờ trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
-          <p class="caption"><strong>Hẹn giờ</strong> Pomodoro 25/5, 50/10 hoặc tự đặt, vòng đếm ngược số lớn</p>
-        </li>
-        <li class="tile" data-rise>
-          <figure class="shot in-device" data-glyph="sticky-note">
-            <img src="./assets/previews/notes.jpg" alt="Ghi chú trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
-            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
-          </figure>
-          <p class="caption"><strong>Ghi chú</strong> Trích dẫn từ sách, ghim lên màn khoá trong khung giấy nhớ</p>
-        </li>
-        <li class="tile" data-rise>
-          <figure class="shot in-device" data-glyph="nameplate">
-            <img src="./assets/previews/bang-ten.jpg" alt="Bảng tên trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
-            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
-          </figure>
-          <p class="caption"><strong>Bảng tên</strong> Đang họp, Đi vắng, Không làm phiền, bốn kiểu khung</p>
+          <p class="caption"><strong>Hẹn giờ</strong> 25 phút học, 5 phút nghỉ, hoặc tự đặt</p>
         </li>
         <li class="tile" data-rise>
           <figure class="shot in-device" data-glyph="id-card">
@@ -428,29 +396,48 @@
           <p class="caption"><strong>Mặt sau mã QR</strong> Quét bằng điện thoại để lưu danh bạ</p>
         </li>
       </ul>
+
+      <div class="apps" data-rise>
+        <h2>Có gì trong tab Ứng dụng</h2>
+        <ul class="apps-list">
+          <li data-glyph="cloud-sun"><strong>Thời tiết</strong><span>Theo giờ và 7 ngày, lấy từ Open-Meteo</span></li>
+          <li data-glyph="clock"><strong>Đồng hồ</strong><span>Bảy kiểu mặt đồng hồ, có ngày và thời tiết</span></li>
+          <li data-glyph="chart-column"><strong>Thống kê đọc</strong><span>Phút mỗi ngày, mục tiêu, lịch đọc 24 tuần</span></li>
+          <li data-glyph="timer"><strong>Hẹn giờ</strong><span>Pomodoro 25/5, 50/10 hoặc tự đặt, vòng đếm ngược số lớn</span></li>
+          <li data-glyph="habits"><strong>Thói quen</strong><span>Tích từng ngày, chuỗi liên tiếp, xem cả tháng</span></li>
+          <li data-glyph="id-card"><strong>Thẻ ID</strong><span>Thẻ nhân viên hoặc sinh viên, mặt sau mã QR danh thiếp</span></li>
+          <li data-glyph="nameplate"><strong>Bảng tên</strong><span>Biển để bàn, Đang họp, Đi vắng, bốn kiểu khung</span></li>
+          <li data-glyph="sticky-note"><strong>Ghi chú</strong><span>Gõ Telex, trích dẫn từ sách, ghim lên màn khoá trong khung</span></li>
+          <li data-glyph="list-checks"><strong>Việc cần làm</strong><span>Chạm một lần để đánh dấu xong</span></li>
+          <li data-glyph="library-big"><strong>Thư viện OPDS</strong><span>Có sẵn Kho Sách tiếng Việt, thêm Calibre hay máy chủ OPDS khác</span></li>
+          <li data-glyph="lock"><strong>Khoá màn</strong><span>Ghép bìa ba bố cục, mã PIN bốn số</span></li>
+          <li data-glyph="wifi"><strong>Truyền sách</strong><span>Wi-Fi, điểm phát hoặc ổ USB</span></li>
+        </ul>
+      </div>
     </section>
 
     <!-- Cài đặt: các bước dạng hỏi–đáp, rồi trình nạp -->
     <section class="install wrap" id="install">
       <div class="install-steps" data-rise>
-        <h2>Cài trong một phút</h2>
+        <h2>Cài lần đầu</h2>
         <ol class="calls">
           <li>
-            <p class="call-line">Trước tiên, mở trang này bằng Chrome hoặc Edge trên máy tính.</p>
-            <p class="call">Cáp USB-C có truyền dữ liệu, không dùng cáp chỉ để sạc.</p>
+            <p class="call-line">Mở trang này bằng Chrome hoặc Edge trên máy tính.</p>
+            <p class="call">Dùng cáp USB-C truyền được dữ liệu. Nhiều cáp sạc điện thoại chỉ có dây nguồn.</p>
           </li>
           <li>
-            <p class="call-line">Rồi mở cổng USB trên máy đọc.</p>
+            <p class="call-line">Mở cổng USB trên máy đọc.</p>
             <p class="call">
-              Cổng USB của Metalio tự tắt khoảng một giây sau khi khởi động để tiết kiệm pin. Vào
-              Cài đặt → Khôi phục cổng, hoặc giữ nút BOOT trong lúc cắm cáp.
+              Metalio tắt cổng USB khoảng một giây sau khi bật máy để đỡ tốn pin. Máy đang chạy
+              KiikoRead hoặc TSM Reader: vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: giữ nút
+              BOOT trong lúc cắm cáp.
             </p>
           </li>
           <li>
-            <p class="call-line">Cuối cùng, bấm kết nối và chờ chừng 40 giây.</p>
+            <p class="call-line">Bấm kết nối, đợi khoảng 40 giây.</p>
             <p class="call">
-              Trình cài kiểm tra SHA-256 của gói, đúng chip ESP32-S31, ghi rồi đối chiếu MD5 trên chip
-              trước khi khởi động lại. Không ghi eFuse, không chạm vùng hiệu chuẩn gốc.
+              Trình cài kiểm tra gói tải về, kiểm tra đúng chip, ghi xong thì đọc lại để so trước khi
+              khởi động máy. Nó không đụng tới eFuse hay vùng hiệu chuẩn của nhà sản xuất.
             </p>
           </li>
         </ol>
@@ -509,9 +496,13 @@
         </article>
 
         <article class="install-card" data-rise>
-          <h3>Cập nhật qua thẻ nhớ</h3>
+          <h3>Cập nhật không cần cáp</h3>
           <p>
-            Dành cho máy <strong>đã cài KiikoRead (từ rc98) hoặc TSM Reader</strong> và không tiện cắm cáp.
+            <strong>Qua Wi-Fi</strong> (máy đang chạy TSM Reader 1.0.0 trở lên): vào Cài đặt → Cập nhật
+            hệ thống → Kiểm tra cập nhật. Máy tự tải bản mới, kiểm tra rồi khởi động lại.
+          </p>
+          <p>
+            <strong>Qua thẻ nhớ</strong> (máy đang chạy KiikoRead từ rc98, hoặc TSM Reader):
           </p>
           <ol class="tf-steps">
             <li>Tải tệp <code>Metalio-S31-update.bin</code>, giữ nguyên tên.</li>
@@ -526,8 +517,8 @@
             aria-disabled="true"
           >Tải Metalio-S31-update.bin</a>
           <p class="card-footnote">
-            Gói này chỉ cập nhật phân vùng ứng dụng, không dùng để cài lần đầu từ firmware gốc. Cài lần
-            đầu thì dùng cáp USB.
+            Hai cách này chỉ thay phần ứng dụng. Máy còn firmware gốc của Metalio thì phải cài lần đầu
+            bằng cáp.
           </p>
         </article>
 
@@ -552,41 +543,39 @@
       <div class="faq-row" data-rise>
         <h3>Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?</h3>
         <p>
-          Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động rồi tự ngắt. Máy đang chạy
-          KiikoRead hoặc TSM: vào Cài đặt → Khôi phục cổng trong khi vẫn cắm cáp. Máy đang ở firmware
-          gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Nhiều cáp sạc điện thoại
-          không có dây dữ liệu, hãy thử cáp khác.
+          Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead
+          hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút
+          cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Cài đặt có làm mất sách hay ván game không?</h3>
         <p>
-          Cập nhật ứng dụng chỉ ghi phân vùng ứng dụng, giữ nguyên cài đặt, Wi-Fi, tiến độ đọc và thẻ
-          nhớ. Cài mới toàn phần xoá cài đặt trong bộ nhớ trong để khớp phân vùng mới, còn sách, phông,
-          ảnh và ván game trên thẻ TF vẫn nguyên.
+          Không. Cập nhật ứng dụng (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới
+          toàn phần thì xoá cài đặt trong máy, nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ
+          nên vẫn còn.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Trình cài đặt có an toàn cho máy không?</h3>
         <p>
-          Lõi nạp là <code>esptool-js</code> với RAM stub giống <code>esptool 5.5.0</code> của Espressif.
-          Trước khi ghi: kiểm SHA-256 cả bốn tệp, đúng chip, không bật Secure Boot hay Flash Encryption,
-          đủ 16 MB Flash, đọc trước bảng phân vùng. Sau khi ghi: đối chiếu MD5 rồi mới khởi động lại.
+          Trình cài dùng <code>esptool-js</code>, bản chạy trên trình duyệt của công cụ nạp chính hãng
+          Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và
+          máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó so mã MD5 rồi mới khởi động lại.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Sao không cài được trên điện thoại hay Safari?</h3>
         <p>
-          Nạp qua cáp dùng WebSerial, hiện chỉ có trên Chrome, Edge, Brave, Opera bản máy tính. Trên
-          điện thoại vẫn tải được tệp cập nhật thẻ nhớ nếu máy đã cài sẵn TSM hoặc KiikoRead.
+          Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài
+          TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy.
         </p>
       </div>
       <div class="faq-row" data-rise>
-        <h3>Gặp lỗi thì xem chẩn đoán ở đâu?</h3>
+        <h3>Máy bị treo hoặc lỗi sau khi cài?</h3>
         <p>
-          Trên máy, mở Cài đặt → Cập nhật hệ thống: có dung lượng NVS, lý do khởi động lại và địa chỉ
-          lỗi gần nhất. Đừng mở Serial Monitor khi máy đang chạy, tín hiệu mở cổng làm ESP32-S31 khởi
-          động lại liên tục.
+          Cài lại bằng cáp với chế độ Cập nhật ứng dụng, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor
+          khi máy đang chạy: tín hiệu mở cổng làm ESP32-S31 khởi động lại liên tục.
         </p>
       </div>
     </section>
@@ -594,7 +583,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-top">
-      <p class="footer-invite">Mang cả thư viện theo bên mình.</p>
+      <p class="footer-invite">Đọc vui nhé.</p>
       <nav class="footer-links" aria-label="Liên kết cuối trang">
         <a href="#install">Cài đặt ngay</a>
         <a href="./notices.html">Giấy phép và nguồn mở</a>

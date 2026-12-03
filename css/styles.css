@@ -380,6 +380,11 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); }
 }
 @media (max-width: 900px) {
   .site-nav { display: none; }
+  /* Điện thoại: dải nút chọn màn cuộn ngang để máy xem thử không bị đẩy xuống quá xa. */
+  .screen-tabs { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding-bottom: 4px; }
+  .screen-tab { flex: none; }
+  .hero-text, .hero-stage { min-width: 0; }
+  .hero-try { width: 100%; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 32px; }
   .homes { grid-template-columns: 1fr; }
   .homes-plate { height: auto; width: min(340px, 86%); }
@@ -405,5 +410,4 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); }
   .homes-tabs { width: 100%; }
   .homes-tabs button { flex: 1; padding-inline: 0.4em; font-size: 1.0625rem; }
   .dialog-steps { grid-template-columns: 1fr 1fr; }
-  .btn-sm { display: none; }
 }
