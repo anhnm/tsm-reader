@@ -1,0 +1,8 @@
+<!-- Kiiko VI: Xúc xắc, hai viên nghiêng với chấm tròn (vẽ riêng) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7 13l-2 .5a1.5 1.5 0 0 1-1.8-1.2L2 6.3a1.5 1.5 0 0 1 1.2-1.8L10 3.1a1.5 1.5 0 0 1 1.8 1.2l.5 2.7" />
+  <path d="M12.2 9.2l7.5 1.5a1.5 1.5 0 0 1 1.2 1.8l-1.5 7.2a1.5 1.5 0 0 1-1.8 1.2l-7.5-1.5a1.5 1.5 0 0 1-1.2-1.8l1.5-7.2a1.5 1.5 0 0 1 1.8-1.2z" />
+  <circle cx="6.8" cy="8.2" r="0.5" />
+  <circle cx="13" cy="13" r="0.5" />
+  <circle cx="16.8" cy="17.2" r="0.5" />
+</svg>

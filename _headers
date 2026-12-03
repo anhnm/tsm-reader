@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: serial=(self)
+
+/firmware/manifest.json
+  Cache-Control: no-store
+
+/firmware/*.bin
+  Cache-Control: public, max-age=3600

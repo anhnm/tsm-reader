@@ -1,0 +1,5 @@
+<!-- Kiiko VI: Sea Battle, tàu có tháp pháo trên sóng nước (vẽ riêng) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 12h18l-3 5H6zM8 12V8h8v4M12 8V3h5M16 8l3-2" />
+  <path d="M3 21q2.25-3 4.5 0 2.25-3 4.5 0 2.25-3 4.5 0 2.25-3 4.5 0" />
+</svg>

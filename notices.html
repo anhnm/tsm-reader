@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0d0c">
+  <title>Giấy phép &amp; Ghi nhận nguồn mở · TSM Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./css/styles.css?v=20261203">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>TSM Reader</span>
+        <span class="brand-tag">Bản quyền</span>
+      </a>
+      <a class="btn btn-secondary btn-sm" href="./index.html">← Quay lại trang chính</a>
+    </div>
+  </header>
+
+  <main class="wrap prose-page">
+    <p class="eyebrow">Nguồn gốc &amp; Tuân thủ giấy phép</p>
+    <h1>Giấy phép &amp; Ghi nhận bên thứ ba</h1>
+    <p style="color: var(--ink-soft); margin-bottom: 28px;">
+      <strong>TSM Reader</strong> là bản tùy biến tiếng Việt <strong>không chính thức</strong> cho máy
+      đọc sách <strong>Metalio E-Ink 4 Plus (ESP32-S31)</strong>, phát triển dựa trên mã nguồn
+      <a href="https://github.com/wegooo-cell/read-pico-reader" target="_blank" rel="noopener noreferrer">KiikoRead</a>.
+      Bản phân phối này hoàn toàn miễn phí, phục vụ mục đích học tập và trải nghiệm cá nhân phi thương mại;
+      không đại diện hay hàm ý sự bảo chứng từ KiikoRead, MindReset hoặc Metalio.
+    </p>
+
+    <section class="notice-card">
+      <h2>Tóm tắt các tùy biến chính của TSM Reader</h2>
+      <ul style="margin: 0; padding-left: 20px; color: var(--ink-soft); display: grid; gap: 6px;">
+        <li>Việt hóa giao diện, bộ gõ Telex tiếng Việt tối ưu độ tương phản và làm mới vùng chữ.</li>
+        <li>Trang đọc S31 kiểu mép giấy có góc gấp phải và cụm thông tin ở đáy trang.</li>
+        <li>Bổ sung 2 kiểu Trang chủ mới: <em>Giá sách</em> và <em>Bàn đọc</em> (tranh 1-bit nén RLE tự dựng).</li>
+        <li>Bổ sung ứng dụng Thời tiết (Open-Meteo CC BY 4.0), tải sách OPDS, màn hình khóa ghép bìa 3 bố cục, web truyền tệp dạng thẻ thư mục 2–3 cột.</li>
+        <li>Bổ sung bộ 9 trò chơi giấy/pixel (Caro, Nonogram, Sudoku, Dò mìn, Sea Battle, Tic Tac Toe, 2048, Xúc xắc) và Nuôi thỏ ảo (chuyển thể từ reTerminal Sticky Bunny, MIT).</li>
+        <li>Cải thiện ổn định Wi-Fi thiếu RAM, khôi phục phông thẻ nhớ sau khóa lâu, bù sụt áp pin và màn hình chẩn đoán tại chỗ.</li>
+      </ul>
+    </section>
+
+    <section class="notice-card" id="license-scope">
+      <h2>1. Phạm vi giấy phép gốc (LICENSE)</h2>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">
+        Giữ nguyên toàn văn từ tệp <a href="./licenses/LICENSE.txt">LICENSE.txt</a>:
+      </p>
+      <pre id="license-root-text">Đang tải LICENSE.txt…</pre>
+    </section>
+
+    <section class="notice-card" id="personal-study">
+      <h2>2. Giấy phép học tập cá nhân (LicenseRef-Kiikoread-Personal-Study-1.0)</h2>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">
+        Áp dụng cho phần nội dung mới được đánh dấu tương ứng — toàn văn tại
+        <a href="./licenses/kiikoread-Personal-Study-1.0.txt">kiikoread-Personal-Study-1.0.txt</a>:
+      </p>
+      <pre id="license-study-text">Đang tải kiikoread-Personal-Study-1.0.txt…</pre>
+    </section>
+
+    <section class="notice-card" id="third-party">
+      <h2>3. Thành phần bên thứ ba (THIRD_PARTY_NOTICES.md)</h2>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--ink-soft);">
+        Bao gồm MindReset (Apache-2.0), epdiy (LGPL-3.0-or-later), Metalio SDK (MIT), CrossPlay,
+        reTerminal Sticky Bunny (MIT), Lucide (ISC), Open-Meteo (CC BY 4.0), esptool-js (Apache-2.0),
+        SparkMD5 (MIT) và các phông chữ OFL — toàn văn tại
+        <a href="./licenses/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>:
+      </p>
+      <pre id="third-party-text">Đang tải THIRD_PARTY_NOTICES.md…</pre>
+    </section>
+  </main>
+
+  <script>
+    const docs = [
+      ['license-root-text', './licenses/LICENSE.txt'],
+      ['license-study-text', './licenses/kiikoread-Personal-Study-1.0.txt'],
+      ['third-party-text', './licenses/THIRD_PARTY_NOTICES.md'],
+    ];
+    docs.forEach(async ([id, url]) => {
+      const el = document.getElementById(id);
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw Error('HTTP ' + res.status);
+        el.textContent = await res.text();
+      } catch (err) {
+        el.textContent = 'Không thể tự tải trực tiếp (' + err.message + '). Vui lòng mở trực tiếp tệp ' + url;
+      }
+    });
+  </script>
+</body>
+</html>

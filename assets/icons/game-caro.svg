@@ -1,0 +1,7 @@
+<!-- Kiiko VI: Cờ caro, lưới mở với dãy quân O theo đường chéo (vẽ riêng) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 9.5V21M12 3v4.5M12 16.5V21M19 3v11.5M9.5 5H21M3 12h4.5M16.5 12H21M3 19h11.5" />
+  <circle cx="5" cy="5" r="2" />
+  <circle cx="12" cy="12" r="2" />
+  <circle cx="19" cy="19" r="2" />
+</svg>

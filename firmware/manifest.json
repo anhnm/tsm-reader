@@ -1,0 +1,57 @@
+{
+  "name": "TSM Reader · Metalio E-Ink 4 Plus",
+  "display_version": "TSM Reader VI (0.3.3-rc118)",
+  "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
+  "version": "0.3.3-rc118",
+  "board": "metalio47",
+  "project": "Kiikoread_Metalio_S31",
+  "idf_version": "v6.1-dirty",
+  "requires_bootloader_update": false,
+  "new_install_prompt_erase": true,
+  "updated_at": "2026-12-03T14:11:09+07:00",
+  "tf_filename": "Metalio-S31-update.bin",
+  "pico_ota": {
+    "layout": "metalio-s31-dual-5m-v1",
+    "base_version": "0.3.3-rc118",
+    "minimum_base_version": "0.3.3-rc98",
+    "rollback": true
+  },
+  "builds": [
+    {
+      "chipFamily": "ESP32-S31",
+      "parts": [
+        {
+          "path": "bootloader.bin",
+          "offset": 8192,
+          "size": 20976,
+          "sha256": "3ffa35d99cd7f76b208a543acc37e598501bebf33179570fc2d80eff55639e21"
+        },
+        {
+          "path": "partitions.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "6a5500c826a7957e06233d2a580e8378106ce88a31db2857ccb5333a3c5f84bc"
+        },
+        {
+          "path": "ota_data_initial.bin",
+          "offset": 53248,
+          "size": 8192,
+          "sha256": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f"
+        },
+        {
+          "path": "Metalio-S31-update.bin",
+          "offset": 65536,
+          "size": 4776112,
+          "sha256": "1bccdaad1efdf441ee6a3e9caca04d635edb8b12d6104668c920bfdeeddb3c09"
+        }
+      ]
+    }
+  ],
+  "release_notes": [
+    "Ứng dụng mới: Hẹn giờ Pomodoro (vòng đếm ngược, số phút cỡ lớn, đếm phiên trong ngày) và Thói quen (tích theo ngày, chuỗi liên tiếp, lịch tháng).",
+    "Thẻ ID nhân viên/sinh viên kín màn hình, xoay ngang, mặt sau mã QR danh thiếp quét lưu danh bạ, đặt làm màn khoá.",
+    "Bảng tên để bàn và biển Đang họp / Đi vắng / Không làm phiền, ngang hoặc dọc, 4 kiểu khung (vé xé, kẹp giấy, sổ lò xo, giấy nhớ).",
+    "Ghi chú ghim màn khoá dùng khung trang trí chọn được; ảnh khởi động và tắt máy mới.",
+    "Sửa: Đồng hồ hết bóng khi đóng bảng tuỳ chọn, chữ đậm không còn vỡ nét, giờ Việt Nam đúng trong Hẹn giờ và Thói quen."
+  ]
+}

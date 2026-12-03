@@ -1,0 +1,7 @@
+<!-- Kiiko VI: Nonogram, ô điểm ảnh đậm và vạch gợi ý trên/trái (vẽ riêng) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8" y="8" width="13" height="13" rx="1" />
+  <path d="M14.5 8v13M8 14.5h13M10 3h2M17 3h2M3 10v2M3 17v2" />
+  <rect x="10.25" y="10.25" width="2" height="2" />
+  <rect x="16.75" y="16.75" width="2" height="2" />
+</svg>
