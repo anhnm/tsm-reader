@@ -411,3 +411,7 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); }
   .homes-tabs button { flex: 1; padding-inline: 0.4em; font-size: 1.0625rem; }
   .dialog-steps { grid-template-columns: 1fr 1fr; }
 }
+
+/* Tính năng chưa có ảnh chụp: chữ nằm ở cột chữ, cột ảnh để trống. */
+.feature.is-text-only .feature-text { grid-column: 2; }
+@media (max-width: 600px) { .feature.is-text-only .feature-text { grid-column: 1; } }

@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0e0d0c">
   <meta
     name="description"
-    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB và TXT, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC/XTCH, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261203h">
+  <link rel="stylesheet" href="./css/styles.css?v=20261203i">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261203h"></script>
+  <script type="module" src="./js/app.js?v=20261203i"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -51,8 +51,8 @@
       <div class="hero-text" data-rise>
         <h1>Sách tiếng Việt trên màn mực</h1>
         <p class="hero-lead">
-          Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus. Máy đọc EPUB, nhận
-          sách qua Wi-Fi, có cờ caro, sudoku và một chú thỏ để nuôi. Cài lần đầu bằng cáp USB ngay
+          Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus. Máy đọc EPUB, TXT
+          và truyện tranh, nhận sách qua Wi-Fi, có cờ caro, sudoku và một chú thỏ để nuôi. Cài lần đầu bằng cáp USB ngay
           trên trình duyệt, các bản sau máy tự tải qua Wi-Fi.
         </p>
         <div class="hero-actions">
@@ -149,6 +149,16 @@
               Trang có viền như mép sách giấy và góc gấp bên phải. Tên chương và phần trăm đã đọc nằm
               ở đáy. Cỡ chữ chỉnh từ 20 đến 120 px, giãn dòng từ 100 đến 300%, dùng được phông riêng
               chép vào thẻ nhớ. Đọc EPUB và TXT, sách vài nghìn chương vẫn mở được.
+            </p>
+          </div>
+        </article>
+        <article class="feature is-text-only" data-rise>
+          <div class="feature-text">
+            <h3>Truyện tranh và manga</h3>
+            <p>
+              Máy mở được truyện tranh dạng <code>.xtc</code> (đen trắng) và <code>.xtch</code> (4 mức
+              xám). Mỗi trang hiện trọn màn hình, giữ đúng tỉ lệ, không bị cắt. Truyện nằm chung thư
+              viện với sách chữ, có bìa và nhớ trang đang đọc.
             </p>
           </div>
         </article>
@@ -539,6 +549,14 @@
           <li>Chỉ dành cho Metalio E-Ink 4 Plus V1.5 (ESP32-S31), không dùng cho máy Pico ESP32-S3.</li>
           <li>Miễn phí, phi thương mại, không trực thuộc Metalio.</li>
         </ul>
+      </div>
+      <div class="faq-row" data-rise>
+        <h3>Máy đọc được những định dạng nào?</h3>
+        <p>
+          Sách chữ: EPUB và TXT. Truyện tranh: XTC (đen trắng) và XTCH (4 mức xám), loại tệp ảnh đã
+          dựng sẵn cho màn mực nên lật trang nhanh. PDF, MOBI và AZW3 chưa đọc được; sách dạng này
+          anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy.
+        </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?</h3>
