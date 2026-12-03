@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.0)",
+  "display_version": "TSM Reader VI (1.0.1)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-03T15:13:28+07:00",
+  "updated_at": "2026-12-03T15:53:14+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.0",
+    "base_version": "1.0.1",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,14 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4783696,
-          "sha256": "90ea7f680862913f5a6663faa0569edb6d0df41fe75ba86bff51cc6944c83cf2"
+          "size": 4784176,
+          "sha256": "496b5022ba98e2c8a6619100760df68eac9de584659376101ee58f201c1991ce"
         }
       ]
     }
   ],
   "release_notes": [
+    "Thư viện OPDS mặc định là Kho Sách (khosach.mnd.vn) với sách tiếng Việt, thay cho Project Gutenberg.",
     "Cập nhật qua mạng ngay trên máy: Cài đặt → Cập nhật hệ thống → Kiểm tra cập nhật, lấy bản mới từ trang bản Việt.",
     "Ứng dụng mới: Hẹn giờ Pomodoro (vòng đếm ngược, số phút cỡ lớn, đếm phiên trong ngày) và Thói quen (tích theo ngày, chuỗi liên tiếp, lịch tháng).",
     "Thẻ ID nhân viên/sinh viên kín màn hình, xoay ngang, mặt sau mã QR danh thiếp quét lưu danh bạ, đặt làm màn khoá.",
