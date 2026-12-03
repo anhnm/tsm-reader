@@ -387,6 +387,7 @@ async function initFirmwareAndInstaller() {
       tfDownloadBtn.href = `./firmware/${appPart.path}`;
       tfDownloadBtn.download = manifest.tf_filename || 'Metalio-S31-update.bin';
       tfDownloadBtn.classList.remove('is-disabled');
+      tfDownloadBtn.addEventListener('click', () => window.gtag?.('event', 'download_bin', { firmware_version: manifest.version }));
       tfDownloadBtn.removeAttribute('aria-disabled');
     }
 
@@ -414,6 +415,7 @@ async function initFirmwareAndInstaller() {
     if (!snapshot) return;
     const selectedMode =
       document.querySelector('input[name="page-install-mode"]:checked')?.value || 'upgrade';
+    window.gtag?.('event', 'open_flasher', { mode: selectedMode, firmware_version: snapshot.manifest.version });
     installer.open(snapshot, selectedMode);
   });
 }

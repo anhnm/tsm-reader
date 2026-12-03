@@ -454,9 +454,11 @@ export function createTsmInstaller(dialogEl) {
       );
       connectBtn.hidden = true;
       appendLog('[5/5] Hoàn tất cài đặt và đã gửi lệnh khởi động lại.');
+      window.gtag?.('event', 'flash_success', { mode: getMode(), firmware_version: currentSnapshot.manifest.version });
     } catch (error) {
       setStepState(currentStep, true);
       appendLog(`[LỖI] ${error.stack || error.message}`);
+      window.gtag?.('event', 'flash_error', { step: String(currentStep), verified: imageVerified });
       const msg = connectionMessage(error);
       setStatus(
         imageVerified
