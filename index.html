@@ -15,9 +15,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261203">
+  <link rel="stylesheet" href="./css/styles.css?v=20261203b">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261203"></script>
+  <script type="module" src="./js/app.js?v=20261203b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -299,6 +299,54 @@
       </div>
     </section>
 
+    <!-- Màn hình khoá: máy khoá vẫn có ích, màn mực giữ hình không tốn pin -->
+    <section class="games wrap" id="lock">
+      <div class="games-head" data-rise>
+        <h2>Màn hình khoá có việc để làm</h2>
+        <p>
+          Bấm nút nguồn để khoá, màn mực giữ nguyên hình mà gần như không tốn pin. Thay vì một tấm
+          ảnh nền, máy có thể thành thẻ nhân viên, biển trên bàn họp hay tờ giấy nhắc việc. Đặt ngay
+          trong từng ứng dụng bằng nút Màn khoá, hoặc chọn trong Cài đặt → Kiểu màn hình khoá.
+        </p>
+      </div>
+      <ul class="tiles" id="lock-tiles">
+        <li class="tile" data-rise>
+          <figure class="shot in-device" data-glyph="id-card">
+            <img src="./assets/previews/the-nhan-vien.jpg" alt="Thẻ nhân viên trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
+            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
+          </figure>
+          <p class="caption"><strong>Thẻ nhân viên</strong> Kín màn hình, dọc hoặc ngang, đeo như thẻ thật</p>
+        </li>
+        <li class="tile" data-rise>
+          <figure class="shot in-device" data-glyph="nameplate">
+            <img src="./assets/previews/bang-ten.jpg" alt="Bảng tên trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
+            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
+          </figure>
+          <p class="caption"><strong>Bảng tên</strong> Đặt máy trên bàn họp: Đang họp, Đi vắng, Không làm phiền</p>
+        </li>
+        <li class="tile" data-rise>
+          <figure class="shot in-device" data-glyph="sticky-note">
+            <img src="./assets/previews/notes.jpg" alt="Ghi chú ghim trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
+            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
+          </figure>
+          <p class="caption"><strong>Ghi chú ghim</strong> Một câu nhắc hay trích dẫn trong khung giấy nhớ</p>
+        </li>
+      </ul>
+
+      <div class="apps" data-rise>
+        <h2>Bảy kiểu khoá màn</h2>
+        <ul class="apps-list">
+          <li data-glyph="id-card"><strong>Thẻ ID</strong><span>Thẻ nhân viên hoặc sinh viên kín màn hình, mặt sau là mã QR danh thiếp</span></li>
+          <li data-glyph="nameplate"><strong>Bảng tên</strong><span>Tên để bàn hoặc biển trạng thái, ngang hay dọc, bốn kiểu khung</span></li>
+          <li data-glyph="sticky-note"><strong>Ghi chú ghim</strong><span>Khung vé xé, kẹp giấy, sổ lò xo hoặc giấy nhớ; chạm ghi chú để đổi khung</span></li>
+          <li data-glyph="library-big"><strong>Cuống vé đọc</strong><span>Tên sách đang đọc và tiến độ in như một tấm vé</span></li>
+          <li data-glyph="library-big"><strong>Ghép bìa kệ sách</strong><span>Bìa những cuốn đọc gần đây ghép theo ba bố cục</span></li>
+          <li data-glyph="library-big"><strong>Bìa sách toàn màn hình</strong><span>Bìa cuốn đang đọc phủ kín màn, hoặc bìa PNG nền trong suốt</span></li>
+          <li data-glyph="lock"><strong>Hình nền riêng</strong><span>Ảnh riêng chép từ thẻ nhớ; thêm mã PIN bốn số nếu muốn khoá thật</span></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Tiện ích: lưới ảnh màn hình các ứng dụng đi kèm -->
     <section class="games wrap" id="tools">
       <div class="games-head" data-rise>
@@ -371,13 +419,6 @@
             <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
           </figure>
           <p class="caption"><strong>Mặt sau mã QR</strong> Quét bằng điện thoại để lưu danh bạ</p>
-        </li>
-        <li class="tile" data-rise>
-          <figure class="shot in-device" data-glyph="id-card">
-            <img src="./assets/previews/the-nhan-vien.jpg" alt="Thẻ kín màn hình trên TSM Reader" width="684" height="1216" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')">
-            <span class="shot-missing">Ảnh màn hình sẽ cập nhật</span>
-          </figure>
-          <p class="caption"><strong>Thẻ kín màn hình</strong> Đặt làm màn khoá, đeo như thẻ thật</p>
         </li>
       </ul>
     </section>
