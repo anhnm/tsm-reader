@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.3)",
+  "display_version": "TSM Reader VI (1.0.4)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-04T09:20:32+07:00",
+  "updated_at": "2026-12-04T09:41:53+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.3",
+    "base_version": "1.0.4",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4784464,
-          "sha256": "ccdde04283ea8556d8df2de16cf16f1ea067b32edfe4d4cb05fed2939eedd464"
+          "size": 4785376,
+          "sha256": "6fb3f6c46bf9f1a515a5c238974296f8b7720ccc21a3a3db86dba1a207764546"
         }
       ]
     }
   ],
   "release_notes": [
+    "Sửa lỗi bìa trắng, font mảnh: máy không còn tự khởi động lại khi mở khoá do thiếu bộ nhớ màn hình.",
+    "Thêm màn Giới thiệu: Cài đặt → Cập nhật & khôi phục → Giới thiệu.",
     "Thẻ ID: ảnh chọn từ máy chỉ xử lý một lần rồi lưu bản nhỏ, hết đơ và bấm Sửa, Mặt sau được ngay.",
     "Ghi nhật ký khi máy khởi động lại bất thường (lý do, địa chỉ lỗi, mức bộ nhớ) vào .metalio_s31/recovery.log để tìm lỗi bìa trắng.",
     "Màn Cập nhật hệ thống gọn lại: bỏ các dòng chẩn đoán nhỏ chồng lên ô phiên bản.",
