@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.7)",
+  "display_version": "TSM Reader VI (1.0.8)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-04T11:53:59+07:00",
+  "updated_at": "2026-12-04T11:59:20+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.7",
+    "base_version": "1.0.8",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,14 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4805408,
-          "sha256": "c61a6c0409b399d76121abced122c1ab582a989dd3b6043a58a5ade783a0aa5e"
+          "size": 4812064,
+          "sha256": "a5e5ee6a9150a4aeea1c5a9fa2735f21311c9effb88eae4c844afcebeb953277"
         }
       ]
     }
   ],
   "release_notes": [
+    "Đọc được thẻ nhớ exFAT (thẻ 64 GB trở lên), không còn bắt định dạng thẻ khi chuyển từ firmware khác sang.",
     "Trang chủ kiểu Đơn giản: bìa to, số liệu cuốn đang đọc, khung phím tắt hoặc trích dẫn.",
     "Màn Chuỗi ngày đọc: tuần này, kỷ lục, lịch tháng, ngưỡng phút tuỳ chọn.",
     "Lịch âm trên thanh trạng thái, bật tắt trong Cài đặt → Hiển thị.",
