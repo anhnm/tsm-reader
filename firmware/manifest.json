@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.2)",
+  "display_version": "TSM Reader VI (1.0.3)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-03T16:02:09+07:00",
+  "updated_at": "2026-12-04T09:20:32+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.2",
+    "base_version": "1.0.3",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4783504,
-          "sha256": "c5cbf4ee8e9fcce321e9f7524f6bb88e0ca25f83c04c984ec67283bf4214bc3e"
+          "size": 4784464,
+          "sha256": "ccdde04283ea8556d8df2de16cf16f1ea067b32edfe4d4cb05fed2939eedd464"
         }
       ]
     }
   ],
   "release_notes": [
+    "Thẻ ID: ảnh chọn từ máy chỉ xử lý một lần rồi lưu bản nhỏ, hết đơ và bấm Sửa, Mặt sau được ngay.",
+    "Ghi nhật ký khi máy khởi động lại bất thường (lý do, địa chỉ lỗi, mức bộ nhớ) vào .metalio_s31/recovery.log để tìm lỗi bìa trắng.",
     "Màn Cập nhật hệ thống gọn lại: bỏ các dòng chẩn đoán nhỏ chồng lên ô phiên bản.",
     "Thư viện OPDS mặc định là Kho Sách (khosach.mnd.vn) với sách tiếng Việt, thay cho Project Gutenberg.",
     "Cập nhật qua mạng ngay trên máy: Cài đặt → Cập nhật hệ thống → Kiểm tra cập nhật, lấy bản mới từ trang bản Việt.",
