@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.5)",
+  "display_version": "TSM Reader VI (1.0.7)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-04T10:01:17+07:00",
+  "updated_at": "2026-12-04T11:53:59+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.5",
+    "base_version": "1.0.7",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,17 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4785504,
-          "sha256": "fd6a6083607ea3d81fdb99604e232a789d4117dbb4a2dc03ef05deb7e3c6bcc2"
+          "size": 4805408,
+          "sha256": "c61a6c0409b399d76121abced122c1ab582a989dd3b6043a58a5ade783a0aa5e"
         }
       ]
     }
   ],
   "release_notes": [
+    "Trang chủ kiểu Đơn giản: bìa to, số liệu cuốn đang đọc, khung phím tắt hoặc trích dẫn.",
+    "Màn Chuỗi ngày đọc: tuần này, kỷ lục, lịch tháng, ngưỡng phút tuỳ chọn.",
+    "Lịch âm trên thanh trạng thái, bật tắt trong Cài đặt → Hiển thị.",
+    "Cài đặt dạng tab; Cài đặt nhanh, bàn phím (có số, dấu chấm, Xóa sạch) và cài đặt trang đọc (tab ở dưới) làm lại; nút Quét lại ở Thư viện.",
     "Sửa lỗi Sao lưu cài đặt ra thẻ báo thất bại từ lần lưu thứ hai.",
     "Sửa lỗi bìa trắng, font mảnh: máy không còn tự khởi động lại khi mở khoá do thiếu bộ nhớ màn hình.",
     "Thêm màn Giới thiệu: Cài đặt → Cập nhật & khôi phục → Giới thiệu.",
