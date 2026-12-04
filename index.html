@@ -16,6 +16,9 @@
     content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC/XTCH, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
+  <link rel="icon" href="./favicon.ico?v=20261204" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261204" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261204" sizes="180x180">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -529,6 +532,24 @@
           <p class="card-footnote">
             Hai cách này chỉ thay phần ứng dụng. Máy còn firmware gốc của Metalio thì phải cài lần đầu
             bằng cáp.
+          </p>
+        </article>
+
+        <article class="install-card" data-rise id="voices" style="grid-column: 1 / -1">
+          <h3>Giọng đọc thành tiếng</h3>
+          <p>
+            Máy đọc sách thành tiếng qua loa trong. Giọng đọc không nằm sẵn trong firmware, anh chị cài
+            thêm một lần theo một trong hai cách:
+          </p>
+          <ol class="tf-steps">
+            <li><strong>Trên máy, qua Wi‑Fi</strong> (từ bản sau 1.0.8): Cài đặt → Đọc thành tiếng → Tải giọng đọc.</li>
+            <li><strong>Chép vào thẻ:</strong> tải tệp zip dưới đây, giải nén, chép nguyên thư mục <code>voices</code> vào gốc thẻ nhớ.</li>
+          </ol>
+          <a class="btn btn-secondary btn-wide" href="./voices/tsm-voices.zip" download="tsm-voices.zip">Tải tsm-voices.zip (4,3 MB)</a>
+          <p class="card-footnote">
+            Ba giọng (tiếng Việt, tiếng Việt kèm từ tiếng Anh, tiếng Anh) và từ điển phát âm tiếng Anh.
+            Giọng do máy tổng hợp bằng <a href="https://github.com/tuanpmt/vtts">vtts</a> (Apache-2.0);
+            từ điển dựng từ CMU Pronouncing Dictionary (BSD-2-Clause). Giấy phép kèm trong tệp zip.
           </p>
         </article>
 

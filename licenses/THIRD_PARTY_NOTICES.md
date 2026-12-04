@@ -109,3 +109,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## vtts — read-aloud engine and voices / Đọc thành tiếng
+
+- Runtime code in `components/vtts` and the voice files `vtts-*.vtts` served at
+  `voices/` on the TSM Reader site: vtts (https://github.com/tuanpmt/vtts), Apache License 2.0,
+  Copyright 2026 the vtts authors. Full license and NOTICE ship with the voice download
+  (`voices/LICENSE-vtts.txt`, `voices/NOTICE-vtts.txt`) and in `components/vtts/LICENSE`, `NOTICE`.
+- `lex_en.bin`: built with vtts from the CMU Pronouncing Dictionary, Copyright (C) 1993-2015
+  Carnegie Mellon University, BSD 2-Clause License (`voices/cmudict.txt`).
+- The voices are redistributed unmodified, non-commercially.
