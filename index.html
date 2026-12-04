@@ -25,9 +25,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261204e">
+  <link rel="stylesheet" href="./css/styles.css?v=20261204f">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261204e"></script>
+  <script type="module" src="./js/app.js?v=20261204f"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -102,12 +102,13 @@
     <!-- Ba kiểu trang chủ: công tắc chọn kiểu phóng thật to -->
     <section class="homes wrap" id="homes">
       <div class="homes-text" data-rise>
-        <h2>Ba kiểu trang chủ</h2>
+        <h2>Bốn kiểu trang chủ</h2>
         <p>Chọn kiểu ưng ý trong Cài đặt → Cá nhân hoá → Kiểu trang chủ.</p>
         <div class="homes-tabs" role="tablist" aria-label="Kiểu trang chủ">
           <button type="button" role="tab" data-home="classic" aria-selected="false">Cổ điển</button>
           <button type="button" role="tab" data-home="shelf" aria-selected="true">Giá sách</button>
           <button type="button" role="tab" data-home="desk" aria-selected="false">Bàn đọc</button>
+          <button type="button" role="tab" data-home="simple" aria-selected="false">Đơn giản</button>
         </div>
         <h3 id="home-style-title">Giá sách gỗ</h3>
         <p id="home-style-text">
@@ -176,6 +177,23 @@
             <p>
               Mở thanh công cụ, mục lục hay tiêu đề, chữ trên trang vẫn đứng yên và không bị nhảy
               trang. Gặp câu hay thì bôi đen để lưu làm trích dẫn, máy ghi kèm tên sách và tác giả.
+            </p>
+          </div>
+        </article>
+        <article class="feature" data-rise>
+          <figure class="shot in-device">
+            <img src="./assets/previews/docsach.jpg" alt="Thanh điều khiển đọc thành tiếng trên trang sách" width="684" height="1216" loading="lazy"
+              onerror="this.closest('figure').classList.add('is-missing')">
+            <span class="shot-missing" data-glyph="radio-tower">Ảnh màn hình sẽ cập nhật</span>
+          </figure>
+          <div class="feature-text">
+            <h3>Đọc thành tiếng <small style="font-weight:400;color:var(--muted)">· từ bản sau 1.0.8</small></h3>
+            <p>
+              Bấm Đọc trên thanh công cụ, rồi bấm nút tam giác: máy đọc sách tiếng Việt qua loa trong,
+              tự lật trang khi đọc tới cuối trang. Thanh điều khiển có nút to nhỏ, tạm dừng, tốc độ
+              từ 0,8 đến 1,6 lần và gạch chân câu đang đọc. Mép bên phải thu thanh lại để nhìn trọn
+              trang. Có ba giọng để chọn trong Cài đặt → Đọc thành tiếng; giọng
+              <a href="#voices">cài thêm một lần</a> qua Wi‑Fi hoặc thẻ nhớ.
             </p>
           </div>
         </article>

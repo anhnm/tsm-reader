@@ -188,7 +188,7 @@ figure.shot.in-device.is-missing .shot-missing { left: 8.486%; top: 4.743%; }
 .homes { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: var(--section); }
 .homes-text { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
 .homes-text > p:first-of-type { color: var(--muted); }
-.homes-tabs { display: flex; background: var(--surface); padding: 6px; gap: 6px; margin-block: 16px 8px; }
+.homes-tabs { display: flex; flex-wrap: wrap; background: var(--surface); padding: 6px; gap: 6px; margin-block: 16px 8px; }
 .homes-tabs button {
   border: 0; border-radius: 0; background: transparent; color: var(--muted); cursor: pointer;
   font: 600 clamp(1.125rem, 2vw, 1.75rem)/1 var(--font); font-stretch: 112%;

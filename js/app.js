@@ -26,6 +26,13 @@ const SCREENS = [
     caption: 'Bìa sách đang đọc và phần trăm đã đọc ở trên, lối tắt tới thư viện, trò chơi, tiện ích ở dưới.',
   },
   {
+    id: 'home-simple',
+    label: 'Trang chủ đơn giản',
+    tag: 'Đơn giản',
+    src: './assets/previews/home-simple.jpg',
+    caption: 'Bìa lớn của cuốn đang đọc, thời gian đọc, ngày dự kiến xong, một câu trích dẫn và chuỗi ngày đọc.',
+  },
+  {
     id: 'reader-paper',
     label: 'Trang đọc mép giấy',
     tag: 'Trang đọc',
@@ -40,6 +47,13 @@ const SCREENS = [
     src: './assets/previews/reader-tools.jpg',
     caption:
       'Mở thanh công cụ và tiêu đề ngay trên trang, chữ vẫn đứng yên, không nhảy trang.',
+  },
+  {
+    id: 'read-aloud',
+    label: 'Đọc thành tiếng',
+    tag: 'Đọc thành tiếng',
+    src: './assets/previews/docsach.jpg',
+    caption: 'Máy đọc sách qua loa trong: chỉnh âm lượng, tốc độ, tạm dừng, gạch chân câu đang đọc.',
   },
   {
     id: 'quick-settings',
@@ -246,6 +260,10 @@ const HOME_STYLES = {
     title: 'Giá sách gỗ',
     text: 'Những cuốn đang đọc dựng gáy trên kệ gỗ, cuốn cao cuốn thấp, tên sách in dọc gáy. Góc kệ có chậu cây và một chú mèo đen nằm ngủ.',
   },
+  simple: {
+    title: 'Đơn giản',
+    text: 'Bìa lớn của cuốn đang đọc đặt trong khung sách, bên cạnh là phần trăm, thời gian đọc, ước tính còn bao lâu và ngày dự kiến đọc xong. Bên dưới là tên sách, một câu trích dẫn (hoặc phím tắt) và chuỗi ngày đọc.',
+  },
   desk: {
     title: 'Bàn đọc',
     text: 'Cuốn đang đọc mở trên bàn, một trang là bìa, trang kia là phần đã đọc. Bên cạnh có tách cà phê, cuốn sổ và chú mèo mướp ngủ cuộn tròn.',
@@ -256,6 +274,7 @@ const HOME_IMAGES = {
   classic: './assets/previews/home-1.jpg',
   shelf: './assets/previews/home-2.jpg',
   desk: './assets/previews/home-3.jpg',
+  simple: './assets/previews/home-simple.jpg',
 };
 
 function setupHomeStyles(showOnDevice) {
