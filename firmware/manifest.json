@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.8)",
+  "display_version": "TSM Reader VI (1.0.9)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-04T11:59:20+07:00",
+  "updated_at": "2026-12-04T17:26:57+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.8",
+    "base_version": "1.0.9",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,18 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4812064,
-          "sha256": "a5e5ee6a9150a4aeea1c5a9fa2735f21311c9effb88eae4c844afcebeb953277"
+          "size": 4999552,
+          "sha256": "d1b250947e85e87d1e558d1e6de0dd658f02cd59f9c57b050fcfe2b2b6f218d0"
         }
       ]
     }
   ],
   "release_notes": [
+    "Đọc thành tiếng: bấm Đọc trên thanh công cụ rồi bấm Phát; to nhỏ, tạm dừng, tốc độ, gạch chân câu đang đọc, tự lật trang.",
+    "Cài đặt → Đọc thành tiếng: chọn giọng, tốc độ, âm lượng, thử loa, tải giọng đọc qua Wi‑Fi.",
+    "Thanh công cụ khi đọc gọn lại: Mục lục, Dấu trang, Cài đặt đọc, Đọc, Thêm.",
+    "Phông giao diện Be Vietnam Pro mịn hơn; chữ trong sách thanh mảnh lại; bìa trang chủ Đơn giản nét, có khung sách.",
+    "Icon trong Cài đặt đúng chức năng hơn; trang OPDS chữ to hơn.",
     "Đọc được thẻ nhớ exFAT (thẻ 64 GB trở lên), không còn bắt định dạng thẻ khi chuyển từ firmware khác sang.",
     "Trang chủ kiểu Đơn giản: bìa to, số liệu cuốn đang đọc, khung phím tắt hoặc trích dẫn.",
     "Màn Chuỗi ngày đọc: tuần này, kỷ lục, lịch tháng, ngưỡng phút tuỳ chọn.",
