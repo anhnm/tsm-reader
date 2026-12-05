@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.10)",
+  "display_version": "TSM Reader VI (1.0.11)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-04T17:50:47+07:00",
+  "updated_at": "2026-12-05T17:32:13+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.10",
+    "base_version": "1.0.11",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,19 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5001024,
-          "sha256": "cae54cf68c7c28561578d3980f0024481bcec30ede63e64952dda8193475cd36"
+          "size": 5018928,
+          "sha256": "bcd949d7f854ec7ea9b5a715e3834a527f1d44d6260befd72882ce2c5ab98d97"
         }
       ]
     }
   ],
   "release_notes": [
+    "Đồng bộ KOReader (KOSync) cho sách EPUB, cách dùng như CrossPink: Cài đặt → Kết nối → Đồng bộ KOReader; trong sách: Thêm → Đồng bộ tiến độ; tự đồng bộ khi mở/đóng sách.",
+    "Đồng bộ thông minh: chỉ máy chủ đổi thì kéo về, chỉ máy này đổi thì đẩy lên, cả hai đổi thì báo Xung đột tiến độ; nhận diện sách theo nội dung hoặc tên tệp; header tuỳ chỉnh cho máy chủ riêng.",
+    "Ô KOSync trong trang Ứng dụng.",
+    "Sửa phần trăm pin kẹt lâu rồi nhảy cóc; thêm tuỳ chọn ẩn/hiện số % pin (Cài đặt → Nguồn & khoá).",
+    "Sửa thanh dưới bị mờ hoặc mất khi quay về trang Tệp, Cài đặt.",
+    "Cài mới mặc định trang chủ Đơn giản.",
     "Cập nhật qua Wi‑Fi bền hơn: thử tải lại tới 8 lần khi mạng vừa bật chưa kịp kết nối (bản 1.0.9 hay báo tải gián đoạn).",
     "Đọc thành tiếng: bấm Đọc trên thanh công cụ rồi bấm Phát; to nhỏ, tạm dừng, tốc độ, gạch chân câu đang đọc, tự lật trang.",
     "Cài đặt → Đọc thành tiếng: chọn giọng, tốc độ, âm lượng, thử loa, tải giọng đọc qua Wi‑Fi.",
