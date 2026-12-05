@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.14)",
+  "display_version": "TSM Reader VI (1.0.15)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-05T22:58:36+07:00",
+  "updated_at": "2026-12-05T23:49:44+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.14",
+    "base_version": "1.0.15",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,17 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5027040,
-          "sha256": "87b58d474a57c96b238ccbd390d87246ae4d69de56182e58da5e068930dee51a"
+          "size": 5027680,
+          "sha256": "c026c788c03423fde3248e2b4e4e453f421f4264c610f1fb3c448477cdfe7181"
         }
       ]
     }
   ],
   "release_notes": [
+    "OPDS tự thử kết nối lại khi Wi‑Fi vừa bật.",
+    "Đồng hồ đổi kiểu không còn nháy cả màn hình.",
+    "Hẹn giờ: nút +/− và chữ to, rõ hơn.",
+    "Nút quét lại trên kệ sách báo đang quét và số sách.",
     "Bàn phím mới: phím to, đen trắng rõ, nhận chữ ngay khi chạm.",
     "Chế độ tối: đổi tab không còn lưu bóng.",
     "Hẹn giờ đếm ngược như điện thoại, hết giờ kêu chuông.",
