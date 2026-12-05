@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.12)",
+  "display_version": "TSM Reader VI (1.0.13)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-05T19:18:07+07:00",
+  "updated_at": "2026-12-05T22:50:45+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.12",
+    "base_version": "1.0.13",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,20 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5019312,
-          "sha256": "f2f5efc75ad1d9ad6b150062b0359494b2a38082ac013ed3a5c8d38ad9d8c2ad"
+          "size": 5026528,
+          "sha256": "598c14f12807819e6411b76c6cf608c1761a69c19051a0dbb8eca31205782ff9"
         }
       ]
     }
   ],
   "release_notes": [
+    "Hẹn giờ đếm ngược như điện thoại, hết giờ kêu chuông.",
+    "Đỡ tốn pin khi đọc; nhả RAM để cập nhật qua Wi‑Fi không báo thiếu bộ nhớ.",
+    "Vuốt mép chỉnh sáng/ấm mượt hơn, hiện thước %.",
+    "Chữ to hơn: Việc cần làm, Ghi chú (phông Bokerlam), nhập sách, Cài đặt, Thẻ ID.",
+    "Sửa nút mất chữ; đồng hồ hết bóng mờ; số nhiệt độ to.",
+    "Thẻ ID, Bảng tên phóng to phủ kín màn hình; sắp lại lưới Ứng dụng.",
+    "Nhập sách: báo rõ sách đã có trên kệ hoặc đã chọn cả thư mục.",
     "Phím cam (góc dưới trái): bấm giữ về Home ở mọi nơi; bấm ngắn làm việc riêng của màn hình (đọc: thanh công cụ, mục lục: quay lại), nơi khác cũng về Home.",
     "Sửa menu Thêm trong trang đọc: chạm Thống kê đọc / Đồng bộ tiến độ không còn bị lật trang; bấm lại Thêm để ẩn menu.",
     "Đồng bộ KOReader (KOSync) cho sách EPUB: Cài đặt → Kết nối → Đồng bộ KOReader; trong sách: Thêm → Đồng bộ tiến độ; tự đồng bộ khi mở/đóng sách.",
