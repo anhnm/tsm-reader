@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.13)",
+  "display_version": "TSM Reader VI (1.0.14)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-05T22:50:45+07:00",
+  "updated_at": "2026-12-05T22:58:36+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.13",
+    "base_version": "1.0.14",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5026528,
-          "sha256": "598c14f12807819e6411b76c6cf608c1761a69c19051a0dbb8eca31205782ff9"
+          "size": 5027040,
+          "sha256": "87b58d474a57c96b238ccbd390d87246ae4d69de56182e58da5e068930dee51a"
         }
       ]
     }
   ],
   "release_notes": [
+    "Bàn phím mới: phím to, đen trắng rõ, nhận chữ ngay khi chạm.",
+    "Chế độ tối: đổi tab không còn lưu bóng.",
     "Hẹn giờ đếm ngược như điện thoại, hết giờ kêu chuông.",
     "Đỡ tốn pin khi đọc; nhả RAM để cập nhật qua Wi‑Fi không báo thiếu bộ nhớ.",
     "Vuốt mép chỉnh sáng/ấm mượt hơn, hiện thước %.",
