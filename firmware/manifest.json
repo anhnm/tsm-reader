@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.15)",
+  "display_version": "TSM Reader VI (1.0.16)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-05T23:49:44+07:00",
+  "updated_at": "2026-12-06T00:15:52+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.15",
+    "base_version": "1.0.16",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,16 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5027680,
-          "sha256": "c026c788c03423fde3248e2b4e4e453f421f4264c610f1fb3c448477cdfe7181"
+          "size": 5031616,
+          "sha256": "fde6ad60a3f69c091fe4d14c5409ba92ed20af5adadd0cf2eaf95d11ec719149"
         }
       ]
     }
   ],
   "release_notes": [
+    "Kho ứng dụng và trò chơi: bấm Tải thêm để cài, Gỡ để bỏ (giữ dữ liệu).",
+    "Sửa lỗi OPDS không kết nối được.",
+    "Nút làm mới kệ sách tự quét và nạp sách mới.",
     "OPDS tự thử kết nối lại khi Wi‑Fi vừa bật.",
     "Đồng hồ đổi kiểu không còn nháy cả màn hình.",
     "Hẹn giờ: nút +/− và chữ to, rõ hơn.",
