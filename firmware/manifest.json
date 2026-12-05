@@ -48,7 +48,7 @@
     }
   ],
   "release_notes": [
-    "Phím cảm ứng cam (góc dưới trái): bấm giữ để về Home ở mọi nơi; bấm ngắn làm việc riêng của màn hình (đọc sách: mở/ẩn thanh công cụ, mục lục: quay lại sách, thời tiết: làm mới), màn hình khác bấm ngắn cũng về Home.",
+    "Phím cam (góc dưới trái): bấm giữ về Home ở mọi nơi; bấm ngắn làm việc riêng của màn hình (đọc: thanh công cụ, mục lục: quay lại), nơi khác cũng về Home.",
     "Sửa menu Thêm trong trang đọc: chạm Thống kê đọc / Đồng bộ tiến độ không còn bị lật trang; bấm lại Thêm để ẩn menu.",
     "Đồng bộ KOReader (KOSync) cho sách EPUB: Cài đặt → Kết nối → Đồng bộ KOReader; trong sách: Thêm → Đồng bộ tiến độ; tự đồng bộ khi mở/đóng sách.",
     "Đồng bộ thông minh: chỉ máy chủ đổi thì kéo về, chỉ máy này đổi thì đẩy lên, cả hai đổi thì báo Xung đột tiến độ; nhận diện sách theo nội dung hoặc tên tệp; header tuỳ chỉnh cho máy chủ riêng.",
