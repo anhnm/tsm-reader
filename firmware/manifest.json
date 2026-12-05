@@ -48,7 +48,7 @@
     }
   ],
   "release_notes": [
-    "Đồng bộ KOReader (KOSync) cho sách EPUB, cách dùng như CrossPink: Cài đặt → Kết nối → Đồng bộ KOReader; trong sách: Thêm → Đồng bộ tiến độ; tự đồng bộ khi mở/đóng sách.",
+    "Đồng bộ KOReader (KOSync) cho sách EPUB: Cài đặt → Kết nối → Đồng bộ KOReader; trong sách: Thêm → Đồng bộ tiến độ; tự đồng bộ khi mở/đóng sách.",
     "Đồng bộ thông minh: chỉ máy chủ đổi thì kéo về, chỉ máy này đổi thì đẩy lên, cả hai đổi thì báo Xung đột tiến độ; nhận diện sách theo nội dung hoặc tên tệp; header tuỳ chỉnh cho máy chủ riêng.",
     "Ô KOSync trong trang Ứng dụng.",
     "Sửa phần trăm pin kẹt lâu rồi nhảy cóc; thêm tuỳ chọn ẩn/hiện số % pin (Cài đặt → Nguồn & khoá).",
