@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.16)",
+  "display_version": "TSM Reader VI (1.0.17)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-06T00:15:52+07:00",
+  "updated_at": "2026-12-06T00:34:50+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.16",
+    "base_version": "1.0.17",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5031616,
-          "sha256": "fde6ad60a3f69c091fe4d14c5409ba92ed20af5adadd0cf2eaf95d11ec719149"
+          "size": 5031920,
+          "sha256": "1146aa3fd2cb2a98e92692b64f01ac0cdf6f75732fce5a67b1781fc387ccdead"
         }
       ]
     }
   ],
   "release_notes": [
+    "Nếu tải lỗi: tải tệp .bin từ trang về, gửi vào thư mục gốc thẻ qua Wi‑Fi hoặc USB, rồi Quét lại thẻ TF.",
+    "Sửa lỗi cập nhật và ổ USB báo thiếu bộ nhớ: máy tự dọn bộ nhớ rồi thử lại.",
     "Kho ứng dụng và trò chơi: bấm Tải thêm để cài, Gỡ để bỏ (giữ dữ liệu).",
     "Sửa lỗi OPDS không kết nối được.",
     "Nút làm mới kệ sách tự quét và nạp sách mới.",
