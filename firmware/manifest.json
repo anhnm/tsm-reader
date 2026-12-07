@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.22)",
+  "display_version": "TSM Reader VI (1.0.23)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-07T12:36:34+07:00",
+  "updated_at": "2026-12-07T13:05:44+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.22",
+    "base_version": "1.0.23",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5063376,
-          "sha256": "319ff93e6101f25862c93d6630077f9ab052314e2a3d27a71abeabef90d99898"
+          "size": 5063968,
+          "sha256": "2efbd470f2e22dce5a9a3a97b8329155944df1f34e72d6433000de3380af487f"
         }
       ]
     }
   ],
   "release_notes": [
+    "Cập nhật báo thiếu bộ nhớ thì máy tự khởi động lại rồi tự kiểm tra cập nhật.",
+    "Giữ lâu nút Chụp màn hình để chụp cả bảng Cài đặt nhanh.",
     "Trang web Chuyển tệp mới cho điện thoại: chỉnh giao diện, màn chờ, đọc sách, sách nói ngay trên web.",
     "Sách nói đọc mượt hơn, bớt ngắt quãng và rè tiếng.",
     "Giới thiệu: rút gọn đường dẫn hướng dẫn.",
