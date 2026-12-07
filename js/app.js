@@ -33,6 +33,13 @@ const SCREENS = [
     caption: 'Bìa lớn của cuốn đang đọc, thời gian đọc, ngày dự kiến xong, một câu trích dẫn và chuỗi ngày đọc.',
   },
   {
+    id: 'home-custom',
+    label: 'Trang chủ tự chọn',
+    tag: 'Tự chọn',
+    src: './assets/previews/home-custom.jpg',
+    caption: 'Chọn bố cục rồi đặt khối vào từng ô: sách đang đọc, chuỗi ngày, lịch, trích dẫn và nhiều khối khác.',
+  },
+  {
     id: 'reader-paper',
     label: 'Trang đọc mép giấy',
     tag: 'Trang đọc',
@@ -264,6 +271,10 @@ const HOME_STYLES = {
     title: 'Đơn giản',
     text: 'Bìa lớn của cuốn đang đọc đặt trong khung sách, bên cạnh là phần trăm, thời gian đọc, ước tính còn bao lâu và ngày dự kiến đọc xong. Bên dưới là tên sách, một câu trích dẫn (hoặc phím tắt) và chuỗi ngày đọc.',
   },
+  custom: {
+    title: 'Tự chọn',
+    text: 'Tự xếp trang chủ của mình: chọn một trong 8 bố cục rồi đặt vào mỗi ô một khối trong hơn 40 khối như sách đang đọc, đồng hồ, lịch âm, đếm ngược, trích dẫn, lời nhắn, việc cần làm hay một con vật dễ thương. Giữ vào một ô để đổi khối ngay, hoặc sửa cả trang trên điện thoại qua trang Chuyển tệp. Có 3 kiểu khung: Tiêu đề kẻ, Thẻ nền, Viền mảnh.',
+  },
   desk: {
     title: 'Bàn đọc',
     text: 'Cuốn đang đọc mở trên bàn, một trang là bìa, trang kia là phần đã đọc. Bên cạnh có tách cà phê, cuốn sổ và chú mèo mướp ngủ cuộn tròn.',
@@ -275,6 +286,7 @@ const HOME_IMAGES = {
   shelf: './assets/previews/home-2.jpg',
   desk: './assets/previews/home-3.jpg',
   simple: './assets/previews/home-simple.jpg',
+  custom: './assets/previews/home-custom.jpg',
 };
 
 function setupHomeStyles(showOnDevice) {
