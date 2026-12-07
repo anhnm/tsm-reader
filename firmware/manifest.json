@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.18)",
+  "display_version": "TSM Reader VI (1.0.19)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-06T00:43:46+07:00",
+  "updated_at": "2026-12-07T11:04:11+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.18",
+    "base_version": "1.0.19",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,18 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5032224,
-          "sha256": "ed57cf137db8404aac18dbb79faa6b3a6221084ff692775a1d4e08242fe51209"
+          "size": 5052160,
+          "sha256": "2e2d5c628074998481db8c11bfcd273ccea5402196f40dedf90844118baffba0"
         }
       ]
     }
   ],
   "release_notes": [
+    "Sửa OPDS báo thiếu bộ nhớ (TLS 8d); đổi tên Kho sách miễn phí.",
+    "Cài đặt nhanh: nút +/−, icon to; nút Xoay màn hình khi đọc.",
+    "Khung trang 5 kiểu, chọn trong Hiển thị đọc.",
+    "Ổ USB thành ứng dụng; kệ sách hiện mọi sách; đổi tab nhanh hơn.",
+    "Giới thiệu: thêm Wiki máy đọc sách.",
     "Kho: chữ to, dòng thưa hơn, tiêu đề và nút thẳng hàng.",
     "Nếu tải lỗi: tải tệp .bin từ trang về, gửi vào thư mục gốc thẻ qua Wi‑Fi hoặc USB, rồi Quét lại thẻ TF.",
     "Sửa lỗi cập nhật và ổ USB báo thiếu bộ nhớ: máy tự dọn bộ nhớ rồi thử lại.",
