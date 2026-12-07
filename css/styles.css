@@ -214,6 +214,7 @@ figure.shot.in-device.is-missing .shot-missing { left: 8.486%; top: 4.743%; }
 .feature { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 56px); align-items: end; }
 .feature .shot { aspect-ratio: 684 / 1216; }
 .feature .shot.is-wide { aspect-ratio: 684 / 560; }
+.feature .shot.is-phone { aspect-ratio: 770 / 1592; }
 .feature-text { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
 .feature-text h3 { font-size: clamp(1.5rem, 2.2vw, 2.125rem); font-weight: 600; }
 
