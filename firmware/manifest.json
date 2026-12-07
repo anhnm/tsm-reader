@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.0.23)",
+  "display_version": "TSM Reader VI (1.1.0)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.0.23",
+  "version": "1.1.0",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-07T13:05:44+07:00",
+  "updated_at": "2026-12-07T17:38:55+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.0.23",
+    "base_version": "1.1.0",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,17 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5063968,
-          "sha256": "2efbd470f2e22dce5a9a3a97b8329155944df1f34e72d6433000de3380af487f"
+          "size": 5233264,
+          "sha256": "c5e266f0213f02af2b80b4991f85ca7f60921b2c6d946e31768c3dae0fec0533"
         }
       ]
     }
   ],
   "release_notes": [
+    "Trang chủ Tự chọn: 8 bố cục, hơn 40 khối (sách, đồng hồ, lịch, trích dẫn, lời nhắn, thú cưng dễ thương...).",
+    "Giữ vào một ô trên trang chủ để đổi khối; sửa được cả trên trang web Chuyển tệp.",
+    "Chọn kiểu trang chủ bằng hình thu nhỏ trong Cá nhân hoá.",
+    "3 kiểu khung khối: Tiêu đề kẻ, Thẻ nền, Viền mảnh.",
     "Cập nhật báo thiếu bộ nhớ thì máy tự khởi động lại rồi tự kiểm tra cập nhật.",
     "Giữ lâu nút Chụp màn hình để chụp cả bảng Cài đặt nhanh.",
     "Trang web Chuyển tệp mới cho điện thoại: chỉnh giao diện, màn chờ, đọc sách, sách nói ngay trên web.",
