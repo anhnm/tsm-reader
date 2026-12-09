@@ -70,6 +70,7 @@ code { font-size: 0.92em; background: var(--surface-2); padding: 0.05em 0.3em; }
   transition: transform 160ms var(--ease), background-color 160ms var(--ease);
 }
 .btn:active { transform: translateY(1px) scale(0.98); }
+.btn[hidden] { display: none; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent-press); }
 .btn-secondary, .btn-ghost { background: var(--surface-2); color: var(--ink); }
@@ -330,6 +331,7 @@ dialog::backdrop { background: rgb(0 0 0 / 72%); }
 .dialog-subtitle { color: var(--muted); font-size: 1rem; }
 .dialog-body { padding: 16px 28px; display: flex; flex-direction: column; gap: 18px; }
 .dialog-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: var(--step-small); }
+.dialog-steps.is-four { grid-template-columns: repeat(4, 1fr); }
 .dialog-steps li { background: var(--surface-2); padding: 10px 8px; text-align: center; color: var(--muted); }
 .dialog-steps li[data-state="active"] { background: var(--ink); color: var(--bg); }
 .dialog-steps li[data-state="done"] { background: #2f4a33; color: #e2eedf; }
