@@ -209,7 +209,9 @@ export function createTsmBackup(dialogEl, getManifest = () => null) {
       setStep('save');
       const info = appInfo(data);
       const version = info?.version || 'khong-ro';
-      const name = `${safeName(info?.project) || 'firmware'}-${safeName(version)}-backup.bin`;
+      // Firmware của trang này mang tên dự án Kiikoread_Metalio_S31; tệp sao lưu đặt theo tên TSM Reader.
+      const project = info?.project === 'Kiikoread_Metalio_S31' ? 'TSMReader' : safeName(info?.project) || 'firmware';
+      const name = `${project}-${safeName(version)}-backup.bin`;
       fileURL = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
       saveLink.href = fileURL;
       saveLink.download = name;
