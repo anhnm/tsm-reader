@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0e0d0c">
   <meta
     name="description"
-    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC/XTCH, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh CBZ/XTC, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="icon" href="./favicon.ico?v=20261204" sizes="16x16 32x32 48x48">
@@ -25,9 +25,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261209b">
+  <link rel="stylesheet" href="./css/styles.css?v=20261209d">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261209b"></script>
+  <script type="module" src="./js/app.js?v=20261209d"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -52,11 +52,11 @@
     <!-- Mở đầu: căn phòng tối, chiếc máy là vật duy nhất được chiếu sáng -->
     <section class="hero wrap" id="preview">
       <div class="hero-text" data-rise>
-        <h1>Sách tiếng Việt trên màn mực</h1>
+        <h1>Firmware tiếng Việt cho Metalio 4 Plus</h1>
         <p class="hero-lead">
-          Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus. Máy đọc EPUB, TXT
-          và truyện tranh, nhận sách qua Wi-Fi, có cờ caro, sudoku và một chú thỏ để nuôi. Cài lần đầu bằng cáp USB ngay
-          trên trình duyệt, các bản sau máy tự tải qua Wi-Fi.
+          TSM Reader thay phần mềm trong máy đọc sách Metalio E-Ink 4 Plus, từ menu tới trang sách
+          đều bằng tiếng Việt. Sách EPUB, TXT hay truyện tranh CBZ gửi từ điện thoại qua Wi-Fi là mở
+          đọc được. Miễn phí. Lần đầu cài bằng cáp USB ngay trên trang này, những bản sau máy tự cập nhật.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#install">Cài đặt</a>
@@ -67,10 +67,6 @@
           <div><dt>Đóng gói</dt><dd data-fw-updated>Đang đọc…</dd></div>
           <div><dt>Máy</dt><dd>Metalio 4 Plus · ESP32-S31</dd></div>
         </dl>
-        <div class="hero-try">
-          <p class="hero-try-label">Chọn một màn để xem trên máy:</p>
-          <div id="screen-tabs" class="screen-tabs" role="group" aria-label="Chọn màn hình để xem trên máy"></div>
-        </div>
       </div>
 
       <div class="hero-stage" data-rise>
@@ -90,6 +86,7 @@
             >
           </button>
         </div>
+        <div id="screen-dots" class="screen-dots" role="group" aria-label="Chọn màn hình xem trước"></div>
         <div class="stage-caption" aria-live="polite">
           <strong id="device-screen-tag">Giá sách gỗ</strong>
           <p id="device-screen-caption">
@@ -103,14 +100,10 @@
     <section class="homes wrap" id="homes">
       <div class="homes-text" data-rise>
         <h2>Năm kiểu trang chủ</h2>
-        <p>Chọn kiểu ưng ý trong Cài đặt → Cá nhân hoá → Kiểu trang chủ.</p>
-        <div class="homes-tabs" role="tablist" aria-label="Kiểu trang chủ">
-          <button type="button" role="tab" data-home="classic" aria-selected="false">Cổ điển</button>
-          <button type="button" role="tab" data-home="shelf" aria-selected="true">Giá sách</button>
-          <button type="button" role="tab" data-home="desk" aria-selected="false">Bàn đọc</button>
-          <button type="button" role="tab" data-home="simple" aria-selected="false">Đơn giản</button>
-          <button type="button" role="tab" data-home="custom" aria-selected="false">Tự chọn</button>
-        </div>
+        <p>
+          Chạm vào từng ảnh để xem. Kiểu thứ năm là Cổ điển: bìa sách nằm trên, lối tắt nằm dưới. Đổi
+          kiểu trong Cài đặt → Cá nhân hoá → Kiểu trang chủ.
+        </p>
         <h3 id="home-style-title">Giá sách gỗ</h3>
         <p id="home-style-text">
           Những cuốn đang đọc dựng gáy trên kệ gỗ, cuốn cao cuốn thấp, tên sách in dọc gáy. Góc kệ
@@ -118,18 +111,20 @@
         </p>
         <button type="button" class="text-link" id="home-style-show">Xem to trên máy ↑</button>
       </div>
-      <figure class="homes-plate shot in-device" data-rise>
-        <img
-          id="home-style-img"
-          src="./assets/previews/home-2.jpg"
-          alt="Trang chủ kiểu Giá sách"
-          width="684"
-          height="1216"
-          loading="lazy"
-          onerror="this.closest('figure').classList.add('is-missing')"
-        >
-        <span class="shot-missing" data-glyph="library-big">Ảnh màn hình sẽ cập nhật</span>
-      </figure>
+      <div class="homes-fan" data-rise role="group" aria-label="Các kiểu trang chủ">
+        <button type="button" class="fan-card" data-home="shelf" style="--i:0" aria-pressed="true">
+          <img src="./assets/previews/home-2.jpg" alt="Trang chủ kiểu Giá sách" width="684" height="1216" loading="lazy">
+        </button>
+        <button type="button" class="fan-card" data-home="desk" style="--i:1" aria-pressed="false">
+          <img src="./assets/previews/home-3.jpg" alt="Trang chủ kiểu Bàn đọc" width="684" height="1216" loading="lazy">
+        </button>
+        <button type="button" class="fan-card" data-home="simple" style="--i:2" aria-pressed="false">
+          <img src="./assets/previews/home-simple.jpg" alt="Trang chủ kiểu Đơn giản" width="684" height="1216" loading="lazy">
+        </button>
+        <button type="button" class="fan-card" data-home="custom" style="--i:3" aria-pressed="false">
+          <img src="./assets/previews/home-custom.jpg" alt="Trang chủ kiểu Tự chọn" width="684" height="1216" loading="lazy">
+        </button>
+      </div>
     </section>
 
     <!-- Khối Lễ hội của Trang chủ Tự chọn -->
@@ -207,13 +202,19 @@
             </p>
           </div>
         </article>
-        <article class="feature is-text-only" data-rise>
+        <article class="feature" data-rise>
+          <figure class="shot in-device">
+            <img src="./assets/previews/comic.jpg" alt="Trang truyện tranh với thanh công cụ: chỉnh độ đậm ảnh và nhảy trang" width="684" height="1216" loading="lazy"
+              onerror="this.closest('figure').classList.add('is-missing')">
+            <span class="shot-missing" data-glyph="library-big">Ảnh màn hình sẽ cập nhật</span>
+          </figure>
           <div class="feature-text">
             <h3>Truyện tranh và manga</h3>
             <p>
-              Máy mở được truyện tranh dạng <code>.xtc</code> (đen trắng) và <code>.xtch</code> (4 mức
-              xám). Mỗi trang hiện trọn màn hình, giữ đúng tỉ lệ, không bị cắt. Truyện nằm chung thư
-              viện với sách chữ, có bìa và nhớ trang đang đọc.
+              Tệp <code>.cbz</code> tải trên mạng về chép thẳng vào máy là đọc, không phải chuyển đổi.
+              Trang truyện hiện tràn màn hình, trang đôi nằm ngang tự xoay cho vừa. Tranh quét bị nhạt
+              thì chọn Đậm hoặc Đậm hơn ngay trên thanh công cụ; chạm đúp vào khung nào thì phóng to
+              khung đó. Máy vẫn mở được <code>.xtc</code> và <code>.xtch</code> như trước.
             </p>
           </div>
         </article>
@@ -582,11 +583,11 @@
             Kết nối Metalio và cài đặt
           </button>
           <button type="button" id="open-backup-btn" class="btn btn-secondary btn-wide">
-            Sao lưu firmware đang chạy (.bin)
+            Sao lưu firmware trong máy (.bin)
           </button>
           <p class="card-footnote">
-            Đọc bản firmware đang có trong máy ra tệp .bin để cất đi, phòng khi muốn quay về bản cũ.
-            Chỉ đọc, không ghi gì vào máy, mất khoảng một phút.
+            Đọc bản firmware đang chạy (khoảng một phút), hoặc cả bộ nhớ 16 MB của máy, ra tệp .bin để cất
+            đi. Chỉ đọc, không ghi gì vào máy.
           </p>
         </article>
 
@@ -656,8 +657,8 @@
       <div class="faq-row" data-rise>
         <h3>Máy đọc được những định dạng nào?</h3>
         <p>
-          Sách chữ: EPUB và TXT. Truyện tranh: XTC (đen trắng) và XTCH (4 mức xám), loại tệp ảnh đã
-          dựng sẵn cho màn mực nên lật trang nhanh. PDF, MOBI và AZW3 chưa đọc được; sách dạng này
+          Sách chữ: EPUB và TXT. Truyện tranh: CBZ (tệp nén chứa ảnh JPEG, PNG, WebP hoặc GIF), cùng
+          XTC và XTCH dựng sẵn cho màn mực. PDF, MOBI và AZW3 chưa đọc được; sách dạng này
           anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy.
         </p>
       </div>
@@ -800,8 +801,8 @@
     <div class="dialog-head">
       <div>
         <p class="dialog-kicker">Metalio E-Ink 4 Plus · ESP32-S31</p>
-        <h1 id="backup-dialog-title">Sao lưu firmware đang chạy</h1>
-        <p class="dialog-subtitle">Chỉ đọc, không ghi gì vào máy. Tệp .bin tải về dùng để cài lại qua thẻ TF.</p>
+        <h1 id="backup-dialog-title">Sao lưu firmware</h1>
+        <p class="dialog-subtitle">Chỉ đọc, không ghi gì vào máy.</p>
       </div>
     </div>
 
@@ -812,6 +813,28 @@
         <li data-step="read" data-state="pending">Đọc và kiểm tra</li>
         <li data-step="save" data-state="pending">Lưu tệp</li>
       </ol>
+
+      <fieldset class="mode-fieldset" data-backup-modes>
+        <legend>Sao lưu gì:</legend>
+        <label class="mode-option">
+          <input type="radio" name="backup-mode" value="app" checked>
+          <span class="mode-option-card">
+            <span class="mode-badge safe">Khoảng 5 MB</span>
+            <strong>Firmware đang chạy</strong>
+            <span>Cài lại qua thẻ TF</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="backup-mode" value="full">
+          <span class="mode-option-card">
+            <span class="mode-badge warn">Có mật khẩu Wi-Fi</span>
+            <strong>Toàn bộ bộ nhớ 16 MB</strong>
+            <span>Khôi phục cả máy bằng esptool</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <p class="dialog-mode-note" data-backup-mode-note data-tone="safe"></p>
 
       <div class="status-box" data-backup-status-wrap data-tone="neutral">
         <span data-backup-status role="status" aria-live="polite">Sẵn sàng kết nối.</span>

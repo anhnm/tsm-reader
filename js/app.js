@@ -2,7 +2,7 @@
  * Điều khiển giao diện trang giới thiệu & cài đặt TSM Reader.
  */
 import { createTsmInstaller } from './tsm-installer.js';
-import { createTsmBackup } from './tsm-backup.js?v=20261209b';
+import { createTsmBackup } from './tsm-backup.js?v=20261209d';
 
 const SCREENS = [
   {
@@ -55,6 +55,13 @@ const SCREENS = [
     src: './assets/previews/reader-tools.jpg',
     caption:
       'Mở thanh công cụ và tiêu đề ngay trên trang, chữ vẫn đứng yên, không nhảy trang.',
+  },
+  {
+    id: 'comic',
+    label: 'Truyện tranh',
+    tag: 'Truyện tranh CBZ',
+    src: './assets/previews/comic.jpg',
+    caption: 'Chép tệp CBZ vào là đọc. Chỉnh độ đậm cho tranh quét nhạt, chạm đúp để phóng to một khung.',
   },
   {
     id: 'read-aloud',
@@ -156,25 +163,26 @@ function setupGallery() {
   const screenTag = document.getElementById('device-screen-tag');
   const screenCaption = document.getElementById('device-screen-caption');
   const screenBtn = document.getElementById('device-screen-zoom');
-  const tabsWrap = document.getElementById('screen-tabs');
+  const dotsWrap = document.getElementById('screen-dots');
   const lightbox = document.getElementById('preview-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxCaption = document.getElementById('lightbox-caption');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let activeScreen = SCREENS[0];
-  // Màn nào chưa có ảnh chụp thì ẩn nút của nó và chuyển sang màn kế; thêm ảnh vào là tự hiện.
+  // Màn nào chưa có ảnh chụp thì bỏ chấm của nó và chuyển sang màn kế; thêm ảnh vào là tự hiện.
   screenImg.addEventListener('error', () => {
     const missing = activeScreen;
     const next = SCREENS[(SCREENS.indexOf(missing) + 1) % SCREENS.length];
     SCREENS.splice(SCREENS.indexOf(missing), 1);
-    tabsWrap.querySelector(`[data-screen-id="${missing.id}"]`)?.remove();
+    dotsWrap.querySelector(`[data-screen-id="${missing.id}"]`)?.remove();
     if (SCREENS.length) selectScreen(next, false);
   });
 
   function selectScreen(screen, animate = true) {
     activeScreen = screen;
-    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (animate && !reducedMotion) {
       screenImg.classList.remove('eink-blink');
       // Kích hoạt lại hiệu ứng nháy mực nhẹ khi đổi màn xem trước.
       void screenImg.offsetWidth;
@@ -184,47 +192,73 @@ function setupGallery() {
     screenImg.alt = `Xem trước màn hình ${screen.label} trên TSM Reader`;
     screenTag.textContent = screen.tag;
     screenCaption.textContent = screen.caption;
-
-    tabsWrap.querySelectorAll('button[data-screen-id]').forEach((btn) => {
-      const isActive = btn.dataset.screenId === screen.id;
-      btn.setAttribute('aria-pressed', String(isActive));
-      btn.classList.toggle('is-active', isActive);
+    dotsWrap.querySelectorAll('button[data-screen-id]').forEach((dot) => {
+      dot.setAttribute('aria-current', String(dot.dataset.screenId === screen.id));
     });
   }
 
-  SCREENS.forEach((screen) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'screen-tab';
-    btn.dataset.screenId = screen.id;
-    btn.textContent = screen.label;
-    btn.addEventListener('click', () => {
-      stopCycle();
-      selectScreen(screen, true);
-    });
-    tabsWrap.appendChild(btn);
-  });
+  function step(delta) {
+    const i = SCREENS.indexOf(activeScreen);
+    selectScreen(SCREENS[(i + delta + SCREENS.length) % SCREENS.length], true);
+  }
 
-  selectScreen(SCREENS[0], false);
-
-  // Tự đổi màn chậm rãi như ai đó đang bấm thử máy; dừng khi người xem tự chọn.
+  // Tự chuyển màn chậm rãi như ai đó đang bấm thử máy; người xem chọn hay vuốt thì đếm lại từ đầu.
   let cycle = null;
   function stopCycle() {
     clearInterval(cycle);
     cycle = null;
   }
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  function startCycle() {
+    stopCycle();
+    if (reducedMotion) return;
     cycle = setInterval(() => {
-      if (document.hidden) return;
-      const i = SCREENS.indexOf(activeScreen);
-      selectScreen(SCREENS[(i + 1) % SCREENS.length], true);
-    }, 6000);
+      if (!document.hidden && !lightbox?.open) step(1);
+    }, 5000);
   }
 
+  SCREENS.forEach((screen) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'screen-dot';
+    dot.dataset.screenId = screen.id;
+    dot.setAttribute('aria-label', screen.label);
+    dot.title = screen.label;
+    dot.addEventListener('click', () => {
+      selectScreen(screen, true);
+      startCycle();
+    });
+    dotsWrap.appendChild(dot);
+  });
+
+  selectScreen(SCREENS[0], false);
+  startCycle();
+
+  // Vuốt ngang trên màn máy để chuyển; chạm thường vẫn mở ảnh to.
+  let swipeX = null;
+  let swiped = false;
+  screenBtn?.addEventListener('pointerdown', (e) => {
+    swipeX = e.clientX;
+    swiped = false;
+  });
+  screenBtn?.addEventListener('pointerup', (e) => {
+    if (swipeX === null) return;
+    const dx = e.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(dx) < 40) return;
+    swiped = true;
+    step(dx < 0 ? 1 : -1);
+    startCycle();
+  });
+  screenBtn?.addEventListener('pointercancel', () => {
+    swipeX = null;
+  });
 
   if (screenBtn && lightbox) {
     screenBtn.addEventListener('click', () => {
-      stopCycle();
+      if (swiped) {
+        swiped = false;
+        return;
+      }
       lightboxImg.src = screenImg.src;
       lightboxImg.alt = screenImg.alt;
       lightboxTitle.textContent = `${activeScreen.label} · ${activeScreen.tag}`;
@@ -254,8 +288,8 @@ function setupGallery() {
   return (id) => {
     const screen = SCREENS.find((s) => s.id === id);
     if (!screen) return;
-    stopCycle();
     selectScreen(screen, true);
+    startCycle();
   };
 }
 
@@ -282,32 +316,26 @@ const HOME_STYLES = {
   },
 };
 
-const HOME_IMAGES = {
-  classic: './assets/previews/home-1.jpg',
-  shelf: './assets/previews/home-2.jpg',
-  desk: './assets/previews/home-3.jpg',
-  simple: './assets/previews/home-simple.jpg',
-  custom: './assets/previews/home-custom.jpg',
-};
-
 function setupHomeStyles(showOnDevice) {
-  const img = document.getElementById('home-style-img');
   const title = document.getElementById('home-style-title');
   const text = document.getElementById('home-style-text');
   const showBtn = document.getElementById('home-style-show');
-  const tabs = document.querySelectorAll('[data-home]');
-  if (!img || !tabs.length) return;
+  const cards = document.querySelectorAll('.fan-card[data-home]');
+  if (!cards.length) return;
   let current = 'shelf';
 
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      current = tab.dataset.home;
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
-      img.closest('figure').classList.remove('is-missing');
-      img.src = HOME_IMAGES[current];
-      img.alt = `Trang chủ kiểu ${HOME_STYLES[current].title}`;
-      title.textContent = HOME_STYLES[current].title;
-      text.textContent = HOME_STYLES[current].text;
+  // Rút một thẻ khỏi quạt: thẻ đó nổi lên trên, chữ bên trái đổi theo.
+  function pick(card) {
+    current = card.dataset.home;
+    cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+    title.textContent = HOME_STYLES[current].title;
+    text.textContent = HOME_STYLES[current].text;
+  }
+  cards.forEach((card) => {
+    card.addEventListener('click', () => pick(card));
+    card.addEventListener('focus', () => pick(card));
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') pick(card);
     });
   });
 
