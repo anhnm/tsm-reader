@@ -3,7 +3,7 @@
  * Chỉ đọc: tìm khe OTA máy đang chạy, đọc đúng độ dài ảnh ứng dụng, đối chiếu MD5 từng lần đọc và
  * SHA-256 gắn trong ảnh, rồi cho tải về. Không ghi gì vào Flash; xong thì khởi động lại máy.
  */
-import { require, parsePartitions, runningApp, appImageLength, appInfo } from './metalio-flash-core.js';
+import { require, parsePartitions, runningApp, appImageLength, appInfo } from './metalio-flash-core.js?v=20261209b';
 import { connectS31, prepareS31Flash, connectionMessage } from './metalio-connection.js';
 import { readS31Flash } from './metalio-flash-reader.js';
 

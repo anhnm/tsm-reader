@@ -2,7 +2,7 @@
  * Điều khiển giao diện trang giới thiệu & cài đặt TSM Reader.
  */
 import { createTsmInstaller } from './tsm-installer.js';
-import { createTsmBackup } from './tsm-backup.js';
+import { createTsmBackup } from './tsm-backup.js?v=20261209b';
 
 const SCREENS = [
   {
