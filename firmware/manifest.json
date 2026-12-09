@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.3.6)",
+  "display_version": "TSM Reader VI (1.3.7)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-09T15:59:57+07:00",
+  "updated_at": "2026-12-09T16:21:53+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.3.6",
+    "base_version": "1.3.7",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4987552,
-          "sha256": "1ecdd3e58ea53ebce0e936752673287abad1cf7ab2d4720b4a0ef02c13ed56f8"
+          "size": 4988048,
+          "sha256": "25fc46fda04c6693d0ca74f0ec900fc3cd27de102d98dc6f7151515a00cd38bc"
         }
       ]
     }
   ],
   "release_notes": [
+    "Hiệu ứng Gợn sóng: nền không còn xám dần sau khi lật.",
+    "Đen trắng nhanh: ngừng lật 1 giây thì chữ tự mịn lại, hết răng cưa.",
     "Tệp, Ổ USB, Wi-Fi, OPDS, Ghi chú, Ghi âm làm lại đồng bộ kiểu Cài đặt.",
     "Màn khoá mới: Bìa sách và Lịch & trích dẫn.",
     "Sửa Đọc to không ra tiếng khi máy thiếu bộ nhớ; tìm tai nghe Bluetooth chờ lâu hơn.",
