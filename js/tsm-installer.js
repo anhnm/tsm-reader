@@ -12,6 +12,7 @@ import {
 import { connectS31, prepareS31Flash, connectionMessage } from './metalio-connection.js';
 import { readS31Flash, verifyS31Flash } from './metalio-flash-reader.js?v=20261211a';
 import { prepareFirmwareBundle } from './flasher-integrity.js';
+import { CLEAN_REGIONS, findVcom, buildCleanNvs, eraseS31Region } from './metalio-clean-install.js';
 
 const STEP_KEYS = ['verify', 'connect', 'inspect', 'write', 'reboot'];
 
@@ -83,7 +84,7 @@ export function createTsmInstaller(dialogEl) {
     const mode = getMode();
     if (mode === 'fresh') {
       modeNoteEl.textContent =
-        'Chế độ Cài mới toàn phần sẽ ghi đủ 4 phần (bootloader, phân vùng, OTA, ứng dụng) và xóa cài đặt cũ trong bộ nhớ máy (NVS). Toàn bộ sách, phông chữ và dữ liệu trên thẻ nhớ TF được giữ nguyên.';
+        'Cài mới toàn phần xoá sạch mọi thứ của firmware cũ trong máy (cài đặt, Wi-Fi, mã khoá, lịch sử đọc trong bộ nhớ trong, khe ứng dụng cũ), chỉ giữ lại hệ số VCOM của màn hình. Mất khoảng 1–2 phút. Sách, phông chữ và dữ liệu trên thẻ nhớ TF vẫn giữ nguyên.';
       modeNoteEl.dataset.tone = 'warn';
     } else {
       modeNoteEl.textContent =
@@ -329,6 +330,19 @@ export function createTsmInstaller(dialogEl) {
         );
       }
 
+      let cleanNvs = null;
+      if (plan.full) {
+        const app = bundle.parts.find((p) => p.name === 'firmware.bin');
+        require(app && app.offset === 0x10000, 'Gói cài mới phải đặt ứng dụng ở khe ota_0.');
+        const vcom = findVcom(protectedBefore.slice(0x1000, 0x5000));
+        cleanNvs = buildCleanNvs(vcom);
+        appendLog(
+          vcom == null
+            ? 'Không tìm thấy hệ số VCOM đã chỉnh trong máy → màn hình sẽ dùng mặc định 1500 mV.'
+            : `Giữ lại hệ số VCOM của màn hình: ${vcom} mV. Mọi cài đặt khác sẽ bị xoá.`
+        );
+      }
+
       // Bước 4: Ghi firmware & đối chiếu MD5 trên chip.
       checking = false;
       writing = true;
@@ -388,10 +402,24 @@ export function createTsmInstaller(dialogEl) {
       }
       imageVerified = true;
 
-      if (isFreshMode) {
-        setStatus('Firmware đã khớp MD5, đang dọn sạch vùng cài đặt cũ (NVS)…', 'working');
+      if (plan.full) {
+        for (let i = 0; i < CLEAN_REGIONS.length; i++) {
+          const region = CLEAN_REGIONS[i];
+          setStatus(
+            `Đang xoá sạch dữ liệu firmware cũ (${i + 1}/${CLEAN_REGIONS.length}): ${region.label}…`,
+            'working'
+          );
+          const how = await eraseS31Region(loader, region);
+          await verifyS31Flash(loader, region.address, new Uint8Array(region.size).fill(255));
+          appendLog(
+            `Đã xoá sạch ${region.name} @ 0x${region.address.toString(16)} (${(region.size / 1048576).toFixed(
+              2
+            )} MB, ${how === 'erase' ? 'lệnh xoá' : 'ghi 0xFF'}), MD5 xác nhận trống.`
+          );
+        }
+        setStatus('Đang dựng lại vùng cài đặt (NVS) sạch…', 'working');
         await loader.writeFlash({
-          fileArray: [{ address: 0x9000, data: new Uint8Array(0x4000).fill(255) }],
+          fileArray: [{ address: 0x9000, data: cleanNvs }],
           flashSize: 'keep',
           flashMode: 'keep',
           flashFreq: 'keep',
@@ -427,8 +455,8 @@ export function createTsmInstaller(dialogEl) {
           equal(after.slice(0x7000), protectedBefore.slice(0x7000)),
           'Vùng phy_init bị ảnh hưởng ngoài dự kiến.'
         );
-        require(after.slice(0x1000, 0x5000).every((v) => v === 255), 'Xóa NVS chưa sạch hoàn toàn.');
-        appendLog('Đã xác nhận phân vùng mới, OTA mới và phy_init hợp lệ 100%.');
+        require(equal(after.slice(0x1000, 0x5000), cleanNvs), 'Dựng lại NVS sạch chưa đúng.');
+        appendLog('Đã xác nhận phân vùng mới, OTA mới, NVS sạch và phy_init hợp lệ 100%.');
       }
 
       // Bước 5: Khởi động lại S31 bằng watchdog_reset (không ghi eFuse).

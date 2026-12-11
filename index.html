@@ -39,7 +39,7 @@
   <link rel="preload" href="./assets/fonts/bokerlam.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/styles.css?v=20261211zc">
   <script>document.documentElement.classList.add('js','intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},2500);</script>
-  <script type="module" src="./js/app.js?v=20261211o"></script>
+  <script type="module" src="./js/app.js?v=20261211p"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -233,7 +233,7 @@
           <p>
             <span class="runin">Bấm cài đặt và chọn cổng.</span> Trình cài kiểm tra gói tải về và đúng chip,
             ghi trong khoảng 40 giây, đọc lại để đối chiếu rồi mới khởi động máy. Cập nhật thì giữ nguyên cài
-            đặt và tiến độ đọc; cài mới toàn phần xoá cài đặt trong máy, còn sách trên thẻ nhớ vẫn nguyên.
+            đặt và tiến độ đọc; cài mới toàn phần xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), còn sách trên thẻ nhớ vẫn nguyên.
           </p>
           <div class="install-actions">
             <button type="button" id="open-flasher-btn" class="btn btn-primary" disabled>Kết nối máy và cài đặt</button>
@@ -312,7 +312,7 @@
         <h3>Cài đặt có làm mất sách hay ván game không?</h3>
         <p>
           Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì
-          xoá cài đặt trong máy, nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
+          xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
         </p>
       </div>
       <div class="faq-row" data-rise>
@@ -496,7 +496,7 @@
           <input type="radio" name="dialog-install-mode" value="fresh">
           <span class="mode-option-card">
             <strong>Cài mới toàn phần</strong>
-            <span>Từ firmware gốc hoặc firmware khác. Xoá cài đặt.</span>
+            <span>Từ firmware gốc hoặc firmware khác. Xoá sạch dữ liệu cũ.</span>
           </span>
         </label>
       </fieldset>
