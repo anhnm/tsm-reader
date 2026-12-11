@@ -8,7 +8,7 @@
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-11T14:28:47+07:00",
+  "updated_at": "2026-12-11T14:38:36+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
@@ -41,13 +41,15 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5056144,
-          "sha256": "c78a62d9b58b89475188851ae3df12fc6fe981029bf4be08a6b56f9c7a697e89"
+          "size": 5066560,
+          "sha256": "8a05a4c8047450073f50b6b8f72660bdaa57de96f47405d828f6dca2ee0a9208"
         }
       ]
     }
   ],
   "release_notes": [
+    "Có lại Việc cần làm trong tab Ứng dụng.",
+    "Chọn lối tắt dễ hơn: chạm ô ở trên rồi chọn app; app đã gỡ không còn hiện.",
     "Chữ giao diện nét như chữ trong sách (Cài đặt, Ứng dụng, Tệp). Tắt được ở Cài đặt › Hiển thị › Làm mới trang chủ.",
     "Màn Pin: \"Đã dùng\" không còn tự về 1 phút khi không cắm sạc.",
     "Máy ghi nhật ký mở sách vào .metalio_s31/book-open.log để tìm lỗi không mở được sách.",
