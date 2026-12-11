@@ -17,6 +17,98 @@
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="canonical" href="https://anhnm.github.io/tsm-reader/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="alternate" type="text/plain" title="Tóm tắt cho AI" href="./llms.txt">
+  <script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TSM Reader",
+  "url": "https://anhnm.github.io/tsm-reader/",
+  "inLanguage": "vi"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TSM Reader",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Metalio E-Ink 4 Plus (ESP32-S31)",
+  "inLanguage": "vi",
+  "url": "https://anhnm.github.io/tsm-reader/",
+  "image": "https://anhnm.github.io/tsm-reader/og-image.png",
+  "isAccessibleForFree": true,
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "VND"
+  },
+  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh CBZ/XTC, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Máy đọc được những định dạng nào?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sách chữ: EPUB và TXT. Truyện tranh: CBZ (tệp nén chứa ảnh JPEG, PNG, WebP hoặc GIF), cùng XTC và XTCH dựng sẵn cho màn mực. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Cài đặt có làm mất sách hay ván game không?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Trình cài đặt có an toàn cho máy không?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó so mã MD5 rồi mới khởi động lại."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Có bản sao lưu 16 MB cũ, khôi phục thế nào?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Sao không cài được trên điện thoại hay Safari?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Máy bị treo hoặc lỗi sau khi cài?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi máy đang chạy: tín hiệu mở cổng làm ESP32-S31 khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm tệp log."
+    }
+   }
+  ]
+ }
+]
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TSM Reader">
   <meta property="og:locale" content="vi_VN">
