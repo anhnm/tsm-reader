@@ -599,6 +599,10 @@ kbd {
   color: #bbbbbb;
 }
 .footer-legal p { margin: 0; max-width: 70ch; }
+.footer-legal { flex-wrap: wrap; }
+.footer-legal-text { flex: 1 1 100%; }
+.footer-legal-text p { max-width: none; }
+.footer-legal-text + a { margin-left: auto; }
 .footer-legal-text p + p { margin-top: 1em; }
 .footer-legal b { font-weight: 400; color: var(--bg); }
 .footer-legal a { color: var(--bg); }
