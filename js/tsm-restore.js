@@ -19,10 +19,15 @@ const describe = (info) => (info ? `bản ${info.version || '?'} (${info.project
 
 // Kiểm tra tệp sao lưu, không cần máy. Trả về thông tin bản firmware sẽ chạy sau khi khôi phục.
 export async function inspectBackup(data) {
+  const appOnly = data[0] === 0xe9 && data.length < 0x600000; // ảnh firmware ứng dụng: bản sao lưu 5 MB
+  const appVersion = appOnly ? appInfo(data)?.version : '';
   require(
     data.length === FLASH_SIZE,
-    data[0] === 0xe9 && data.length < 0x600000  // ảnh firmware ứng dụng: bản sao lưu 5 MB
-      ? 'Đây là bản sao lưu firmware (khoảng 5 MB), không phải bản toàn bộ 16 MB. Bản này cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.'
+    appOnly
+      ? `Đây chỉ là firmware ${appVersion ? `bản ${appVersion} ` : ''}(khoảng 5 MB), không phải bản toàn bộ 16 MB, ` +
+        'và không chứa cài đặt, lịch sử đọc hay Wi-Fi. Cài đặt nằm trong các tệp Kiikoread-settings… ở thư mục gốc thẻ TF: ' +
+        'trên máy vào Cài đặt → Sao lưu & khôi phục → Khôi phục từ thẻ TF. Firmware này cài lại qua Cài đặt → Cập nhật hệ thống → ' +
+        'Cập nhật thẻ TF; nếu máy đang chạy đúng bản đó thì sẽ báo trùng phiên bản, không cần cài.'
       : `Tệp có ${data.length.toLocaleString('vi-VN')} byte, bản sao lưu toàn bộ phải đúng 16.777.216 byte. Tệp có thể bị lỗi khi sao lưu.`
   );
   const boot = data.subarray(BOOTLOADER_AT, BOOTLOADER_AT + 24);

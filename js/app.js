@@ -4,7 +4,7 @@
 import { createTsmInstaller } from './tsm-installer.js?v=20261211a';
 import { createTsmBackup } from './tsm-backup.js?v=20261211c';
 import { initFeedback } from './feedback.js?v=20261211b';
-import { createTsmRestore } from './tsm-restore.js?v=20261211d';
+import { createTsmRestore } from './tsm-restore.js?v=20261211e';
 
 const MANIFEST_URL = new URL('./firmware/manifest.json', window.location.href).href;
 const TZ = 'Asia/Ho_Chi_Minh';
