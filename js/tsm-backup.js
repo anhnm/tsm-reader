@@ -254,7 +254,7 @@ export function createTsmBackup(dialogEl, getManifest = () => null) {
         saveLink.hidden = false;
         saveLink.click();
         appendLog(`Tệp sao lưu: ${name} · SHA-256 ${hex(sha)}`);
-        appendLog(`Khôi phục cả máy: python -m esptool --chip esp32s31 -p <cổng> write-flash 0x0 ${name}`);
+        appendLog(`Khôi phục cả máy: nút "Khôi phục bản sao lưu 16 MB" trên trang này, hoặc python -m esptool --chip esp32s31 -p <cổng> write-flash 0x0 ${name}`);
         await rebootDevice(loader);
         setStep('done');
         setProgress(100);

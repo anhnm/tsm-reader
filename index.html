@@ -25,9 +25,9 @@
     href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wdth,wght@75..150,300..900&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="./css/styles.css?v=20261211d">
+  <link rel="stylesheet" href="./css/styles.css?v=20261211e">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="module" src="./js/app.js?v=20261211b"></script>
+  <script type="module" src="./js/app.js?v=20261211c"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -586,9 +586,12 @@
           <button type="button" id="open-backup-btn" class="btn btn-secondary btn-wide">
             Sao lưu firmware trong máy (.bin)
           </button>
+          <button type="button" id="open-restore-btn" class="btn btn-secondary btn-wide">
+            Khôi phục bản sao lưu 16 MB
+          </button>
           <p class="card-footnote">
-            Đọc bản firmware đang chạy (khoảng một phút), hoặc cả bộ nhớ 16 MB của máy, ra tệp .bin để cất
-            đi. Chỉ đọc, không ghi gì vào máy.
+            Sao lưu đọc bản firmware đang chạy (khoảng một phút), hoặc cả bộ nhớ 16 MB của máy, ra tệp .bin
+            để cất đi, không ghi gì vào máy. Khôi phục ghi lại bản 16 MB đó, đưa máy về đúng như lúc sao lưu.
           </p>
         </article>
 
@@ -907,7 +910,7 @@
           <span class="mode-option-card">
             <span class="mode-badge warn">Có mật khẩu Wi-Fi</span>
             <strong>Toàn bộ bộ nhớ 16 MB</strong>
-            <span>Khôi phục cả máy bằng esptool</span>
+            <span>Khôi phục cả máy ngay trên trang này</span>
           </span>
         </label>
       </fieldset>
@@ -939,6 +942,62 @@
       <button type="button" class="btn btn-primary" data-backup-start autofocus>
         Chọn cổng USB và sao lưu
       </button>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại khôi phục bản sao lưu 16 MB (tsm-restore.js dùng các data-* bên trong) -->
+  <dialog id="restore-dialog" class="flash-dialog" closedby="closerequest" aria-labelledby="restore-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker">Metalio E-Ink 4 Plus · ESP32-S31</p>
+        <h1 id="restore-dialog-title">Khôi phục bản sao lưu</h1>
+        <p class="dialog-subtitle">Ghi lại toàn bộ 16 MB từ tệp sao lưu của chính máy này.</p>
+      </div>
+    </div>
+
+    <div class="dialog-body">
+      <ol class="dialog-steps" aria-label="Tiến trình khôi phục">
+        <li data-step="file" data-state="pending">Kiểm tra tệp</li>
+        <li data-step="connect" data-state="pending">Kết nối S31</li>
+        <li data-step="inspect" data-state="pending">Đọc máy</li>
+        <li data-step="write" data-state="pending">Ghi và đối chiếu</li>
+        <li data-step="reboot" data-state="pending">Khởi động lại</li>
+      </ol>
+
+      <p class="dialog-mode-note" data-tone="warn">
+        Máy sẽ về đúng như lúc sao lưu: firmware, cài đặt, Wi-Fi và tiến độ đọc lưu trong máy. Mọi thứ trong
+        bộ nhớ máy hiện giờ bị ghi đè; sách và dữ liệu trên thẻ nhớ TF không bị đụng tới. Chỉ dùng bản sao lưu
+        của chính máy này.
+      </p>
+
+      <div class="restore-file">
+        <input id="restore-file" type="file" accept=".bin,application/octet-stream" data-restore-file>
+        <label for="restore-file" class="btn btn-light btn-sm" data-restore-pick>Chọn tệp sao lưu…</label>
+        <dl class="restore-summary" data-restore-summary hidden></dl>
+      </div>
+
+      <div class="status-box" data-restore-status-wrap data-tone="neutral">
+        <span data-restore-status role="status" aria-live="polite">Chọn tệp sao lưu toàn bộ 16 MB.</span>
+      </div>
+
+      <div class="progress-row">
+        <progress data-restore-progress max="100" value="0" aria-label="Tiến độ khôi phục"></progress>
+        <span class="progress-percent" data-restore-percent>0%</span>
+      </div>
+
+      <details class="log-details">
+        <summary>Xem nhật ký kết nối và kiểm tra chi tiết</summary>
+        <pre class="log-output" data-restore-log></pre>
+      </details>
+
+      <p class="dialog-guard-msg" data-restore-guard>
+        Đang ghi vào máy — đừng đóng tab hay rút cáp USB, máy sẽ không khởi động được nếu dừng giữa chừng.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" data-restore-close>Đóng</button>
+      <button type="button" class="btn btn-primary" data-restore-start disabled>Chọn cổng USB và khôi phục</button>
     </div>
   </dialog>
 

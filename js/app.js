@@ -2,8 +2,9 @@
  * Điều khiển giao diện trang giới thiệu & cài đặt TSM Reader.
  */
 import { createTsmInstaller } from './tsm-installer.js?v=20261211a';
-import { createTsmBackup } from './tsm-backup.js?v=20261211a';
+import { createTsmBackup } from './tsm-backup.js?v=20261211c';
 import { initFeedback } from './feedback.js?v=20261211b';
+import { createTsmRestore } from './tsm-restore.js?v=20261211c';
 
 const SCREENS = [
   {
@@ -412,6 +413,12 @@ async function initFirmwareAndInstaller() {
   if (backupBtn && backupDialog) {
     const backup = createTsmBackup(backupDialog, () => snapshot?.manifest);
     backupBtn.addEventListener('click', () => backup.open());
+  }
+  const restoreBtn = document.getElementById('open-restore-btn');
+  const restoreDialog = document.getElementById('restore-dialog');
+  if (restoreBtn && restoreDialog) {
+    const restore = createTsmRestore(restoreDialog);
+    restoreBtn.addEventListener('click', () => restore.open());
   }
 
   try {
