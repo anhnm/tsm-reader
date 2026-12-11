@@ -21,7 +21,7 @@ const describe = (info) => (info ? `bản ${info.version || '?'} (${info.project
 export async function inspectBackup(data) {
   require(
     data.length === FLASH_SIZE,
-    data.length > 0 && data.length < 0x600000
+    data[0] === 0xe9 && data.length < 0x600000  // ảnh firmware ứng dụng: bản sao lưu 5 MB
       ? 'Đây là bản sao lưu firmware (khoảng 5 MB), không phải bản toàn bộ 16 MB. Bản này cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.'
       : `Tệp có ${data.length.toLocaleString('vi-VN')} byte, bản sao lưu toàn bộ phải đúng 16.777.216 byte. Tệp có thể bị lỗi khi sao lưu.`
   );

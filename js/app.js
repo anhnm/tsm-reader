@@ -4,7 +4,7 @@
 import { createTsmInstaller } from './tsm-installer.js?v=20261211a';
 import { createTsmBackup } from './tsm-backup.js?v=20261211c';
 import { initFeedback } from './feedback.js?v=20261211b';
-import { createTsmRestore } from './tsm-restore.js?v=20261211c';
+import { createTsmRestore } from './tsm-restore.js?v=20261211d';
 
 const SCREENS = [
   {
