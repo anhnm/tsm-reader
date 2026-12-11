@@ -6,143 +6,9 @@ import { createTsmBackup } from './tsm-backup.js?v=20261211c';
 import { initFeedback } from './feedback.js?v=20261211b';
 import { createTsmRestore } from './tsm-restore.js?v=20261211d';
 
-const SCREENS = [
-  {
-    id: 'home-shelf',
-    label: 'Trang chủ giá sách',
-    tag: 'Giá sách gỗ',
-    src: './assets/previews/home-2.jpg',
-    caption: 'Sách đang đọc dựng gáy trên kệ gỗ, cạnh chậu cây và một chú mèo đen đang ngủ.',
-  },
-  {
-    id: 'home-desk',
-    label: 'Trang chủ bàn đọc',
-    tag: 'Bàn đọc',
-    src: './assets/previews/home-3.jpg',
-    caption: 'Cuốn sách đang đọc mở trên bàn, cạnh tách cà phê và chú mèo mướp ngủ cuộn tròn.',
-  },
-  {
-    id: 'home-classic',
-    label: 'Trang chủ cổ điển',
-    tag: 'Cổ điển',
-    src: './assets/previews/home-1.jpg',
-    caption: 'Bìa sách đang đọc và phần trăm đã đọc ở trên, lối tắt tới thư viện, trò chơi, tiện ích ở dưới.',
-  },
-  {
-    id: 'home-simple',
-    label: 'Trang chủ đơn giản',
-    tag: 'Đơn giản',
-    src: './assets/previews/home-simple.jpg',
-    caption: 'Bìa lớn của cuốn đang đọc, thời gian đọc, ngày dự kiến xong, một câu trích dẫn và chuỗi ngày đọc.',
-  },
-  {
-    id: 'home-custom',
-    label: 'Trang chủ tự chọn',
-    tag: 'Tự chọn',
-    src: './assets/previews/home-custom.jpg',
-    caption: 'Chọn bố cục rồi đặt khối vào từng ô: sách đang đọc, chuỗi ngày, lịch, trích dẫn và nhiều khối khác.',
-  },
-  {
-    id: 'reader-paper',
-    label: 'Trang đọc mép giấy',
-    tag: 'Trang đọc',
-    src: './assets/previews/reader-paper.jpg',
-    caption:
-      'Viền như mép sách giấy, góc gấp bên phải; tên chương và phần trăm đã đọc ở đáy trang.',
-  },
-  {
-    id: 'reader-tools',
-    label: 'Công cụ đọc',
-    tag: 'Menu không xô chữ',
-    src: './assets/previews/reader-tools.jpg',
-    caption:
-      'Mở thanh công cụ và tiêu đề ngay trên trang, chữ vẫn đứng yên, không nhảy trang.',
-  },
-  {
-    id: 'comic',
-    label: 'Truyện tranh',
-    tag: 'Truyện tranh CBZ',
-    src: './assets/previews/comic.jpg',
-    caption: 'Chép tệp CBZ vào là đọc. Chỉnh độ đậm cho tranh quét nhạt, chạm đúp để phóng to một khung.',
-  },
-  {
-    id: 'read-aloud',
-    label: 'Đọc thành tiếng',
-    tag: 'Đọc thành tiếng',
-    src: './assets/previews/docsach.jpg',
-    caption: 'Máy đọc sách qua loa trong: chỉnh âm lượng, tốc độ, tạm dừng, gạch chân câu đang đọc.',
-  },
-  {
-    id: 'quick-settings',
-    label: 'Cài đặt nhanh',
-    tag: 'Vuốt từ mép trên',
-    src: './assets/previews/quick-settings.jpg',
-    caption:
-      'Bảy nút bật tắt Wi-Fi, Bluetooth, đèn nền, rung, khoá chạm, chế độ tối, làm mới; hai thanh chỉnh độ sáng và độ ấm.',
-  },
-  {
-    id: 'pomodoro',
-    label: 'Hẹn giờ',
-    tag: 'Pomodoro',
-    src: './assets/previews/pomodoro.jpg',
-    caption: 'Vòng đếm ngược với số phút thật to. Chọn 25/5, 50/10 hoặc tự đặt; máy đếm số phiên trong ngày.',
-  },
-  {
-    id: 'id-card',
-    label: 'Thẻ ID',
-    tag: 'Thẻ nhân viên',
-    src: './assets/previews/id-card.jpg',
-    caption: 'Thẻ nhân viên hoặc sinh viên có ảnh và mã vạch; mặt sau là mã QR để người khác lưu danh bạ.',
-  },
-  {
-    id: 'nameplate',
-    label: 'Bảng tên',
-    tag: 'Biển để bàn',
-    src: './assets/previews/bang-ten.jpg',
-    caption: 'Tên để bàn hoặc biển Đang họp, Đi vắng, Không làm phiền; xoay ngang dọc, bốn kiểu khung.',
-  },
-  {
-    id: 'weather',
-    label: 'Thời tiết',
-    tag: 'Open-Meteo',
-    src: './assets/previews/thoi-tiet.jpg',
-    caption: 'Nhiệt độ theo giờ, dự báo 7 ngày, độ ẩm, gió và chỉ số UV. Không cần đăng ký tài khoản.',
-  },
-  {
-    id: 'game-caro',
-    label: 'Cờ Caro 15×15',
-    tag: 'Đấu máy hoặc 2 người',
-    src: './assets/previews/game-caro.jpg',
-    caption:
-      'Bàn 15×15, chơi với máy hoặc hai người chung một máy. Đi nhầm thì hoàn tác, ván dở tự lưu.',
-  },
-  {
-    id: 'game-nonogram',
-    label: 'Nonogram 10×10',
-    tag: 'Giải bằng suy luận',
-    src: './assets/previews/game-nonogram.jpg',
-    caption:
-      'Bảng 5×5, 8×8 hoặc 10×10. Đề nào cũng giải được bằng suy luận, không phải đoán.',
-  },
-  {
-    id: 'game-sea-battle',
-    label: 'Sea Battle',
-    tag: 'Bắn tàu',
-    src: './assets/previews/game-sea-battle.jpg',
-    caption:
-      'Tự xếp hạm đội hoặc để máy xếp ngẫu nhiên, rồi thay phiên bắn với máy.',
-  },
-  {
-    id: 'web-transfer',
-    label: 'Web truyền sách',
-    tag: 'Qua Wi-Fi',
-    src: './assets/previews/web-transfer.jpg',
-    caption:
-      'Mở thẻ nhớ của máy ngay trên điện thoại để chép sách, đổi tên, sao chép, xoá.',
-  },
-];
-
 const MANIFEST_URL = new URL('./firmware/manifest.json', window.location.href).href;
+const TZ = 'Asia/Ho_Chi_Minh';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes)) return '—';
@@ -153,206 +19,223 @@ function formatDateVi(iso) {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat('vi-VN', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'Asia/Ho_Chi_Minh',
-  }).format(d);
+  return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: TZ }).format(d);
 }
 
-function setupGallery() {
-  const screenImg = document.getElementById('device-screen-img');
-  const screenTag = document.getElementById('device-screen-tag');
-  const screenCaption = document.getElementById('device-screen-caption');
-  const screenBtn = document.getElementById('device-screen-zoom');
-  const dotsWrap = document.getElementById('screen-dots');
+function formatMonthVi(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric', timeZone: TZ }).format(d);
+}
+
+const fullSrc = (frame) => frame.querySelector('img').getAttribute('src').replace('/previews/sm/', '/previews/');
+
+// Hộp xem cỡ thật, dùng chung cho quạt trên bìa và các mục "Trên máy".
+function setupLightbox() {
   const lightbox = document.getElementById('preview-lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxTitle = document.getElementById('lightbox-title');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let activeScreen = SCREENS[0];
-  // Màn nào chưa có ảnh chụp thì bỏ chấm của nó và chuyển sang màn kế; thêm ảnh vào là tự hiện.
-  screenImg.addEventListener('error', () => {
-    const missing = activeScreen;
-    const next = SCREENS[(SCREENS.indexOf(missing) + 1) % SCREENS.length];
-    SCREENS.splice(SCREENS.indexOf(missing), 1);
-    dotsWrap.querySelector(`[data-screen-id="${missing.id}"]`)?.remove();
-    if (SCREENS.length) selectScreen(next, false);
-  });
-
-  function selectScreen(screen, animate = true) {
-    activeScreen = screen;
-    if (animate && !reducedMotion) {
-      screenImg.classList.remove('eink-blink');
-      // Kích hoạt lại hiệu ứng nháy mực nhẹ khi đổi màn xem trước.
-      void screenImg.offsetWidth;
-      screenImg.classList.add('eink-blink');
-    }
-    screenImg.src = screen.src;
-    screenImg.alt = `Xem trước màn hình ${screen.label} trên TSM Reader`;
-    screenTag.textContent = screen.tag;
-    screenCaption.textContent = screen.caption;
-    dotsWrap.querySelectorAll('button[data-screen-id]').forEach((dot) => {
-      dot.setAttribute('aria-current', String(dot.dataset.screenId === screen.id));
+  if (!lightbox) return () => {};
+  const img = document.getElementById('lightbox-img');
+  const title = document.getElementById('lightbox-title');
+  const caption = document.getElementById('lightbox-caption');
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    // Safari chưa hỗ trợ <dialog closedby="any">: bấm ra ngoài thì đóng.
+    const outside = (e) => {
+      const r = lightbox.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    lightbox.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e);
+    });
+    lightbox.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e)) lightbox.close();
     });
   }
-
-  function step(delta) {
-    const i = SCREENS.indexOf(activeScreen);
-    selectScreen(SCREENS[(i + delta + SCREENS.length) % SCREENS.length], true);
-  }
-
-  // Tự chuyển màn chậm rãi như ai đó đang bấm thử máy; người xem chọn hay vuốt thì đếm lại từ đầu.
-  let cycle = null;
-  function stopCycle() {
-    clearInterval(cycle);
-    cycle = null;
-  }
-  function startCycle() {
-    stopCycle();
-    if (reducedMotion) return;
-    cycle = setInterval(() => {
-      if (!document.hidden && !lightbox?.open) step(1);
-    }, 5000);
-  }
-
-  SCREENS.forEach((screen) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'screen-dot';
-    dot.dataset.screenId = screen.id;
-    dot.setAttribute('aria-label', screen.label);
-    dot.title = screen.label;
-    dot.addEventListener('click', () => {
-      selectScreen(screen, true);
-      startCycle();
-    });
-    dotsWrap.appendChild(dot);
-  });
-
-  selectScreen(SCREENS[0], false);
-  startCycle();
-
-  // Vuốt ngang trên màn máy để chuyển; chạm thường vẫn mở ảnh to.
-  let swipeX = null;
-  let swiped = false;
-  screenBtn?.addEventListener('pointerdown', (e) => {
-    swipeX = e.clientX;
-    swiped = false;
-  });
-  screenBtn?.addEventListener('pointerup', (e) => {
-    if (swipeX === null) return;
-    const dx = e.clientX - swipeX;
-    swipeX = null;
-    if (Math.abs(dx) < 40) return;
-    swiped = true;
-    step(dx < 0 ? 1 : -1);
-    startCycle();
-  });
-  screenBtn?.addEventListener('pointercancel', () => {
-    swipeX = null;
-  });
-
-  if (screenBtn && lightbox) {
-    screenBtn.addEventListener('click', () => {
-      if (swiped) {
-        swiped = false;
-        return;
-      }
-      lightboxImg.src = screenImg.src;
-      lightboxImg.alt = screenImg.alt;
-      lightboxTitle.textContent = `${activeScreen.label} · ${activeScreen.tag}`;
-      lightboxCaption.textContent = activeScreen.caption;
-      lightbox.showModal();
-    });
-
-    // Progressive fallback cho Safari chưa hỗ trợ <dialog closedby="any">.
-    if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const outside = (e, dialog) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      lightbox.addEventListener('pointerdown', (e) => {
-        pressedOutside = outside(e, lightbox);
-      });
-      lightbox.addEventListener('pointerup', (e) => {
-        if (pressedOutside && outside(e, lightbox)) lightbox.close();
-      });
-    }
-    lightbox.addEventListener('close', () => {
-      lightbox.returnValue = '';
-    });
-  }
-
-  return (id) => {
-    const screen = SCREENS.find((s) => s.id === id);
-    if (!screen) return;
-    selectScreen(screen, true);
-    startCycle();
+  return (el) => {
+    img.src = fullSrc(el);
+    img.alt = el.querySelector('img').alt;
+    title.textContent = `${el.dataset.name} · ${el.dataset.where}`;
+    caption.textContent = el.dataset.caption;
+    lightbox.showModal();
   };
 }
 
-const HOME_STYLES = {
-  classic: {
-    title: 'Cổ điển',
-    text: 'Bìa cuốn đang đọc nằm trên cùng, bấm vào là đọc tiếp. Bên dưới là lối tắt tới thư viện, trò chơi và tiện ích.',
-  },
-  shelf: {
-    title: 'Giá sách gỗ',
-    text: 'Những cuốn đang đọc dựng gáy trên kệ gỗ, cuốn cao cuốn thấp, tên sách in dọc gáy. Góc kệ có chậu cây và một chú mèo đen nằm ngủ.',
-  },
-  simple: {
-    title: 'Đơn giản',
-    text: 'Bìa lớn của cuốn đang đọc đặt trong khung sách, bên cạnh là phần trăm, thời gian đọc, ước tính còn bao lâu và ngày dự kiến đọc xong. Bên dưới là tên sách, một câu trích dẫn (hoặc phím tắt) và chuỗi ngày đọc.',
-  },
-  custom: {
-    title: 'Tự chọn',
-    text: 'Tự xếp trang chủ của mình: chọn một trong 8 bố cục rồi đặt vào mỗi ô một khối trong hơn 40 khối như sách đang đọc, đồng hồ, lịch âm, đếm ngược, trích dẫn, lời nhắn, việc cần làm hay một con vật dễ thương. Giữ vào một ô để đổi khối ngay, hoặc sửa cả trang trên điện thoại qua trang Chuyển tệp. Có 3 kiểu khung: Tiêu đề kẻ, Thẻ nền, Viền mảnh.',
-  },
-  desk: {
-    title: 'Bàn đọc',
-    text: 'Cuốn đang đọc mở trên bàn, một trang là bìa, trang kia là phần đã đọc. Bên cạnh có tách cà phê, cuốn sổ và chú mèo mướp ngủ cuộn tròn.',
-  },
-};
+// Mỗi mục "Trên máy" mở đúng màn hình của nó trong quạt ở cỡ thật.
+function setupFeatures(openLightbox) {
+  document.querySelectorAll('[data-show]').forEach((btn) => {
+    const card = document.querySelector(`.fan-card[data-screen-id="${btn.dataset.show}"]`);
+    if (!card) {
+      btn.hidden = true;
+      return;
+    }
+    btn.addEventListener('click', () => openLightbox(card));
+  });
+}
 
-function setupHomeStyles(showOnDevice) {
-  const title = document.getElementById('home-style-title');
-  const text = document.getElementById('home-style-text');
-  const showBtn = document.getElementById('home-style-show');
-  const cards = document.querySelectorAll('.fan-card[data-home]');
-  if (!cards.length) return;
-  let current = 'shelf';
+// Quạt trên bìa: màn giữa lớn hơn; bấm màn bên cạnh thì quạt xoay đưa màn đó vào giữa,
+// bấm màn giữa thì xem cỡ thật. Tự xoay chậm, dừng khi rê chuột, khi đang chọn bằng phím hay khi bìa khuất.
+function setupFan(openLightbox) {
+  const fan = document.querySelector('[data-fan]');
+  if (!fan) return;
+  const cards = [...fan.querySelectorAll('.fan-card')];
+  const live = document.querySelector('[data-fan-live]');
+  const lightbox = document.getElementById('preview-lightbox');
+  const n = cards.length;
+  const half = Math.floor(n / 2);
+  const sharp = window.devicePixelRatio > 1;
+  let center = cards.findIndex((c) => c.classList.contains('is-center'));
+  if (center < 0) center = 0;
 
-  // Rút một thẻ khỏi quạt: thẻ đó nổi lên trên, chữ bên trái đổi theo.
-  function pick(card) {
-    current = card.dataset.home;
-    cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
-    title.textContent = HOME_STYLES[current].title;
-    text.textContent = HOME_STYLES[current].text;
+  function layout() {
+    cards.forEach((card, i) => {
+      const k = ((i - center + n + half) % n) - half;
+      card.style.setProperty('--sgn', Math.sign(k));
+      card.style.setProperty('--kabs', Math.abs(k));
+      card.classList.toggle('is-center', k === 0);
+      card.classList.toggle('is-far', Math.abs(k) > 5);
+      card.tabIndex = k === 0 ? 0 : -1;
+      const img = card.querySelector('img');
+      if (Math.abs(k) <= 5) img.loading = 'eager';
+      if (k === 0 && sharp) {
+        // Màn giữa to gần gấp rưỡi: trên màn hình nét cao thì thay bằng ảnh gốc khi đã tải xong.
+        const full = fullSrc(card);
+        if (img.getAttribute('src') !== full) {
+          const pre = new Image();
+          pre.onload = () => {
+            img.src = full;
+          };
+          pre.src = full;
+        }
+      }
+    });
   }
-  cards.forEach((card) => {
-    card.addEventListener('click', () => pick(card));
-    card.addEventListener('focus', () => pick(card));
-    card.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse') pick(card);
+
+  function go(i, byUser) {
+    center = (i + n) % n;
+    layout();
+    if (byUser && live) live.textContent = `Ở giữa: ${cards[center].dataset.name}`;
+  }
+
+  let hovered = false;
+  let focused = false;
+  let visible = true;
+  let timer = null;
+  const restart = () => {
+    clearInterval(timer);
+    if (reducedMotion) return;
+    timer = setInterval(() => {
+      if (visible && !hovered && !focused && !document.hidden && !lightbox?.open) go(center + 1, false);
+    }, 4500);
+  };
+
+  cards.forEach((card, i) => {
+    card.addEventListener('click', () => {
+      if (i === center) openLightbox(card);
+      else go(i, true);
+      restart();
     });
   });
-
-  showBtn?.addEventListener('click', () => {
-    showOnDevice(`home-${current}`);
-    document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' });
+  fan.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    go(center + step, true);
+    cards[center].focus();
+    restart();
   });
+  fan.addEventListener('pointerenter', () => {
+    hovered = true;
+  });
+  fan.addEventListener('pointerleave', () => {
+    hovered = false;
+  });
+  fan.addEventListener('focusin', () => {
+    focused = true;
+  });
+  fan.addEventListener('focusout', () => {
+    focused = false;
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    }).observe(fan);
+  }
+  layout();
+  // Tự xoay chỉ bắt đầu khi quạt mở đầu đã xoè xong.
+  const lead = cards[center];
+  if (lead.hasAttribute('data-intro') && !reducedMotion) {
+    lead.addEventListener('animationend', (e) => {
+      if (e.animationName === 'card-spread') restart();
+    });
+  } else {
+    restart();
+  }
+}
+
+// Mở đầu đứng chờ đến khi ảnh của các màn bay vào đã tải xong.
+function releaseIntro() {
+  const root = document.documentElement;
+  if (!root.classList.contains('intro-wait')) return;
+  const imgs = [...document.querySelectorAll('.fan-card[data-intro] img')];
+  const loaded = (img) =>
+    img.complete ||
+    new Promise((resolve) => {
+      img.addEventListener('load', resolve, { once: true });
+      img.addEventListener('error', resolve, { once: true });
+    });
+  Promise.all(imgs.map(loaded)).then(() => root.classList.remove('intro-wait'));
+}
+
+// Trên màn hẹp, các mục điều hướng gom vào nút Menu.
+function setupMenu() {
+  const btn = document.querySelector('[data-menu-btn]');
+  const nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('menu-open', open);
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a')) set(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+      set(false);
+      btn.focus();
+    }
+  });
+}
+
+function setupIndex() {
+  const desc = document.querySelector('[data-index-desc]');
+  const items = [...document.querySelectorAll('.index-col button[data-desc]')];
+  if (!desc || !items.length) return;
+  const img = document.querySelector('[data-index-img]');
+  const dir = window.devicePixelRatio > 1 ? './assets/previews/' : './assets/previews/sm/';
+  const pick = (item) => {
+    items.forEach((b) => b.classList.toggle('is-on', b === item));
+    desc.textContent = item.dataset.desc;
+    // Mục không có ảnh riêng thì máy giữ màn hình đang hiện.
+    if (img && item.dataset.screen) {
+      img.src = `${dir}${item.dataset.screen}.jpg`;
+      img.alt = `Màn hình ${item.textContent}`;
+    }
+  };
+  items.forEach((item) => {
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') pick(item);
+    });
+    item.addEventListener('focus', () => pick(item));
+    item.addEventListener('click', () => pick(item));
+  });
+  pick(items[0]);
 }
 
 function setupRise() {
   const items = document.querySelectorAll('[data-rise]');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-in'));
-    return;
-  }
+  if (!('IntersectionObserver' in window) || reducedMotion) return;
+  document.documentElement.classList.add('rise');
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -364,9 +247,10 @@ function setupRise() {
     { rootMargin: '0px 0px -8% 0px' },
   );
   items.forEach((el) => {
-    // Các ô cùng hàng xuất hiện lần lượt.
+    // Các phần cùng hàng hiện lần lượt: tiêu đề, chữ, rồi hình; ảnh trên tờ ảnh liên đi theo cột.
     const siblings = [...el.parentElement.children].filter((c) => c.hasAttribute('data-rise'));
-    el.style.setProperty('--rise-delay', `${(siblings.indexOf(el) % 3) * 90}ms`);
+    const i = siblings.indexOf(el);
+    el.style.setProperty('--rise-delay', `${el.classList.contains('frame') ? (i % 8) * 40 : (i % 4) * 80}ms`);
     io.observe(el);
   });
 }
@@ -382,25 +266,66 @@ function setupBrowserCapabilityBadge() {
   if (hasSerial && isSecure) {
     badge.dataset.tone = 'safe';
     badge.innerHTML =
-      '<strong>Trình duyệt sẵn sàng (WebSerial)</strong><span>Đã phát hiện hỗ trợ cổng USB trực tiếp. Cắm cáp dữ liệu và bắt đầu cài đặt ngay.</span>';
+      '<strong>Trình duyệt này cài được</strong><span>Có hỗ trợ cổng USB trực tiếp (WebSerial). Cắm cáp dữ liệu rồi làm bước tiếp theo.</span>';
   } else if (!isSecure) {
     badge.dataset.tone = 'warn';
     badge.innerHTML =
-      '<strong>Cần mở qua HTTPS hoặc localhost</strong><span>WebSerial bị khóa khi mở trực tiếp file://. Hãy triển khai lên web HTTPS hoặc chạy <code>python3 tools/sync_web_tsm.py --serve</code>.</span>';
+      '<strong>Cần mở qua HTTPS hoặc localhost</strong><span>WebSerial bị khoá khi mở trực tiếp file://. Hãy mở trang trên web hoặc chạy <code>python3 tools/sync_web_tsm.py --serve</code>.</span>';
   } else {
     badge.dataset.tone = 'warn';
     badge.innerHTML =
-      '<strong>Trình duyệt chưa hỗ trợ Web USB</strong><span>Hãy mở trang này trên máy tính bằng <strong>Google Chrome</strong> hoặc <strong>Microsoft Edge</strong> để nạp qua cáp USB (hoặc tải tệp thẻ TF bên cạnh).</span>';
+      '<strong>Trình duyệt này chưa cài được qua cáp</strong><span>Hãy mở trang trên máy tính bằng Google Chrome hoặc Microsoft Edge, hoặc dùng tệp cập nhật cho thẻ TF bên dưới.</span>';
   }
+}
+
+// Ghi chú phát hành là một danh sách phẳng, mới nhất ở đầu; chia thành ba thanh mở ra tại chỗ.
+// Thanh đóng chỉ dựng danh sách khi được mở lần đầu.
+function renderReleaseNotes(notes) {
+  const box = document.getElementById('release-notes');
+  if (!box) return;
+  const groups = [
+    ['Gần đây', 0, 8],
+    ['Trước đó', 8, 40],
+    ['Từ những bản đầu', 40, notes.length],
+  ];
+  box.innerHTML = '';
+  groups.forEach(([title, from, to], i) => {
+    const items = notes.slice(from, to);
+    if (!items.length) return;
+    const details = document.createElement('details');
+    details.className = 'bar';
+    details.open = i === 0;
+    const summary = document.createElement('summary');
+    summary.textContent = title;
+    const count = document.createElement('span');
+    count.className = 'bar-count';
+    count.textContent = `${items.length} thay đổi`;
+    summary.appendChild(count);
+    const ul = document.createElement('ul');
+    if (i === 0) ul.id = 'release-notes-list';
+    const fill = () => {
+      if (ul.childElementCount) return;
+      items.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        ul.appendChild(li);
+      });
+    };
+    if (details.open) fill();
+    else details.addEventListener('toggle', fill, { once: true });
+    details.append(summary, ul);
+    box.appendChild(details);
+  });
 }
 
 async function initFirmwareAndInstaller() {
   const versionEls = document.querySelectorAll('[data-fw-version]');
+  const shortEls = document.querySelectorAll('[data-fw-short]');
+  const monthEls = document.querySelectorAll('[data-fw-month]');
   const updatedEls = document.querySelectorAll('[data-fw-updated]');
   const sizeEl = document.getElementById('fw-size');
   const shaEl = document.getElementById('fw-sha256');
   const copyShaBtn = document.getElementById('copy-sha-btn');
-  const notesList = document.getElementById('release-notes-list');
   const tfDownloadBtn = document.getElementById('tf-download-btn');
   const openBtn = document.getElementById('open-flasher-btn');
   const flashDialog = document.getElementById('flash-dialog');
@@ -434,6 +359,17 @@ async function initFirmwareAndInstaller() {
     versionEls.forEach((el) => {
       el.textContent = displayVer;
     });
+    if (manifest.version) {
+      shortEls.forEach((el) => {
+        el.textContent = manifest.version;
+      });
+    }
+    const month = formatMonthVi(manifest.updated_at);
+    if (month) {
+      monthEls.forEach((el) => {
+        el.textContent = month;
+      });
+    }
     const formattedDate = formatDateVi(manifest.updated_at);
     updatedEls.forEach((el) => {
       el.textContent = formattedDate;
@@ -466,20 +402,14 @@ async function initFirmwareAndInstaller() {
       tfDownloadBtn.removeAttribute('aria-disabled');
     }
 
-    if (notesList && Array.isArray(manifest.release_notes)) {
-      notesList.innerHTML = '';
-      manifest.release_notes.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        notesList.appendChild(li);
-      });
-    }
+    if (Array.isArray(manifest.release_notes)) renderReleaseNotes(manifest.release_notes);
 
     openBtn.disabled = false;
   } catch (error) {
     versionEls.forEach((el) => {
       el.textContent = 'Chưa tải được manifest';
     });
+    const notesList = document.getElementById('release-notes-list');
     if (notesList) {
       notesList.innerHTML = `<li>Không đọc được <code>firmware/manifest.json</code> (${error.message}). Nếu mở trực tiếp bằng <code>file://</code>, hãy chạy qua máy chủ cục bộ hoặc HTTPS.</li>`;
     }
@@ -488,15 +418,18 @@ async function initFirmwareAndInstaller() {
 
   openBtn.addEventListener('click', () => {
     if (!snapshot) return;
-    const selectedMode =
-      document.querySelector('input[name="page-install-mode"]:checked')?.value || 'upgrade';
-    window.gtag?.('event', 'open_flasher', { mode: selectedMode, firmware_version: snapshot.manifest.version });
-    installer.open(snapshot, selectedMode);
+    window.gtag?.('event', 'open_flasher', { mode: 'upgrade', firmware_version: snapshot.manifest.version });
+    installer.open(snapshot, 'upgrade');
   });
 }
 
+const openLightbox = setupLightbox();
 setupRise();
-setupHomeStyles(setupGallery());
+setupMenu();
+setupFan(openLightbox);
+releaseIntro();
+setupFeatures(openLightbox);
+setupIndex();
 setupBrowserCapabilityBadge();
 initFirmwareAndInstaller();
 initFeedback();
