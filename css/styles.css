@@ -599,6 +599,8 @@ kbd {
   color: #bbbbbb;
 }
 .footer-legal p { margin: 0; max-width: 70ch; }
+.footer-legal-text p + p { margin-top: 1em; }
+.footer-legal b { font-weight: 400; color: var(--bg); }
 .footer-legal a { color: var(--bg); }
 
 /* ---------- Hộp thoại (giao diện, chữ Be Vietnam Pro) ---------- */
