@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KCJ5PDXJYW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KCJ5PDXJYW');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Chuyển truyện tranh sang XTC · TSM Reader</title>
+  <meta name="description" content="Đổi truyện tranh CBZ, ZIP, EPUB ảnh, MOBI ảnh hay thư mục ảnh sang XTC/XTCH để đọc mượt trên Metalio E-Ink 4 Plus chạy TSM Reader. Chạy ngay trên trình duyệt, không tải truyện lên mạng.">
+  <link rel="canonical" href="https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TSM Reader">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:url" content="https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html">
+  <meta property="og:title" content="Chuyển truyện tranh sang XTC · TSM Reader">
+  <meta property="og:description" content="Đổi CBZ, EPUB ảnh, MOBI ảnh sang XTC để đọc truyện tranh mượt trên Metalio E-Ink 4 Plus. Chạy ngay trên trình duyệt.">
+  <meta property="og:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261211">
+  <link rel="icon" href="./favicon.ico?v=20261204" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261204" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261204" sizes="180x180">
+  <link rel="preload" href="./assets/fonts/bokerlam.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/styles.css?v=20261211zc">
+  <link rel="stylesheet" href="./css/converter.css?v=20261211a">
+</head>
+<body class="cv-page">
+  <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
+
+  <header class="topbar wrap cv-topbar">
+    <p class="logo"><a href="./index.html">TSM Reader</a></p>
+    <nav class="site-nav cv-nav" aria-label="Điều hướng">
+      <a href="./index.html">Trang chủ</a>
+      <a href="./index.html#hoi-dap">Hỏi đáp</a>
+      <a class="btn btn-primary btn-sm" href="./index.html#cai-dat">Cài đặt</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap cv-head" aria-labelledby="cv-title">
+      <p class="cv-eyebrow">Công cụ · chạy trên trình duyệt</p>
+      <h1 id="cv-title">Chuyển truyện tranh sang XTC</h1>
+      <p class="cv-lede">Máy đọc XTC và XTCH mượt nhất: ảnh đã cắt đúng khổ 684 × 1216 và đổi sẵn sang mức xám của màn mực, nên lật trang gần như tức thì. Thả tệp CBZ, ZIP, EPUB ảnh, MOBI ảnh hoặc một xấp ảnh vào đây, tải tệp XTC về rồi chép vào thẻ nhớ.</p>
+      <ol class="cv-steps">
+        <li><b>Chọn truyện</b><span>CBZ, ZIP, EPUB/MOBI dạng ảnh, hoặc JPG, PNG, WebP.</span></li>
+        <li><b>Xem trước, rồi Convert</b><span>Cách đọc Auto Manga hợp với phần lớn truyện; chưa ưng thì đổi cách cắt.</span></li>
+        <li><b>Chép vào máy</b><span>Gửi tệp .xtch qua Chuyển tệp Wi-Fi hoặc chép thẳng vào thẻ nhớ, mở trong Thư viện.</span></li>
+      </ol>
+      <p class="cv-credit">Công cụ <b>Manga Converter V4</b> do <b>Dochoithuvi</b> viết. Mọi tệp được xử lý ngay trên máy anh chị, không tải lên đâu cả. Dùng Chrome hoặc Edge bản mới.</p>
+    </section>
+
+    <section class="wrap cv" aria-label="Công cụ chuyển đổi">
+      <div class="layout"><section class="panel"><h2><span>01</span> Chọn truyện và cách cắt</h2><label class="drop" id="drop"><b>Chọn hoặc thả file truyện</b><br><small>MOBI ảnh · CBZ / ZIP · EPUB ảnh · JPG / PNG / WebP</small><input id="file" type="file" multiple accept=".mobi,.cbz,.zip,.epub,.jpg,.jpeg,.png,.webp,.gif,.bmp"></label><p id="info" class="muted">Chưa chọn file</p><label class="field" for="device">Màn hình</label><select id="device"><option value="684x1216">Metalio E-Ink 4 Plus · 684 × 1216</option><option value="480x800">Xteink X4 · 480 × 800</option><option value="528x792">Xteink X3 · 528 × 792</option><option value="custom">Máy khác · tự nhập kích thước</option></select><div class="two" id="dims" hidden><div><label class="field">Rộng (dọc)</label><input id="w" type="number" value="684" min="128" max="2000"></div><div><label class="field">Cao (dọc)</label><input id="h" type="number" value="1216" min="128" max="2000"></div></div><label class="field">Cách đọc</label><select id="layout"><option value="auto" selected>Dọc · Auto Manga (Text-Aware + Reflow)</option><option value="panel">Dọc · Smart Panel (tự nhận diện khe trắng)</option><option value="boox4">Dọc · BOOX Style 4 vùng</option><option value="boox6">Dọc · BOOX Style 6 vùng</option><option value="smart">Ngang · chia thông minh theo khe trắng</option><option value="2">Ngang · 2 phần</option><option value="3">Ngang · 3 phần</option><option value="4">Ngang · 4 phần</option><option value="portrait">Dọc · nguyên trang</option></select><details class="cv-box" open><summary><b>AI OCR · đọc lời thoại thật</b></summary><label class="field">Bộ OCR</label><select id="ocrMode"><option value="browser">AI OCR trên trình duyệt (tải mô hình lần đầu)</option><option value="off">Tắt OCR · thuật toán V3</option></select><label class="field">Ngôn ngữ</label><select id="ocrLang"><option value="vie">Tiếng Việt</option><option value="vie+eng">Tiếng Việt + Anh</option><option value="eng">Tiếng Anh</option></select><label class="field">Độ tin cậy OCR tối thiểu <span id="ocrConfV">55%</span></label><input id="ocrConf" type="range" min="25" max="90" value="55"><label class="field"><input id="ocrCards" type="checkbox"> Thêm trang chữ OCR đã duyệt (giữ nguyên hình gốc)</label><label class="field" hidden><input id="aiUpscale" type="checkbox"> AI Upscale 2×</label><p id="aiInfo" class="note">OCR dùng mô hình Tesseract để tìm lời thoại, giúp cắt khung không cắt ngang chữ. Lần đầu bật cần mạng để tải mô hình; ảnh truyện không gửi đi đâu cả. Dòng bị lọc vẫn hiện mờ trong danh sách để anh chị kiểm tra.</p></details><label class="field">Cỡ chữ mục tiêu (Auto Manga) <span id="targetv">24 px</span></label><input id="target" type="range" min="18" max="36" value="24"><label class="field"><input id="merge" type="checkbox" checked> Reflow · gộp khung liền nhau nếu chữ vẫn đủ lớn</label><label class="field">Thứ tự đọc các vùng</label><select id="direction"><option value="rtl">Manga · phải → trái</option><option value="ltr">Trái → phải</option></select><label class="field">Hướng xoay ảnh trong file (chỉ chế độ ngang)</label><select id="rotate"><option value="cw">90° theo chiều kim đồng hồ</option><option value="ccw">90° ngược chiều kim đồng hồ</option></select><label class="field">Chế độ hình ảnh</label><select id="tone"><option value="text" selected>Text HD · ưu tiên nét chữ</option><option value="adaptive">Đen trắng thích nghi · ưu tiên chữ</option><option value="mono">Đen trắng ngưỡng cố định</option><option value="gray">4 mức xám · giữ hình</option></select><label class="field">Ngưỡng đen trắng <span id="thv">175</span></label><input id="threshold" type="range" min="90" max="240" value="175"><label class="field">Tăng nét <span id="shv">1.1</span></label><input id="sharp" type="range" min="0" max="2.5" step=".1" value="1.1"><label class="field">Chồng lấn khi cắt <span id="ovv">15%</span></label><input id="overlap" type="range" min="0" max="25" value="15"><label class="field"><input id="crop" type="checkbox" checked> Cắt viền trắng tự động</label><label class="field">Định dạng xuất</label><select id="format"><option value="xtch">XTCH · 4 mức xám, giữ hình đẹp</option><option value="xtc">XTC · đen trắng, tệp nhẹ hơn</option></select><div class="two"><div><label class="field">Từ trang gốc</label><input id="start" type="number" value="1" min="1"></div><div><label class="field">Đến trang gốc (0 = hết)</label><input id="end" type="number" value="0" min="0"></div></div><div class="actions"><button id="preview" disabled>Xem trước</button><button id="test" disabled>Xuất thử 5 trang</button><button id="convert" class="primary" disabled>Convert toàn bộ</button><button id="cancel" disabled>Dừng</button></div><progress id="progress" value="0" max="1"></progress><div id="status" role="status" class="muted">Sẵn sàng.</div><a id="download" hidden></a></section><section class="panel"><h2><span>02</span> Xem trước trên màn máy</h2><div class="nav"><button id="prevPage" disabled>← Trang</button><span id="pageLabel">Trang gốc 1</span><button id="nextPage" disabled>Trang →</button></div><details open><summary><b>Bản đồ vùng đọc · kéo để vẽ vùng thủ công</b></summary><canvas id="overview" width="300" height="420"></canvas><div class="actions"><button id="manual" disabled>Vẽ vùng riêng</button><button id="undo" disabled>Xóa vùng cuối</button><button id="reset" disabled>Về tự động</button></div><p id="mapInfo" class="note">Chọn truyện để xem sơ đồ.</p></details><details open><summary><b>OCR · lời thoại trang hiện tại</b></summary><p class="note" id="ocrSummary">Chưa nhận dạng.</p><div id="ocrLines"></div><label class="field">Chỉnh văn bản OCR (theo thứ tự đọc, mỗi dòng một đoạn)</label><textarea id="ocrEdit" rows="5" placeholder="Lời thoại nhận dạng"></textarea><div class="actions"><button id="ocrApprove" disabled>Duyệt nội dung trang chữ</button><button id="ocrUnapprove" disabled>Bỏ duyệt</button></div><p class="note">Chỉ xuất trang chữ khi đã duyệt từng trang và bật tùy chọn thêm trang chữ. OCR có thể sai dấu, sai thứ tự hoặc thiếu câu; không thay thế chữ trên tranh.</p></details><canvas id="view" width="1216" height="684"></canvas><div class="nav"><button id="prevPart" disabled>← Phần</button><span id="partLabel">0 / 0</span><button id="nextPart" disabled>Phần →</button></div><p class="note">Ảnh xem trước được hiển thị theo hướng đọc, file ngang sẽ được xoay sẵn về kích thước dọc của thiết bị. Auto Manga ưu tiên hộp chữ OCR và dùng cụm nét dự phòng nếu OCR không nhận ra; vùng không chắc chắn giữ khung; ưu tiên tránh cắt ngang dòng chữ. Reflow không đổi thứ tự khung. Chỉ số cỡ chữ là ước lượng, không đảm bảo nhận diện đúng. Smart Panel dò khe trắng kết hợp bảo vệ dòng chữ OCR trong Auto Manga, chưa dùng mô hình AI nhận diện khung; nếu cắt sai khung, chọn BOOX Style hoặc vẽ vùng riêng theo thứ tự muốn đọc. Vùng vẽ đầu tiên thay thế toàn bộ vùng tự động; vẽ thêm lần lượt để bao phủ đủ nội dung. Vùng thủ công áp dụng cho trang đang chọn và được giữ đến khi mở truyện khác. Nếu chữ quá đậm, giảm ngưỡng hoặc tăng nét ít hơn. Chế độ đen trắng thích nghi có thể mất nền xám hoặc một số chi tiết hình.</p><p class="note">MOBI/EPUB chỉ hỗ trợ sách dạng ảnh, không hỗ trợ DRM, PDF hoặc CBR/RAR. Khi không tìm được thứ tự trang trong ebook, tool sẽ báo lỗi thay vì tự đoán.</p></section></div>
+    </section>
+
+    <section class="wrap cv-foot">
+      <p>Định dạng XTC/XTCH theo đặc tả công khai của Xteink. MOBI/EPUB chỉ nhận sách dạng ảnh, không nhận DRM, PDF hay CBR/RAR. Bật AI OCR thì lần đầu cần mạng để tải mô hình từ CDN; tắt OCR thì công cụ chạy hoàn toàn không cần mạng.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-name" aria-hidden="true">TSM Reader</p>
+    <div class="wrap footer-row">
+      <ul class="footer-places">
+        <li><a href="./index.html#gop-y">Góp ý và báo lỗi</a></li>
+        <li><a href="./notices.html">Giấy phép và nguồn mở</a></li>
+      </ul>
+      <nav class="footer-links" aria-label="Liên kết cuối trang">
+        <a href="./index.html#muc-luc">Mục lục</a>
+        <a href="./index.html#tren-may">Trên máy</a>
+        <a href="./index.html#cai-dat">Cài đặt</a>
+        <a href="./index.html#hoi-dap">Hỏi đáp</a>
+        <a href="./index.html#moi">Có gì mới</a>
+      </nav>
+    </div>
+    <div class="wrap footer-legal">
+      <p></p>
+      <a href="#main">Lên đầu trang</a>
+    </div>
+  </footer>
+
+  <script src="./js/vendor/dochoithuvi/manga-converter-v4.js?v=4.0"></script>
+</body>
+</html>

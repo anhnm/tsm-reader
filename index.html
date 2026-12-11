@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta
     name="description"
-    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh CBZ/XTC, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="canonical" href="https://anhnm.github.io/tsm-reader/">
@@ -43,7 +43,7 @@
    "price": "0",
    "priceCurrency": "VND"
   },
-  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh CBZ/XTC, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
+  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh XTC, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
  },
  {
   "@context": "https://schema.org",
@@ -54,7 +54,7 @@
     "name": "Máy đọc được những định dạng nào?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Sách chữ: EPUB và TXT. Truyện tranh: CBZ (tệp nén chứa ảnh JPEG, PNG, WebP hoặc GIF), cùng XTC và XTCH dựng sẵn cho màn mực. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy."
+     "text": "Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy."
     }
    },
    {
@@ -148,6 +148,7 @@
           <a href="#hoi-dap">Hỏi đáp</a>
           <a href="#moi">Có gì mới</a>
           <a href="#gop-y">Góp ý</a>
+          <a href="./chuyen-truyen-tranh.html">Chuyển truyện tranh</a>
           <a class="btn btn-primary btn-sm" href="#cai-dat">Cài đặt miễn phí</a>
         </nav>
       </header>
@@ -166,7 +167,7 @@
           <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:10" tabindex="-1" data-screen-id="dictionary" data-name="Tra từ điển" data-where="Đọc sách" data-caption="Chạm giữ một từ để tra từ điển Việt–Việt hoặc Anh–Việt lưu sẵn trên thẻ nhớ."><img src="./assets/previews/sm/dictionary.jpg" width="342" height="608" loading="lazy" alt="Bảng tra từ điển hiện nghĩa từ uốn mình"></button>
           <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:11" tabindex="-1" data-screen-id="reader-bar" data-name="Thanh công cụ đọc" data-where="Đọc sách" data-caption="Kéo tới chương khác, đổi cỡ chữ, mở mục lục, phông chữ, đọc to và đèn ngay dưới trang."><img src="./assets/previews/sm/reader-bar.jpg" width="342" height="608" loading="lazy" alt="Thanh công cụ đọc ở đáy trang"></button>
           <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:12" tabindex="-1" data-screen-id="read-aloud" data-name="Đọc thành tiếng" data-where="Đọc sách" data-caption="Máy đọc sách tiếng Việt qua loa trong và gạch chân câu đang đọc."><img src="./assets/previews/sm/read-aloud.jpg" width="342" height="608" loading="lazy" alt="Trang đọc đang đọc thành tiếng, câu đang đọc được gạch chân"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:13" tabindex="-1" data-screen-id="comic" data-name="Truyện tranh" data-where="Đọc sách" data-caption="Tệp CBZ chép vào là đọc; chạm đúp khung nào phóng to khung đó."><img src="./assets/previews/sm/comic.jpg" width="342" height="608" loading="lazy" alt="Đọc truyện tranh CBZ"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:13" tabindex="-1" data-screen-id="comic" data-name="Truyện tranh" data-where="Đọc sách" data-caption="Truyện XTC chép vào là đọc; chạm đúp khung nào phóng to khung đó."><img src="./assets/previews/sm/comic.jpg" width="342" height="608" loading="lazy" alt="Đọc truyện tranh trên máy"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:14" tabindex="-1" data-screen-id="keyboard" data-name="Bàn phím Telex" data-where="Ghi chú" data-caption="Phím to, viền đậm; bấm Shift không làm chớp màn hình."><img src="./assets/previews/sm/keyboard.jpg" width="342" height="608" loading="lazy" alt="Bàn phím Telex"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:13" tabindex="-1" data-screen-id="quick-settings" data-name="Cài đặt nhanh" data-where="Vuốt từ mép trên" data-caption="Đèn nền, độ ấm, Wi-Fi, nền tối, xoay màn hình và chụp màn hình."><img src="./assets/previews/sm/quick-settings.jpg" width="342" height="608" loading="lazy" alt="Bảng cài đặt nhanh"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:12" tabindex="-1" data-screen-id="web-transfer" data-name="Chuyển tệp" data-where="Qua Wi-Fi" data-caption="Gửi sách, phông, ảnh và chỉnh máy từ điện thoại cùng mạng."><img src="./assets/previews/sm/web-transfer.jpg" width="342" height="608" loading="lazy" alt="Trang Chuyển tệp mở trên điện thoại"></button>
@@ -187,7 +188,7 @@
 
       <div class="cover-text wrap">
         <h1 class="cover-title" id="cover-title">Biến Metalio&nbsp;4&nbsp;Plus thành chiếc máy đọc sách tiếng Việt đáng dùng nhất.</h1>
-        <p class="lede">Đọc EPUB sắc nét tới từng chữ, manga CBZ mượt không chớp, nghe sách tự lật trang, bày biện 5 kiểu trang chủ. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
+        <p class="lede">Đọc EPUB sắc nét tới từng chữ, truyện tranh XTC mượt không chớp, nghe sách tự lật trang, bày biện 5 kiểu trang chủ. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
         <p class="free"><mark>Miễn phí trọn đời&nbsp;· Không tài khoản&nbsp;· Sao lưu nguyên bản an toàn.</mark></p>
         <div class="cover-actions">
           <a class="btn btn-primary" href="#cai-dat">Cài đặt miễn phí ngay</a>
@@ -208,7 +209,7 @@
             <li><button type="button" data-screen="reader-paper" data-desc="Viền như mép sách giấy, góc gấp bên phải; tên chương và phần trăm đã đọc ở đáy trang.">Trang mép giấy</button></li>
             <li><button type="button" data-screen="reader-tools" data-desc="Cỡ chữ từ 20 đến 120 px, giãn dòng từ 100 đến 300%, chỉnh độ đậm và cách đoạn ngay khi đang đọc.">Chữ và bố cục</button></li>
             <li><button type="button" data-screen="reader-bar" data-desc="Mở thanh công cụ, mục lục hay tiêu đề, chữ trên trang vẫn đứng yên và không nhảy trang.">Menu không xô chữ</button></li>
-            <li><button type="button" data-screen="comic" data-desc="Tệp CBZ chép vào là đọc; trang đôi tự xoay cho vừa, chạm đúp khung nào phóng to khung đó.">Truyện tranh CBZ</button></li>
+            <li><button type="button" data-screen="comic" data-desc="Truyện XTC chép vào là đọc, lật trang gần như tức thì; chạm đúp khung nào phóng to khung đó. Có CBZ thì đổi sang XTC ở trang Chuyển truyện tranh.">Truyện tranh XTC</button></li>
             <li><button type="button" data-screen="read-aloud" data-desc="Máy đọc sách tiếng Việt qua loa trong, tốc độ 0,8 đến 1,6 lần, tự lật trang khi đọc tới cuối.">Đọc thành tiếng</button></li>
             <li><button type="button" data-screen="reader-select" data-desc="Bôi đen câu hay để lưu làm trích dẫn, máy ghi kèm tên sách và tác giả.">Trích dẫn</button></li>
             <li><button type="button" data-screen="reader-bar" data-desc="Thanh chương trong menu đọc đánh số theo đúng Mục lục của sách.">Mục lục đánh số</button></li>
@@ -387,8 +388,8 @@
       <div class="faq-row" data-rise>
         <h3>Máy đọc được những định dạng nào?</h3>
         <p>
-          Sách chữ: EPUB và TXT. Truyện tranh: CBZ (tệp nén chứa ảnh JPEG, PNG, WebP hoặc GIF), cùng XTC
-          và XTCH dựng sẵn cho màn mực. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang
+          Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI
+          dạng ảnh thì đổi sang XTC bằng trang <a href="./chuyen-truyen-tranh.html">Chuyển truyện tranh</a>. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang
           EPUB bằng Calibre trước khi chép vào máy.
         </p>
       </div>
@@ -536,6 +537,7 @@
     <div class="wrap footer-row">
       <ul class="footer-places">
         <li><a href="#gop-y">Góp ý và báo lỗi</a></li>
+        <li><a href="./chuyen-truyen-tranh.html">Chuyển truyện tranh sang XTC</a></li>
         <li><a href="./notices.html">Giấy phép và nguồn mở</a></li>
       </ul>
       <nav class="footer-links" aria-label="Liên kết cuối trang">

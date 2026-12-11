@@ -3,9 +3,10 @@
 > Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Cài lần đầu ngay trên trình duyệt (Chrome/Edge trên máy tính, qua cáp USB); các bản sau tự cập nhật qua Wi-Fi.
 
 Trang chính: https://anhnm.github.io/tsm-reader/
+Chuyển truyện tranh sang XTC: https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html
 
 ## Tính năng chính
-- Đọc sách EPUB và TXT; truyện tranh CBZ, XTC, XTCH. PDF, MOBI, AZW3 chưa hỗ trợ (chuyển sang EPUB bằng Calibre).
+- Đọc sách EPUB và TXT; truyện tranh XTC, XTCH (đổi CBZ sang XTC bằng trang Chuyển truyện tranh). PDF, MOBI, AZW3 chưa hỗ trợ (chuyển sang EPUB bằng Calibre).
 - Giao diện và phông chữ tiếng Việt, có tiếng Anh.
 - Chép sách qua Wi-Fi, tự cập nhật firmware qua mạng.
 - Trò chơi, đồng hồ, hẹn giờ, việc cần làm, thời tiết, âm lịch.
@@ -13,7 +14,7 @@ Trang chính: https://anhnm.github.io/tsm-reader/
 
 ## Hỏi đáp
 ### Máy đọc được những định dạng nào?
-Sách chữ: EPUB và TXT. Truyện tranh: CBZ (tệp nén chứa ảnh JPEG, PNG, WebP hoặc GIF), cùng XTC và XTCH dựng sẵn cho màn mực. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy.
+Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy.
 
 ### Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?
 Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác.

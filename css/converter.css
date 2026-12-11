@@ -1,0 +1,192 @@
+/* SPDX-License-Identifier: LicenseRef-Kiikoread-Personal-Study-1.0
+ * Trang Chuyển truyện tranh: khoác áo trang chủ (xám màn mực, góc vuông, cam chỉ ở nút chính)
+ * lên công cụ Manga Converter V4 của Dochoithuvi. Chỉ đổi kiểu, không đổi id hay lớp mà mã gốc dùng.
+ */
+
+[hidden] { display: none !important; }
+
+/* Trang con không có quạt màn hình: thanh trên đứng yên, menu luôn hiện. */
+.cv-topbar { animation: none; border-bottom: 1px solid var(--surface-2); }
+@media (max-width: 900px) {
+  .cv-page .cv-nav { display: flex; gap: 16px; }
+  .cv-page .cv-nav a:not(.btn):first-child { display: none; }
+}
+
+/* ---------- Đầu trang ---------- */
+
+.cv-head { padding-block: clamp(48px, 7vw, 104px) clamp(40px, 5vw, 72px); }
+.cv-eyebrow {
+  margin: 0 0 16px;
+  font: 500 var(--t-small)/1.3 var(--font-ui);
+  color: var(--muted);
+}
+.cv-head h1 {
+  margin: 0;
+  max-width: 16em;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.cv-lede {
+  margin: 28px 0 0;
+  max-width: 44em;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.cv-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--col-gap);
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.cv-steps li {
+  counter-increment: step;
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
+}
+.cv-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  font: 500 var(--t-small)/1 var(--font-ui);
+  color: var(--muted);
+}
+.cv-steps b { display: block; font-weight: 400; font-size: var(--t-lead); line-height: 1.25; }
+.cv-steps span { display: block; margin-top: 6px; color: var(--muted); }
+.cv-credit {
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  max-width: 60em;
+  padding: 16px 20px;
+  background: var(--surface);
+  font-size: var(--t-small);
+}
+
+/* ---------- Công cụ ---------- */
+
+.cv { font-family: var(--font-ui); font-size: 1rem; line-height: 1.5; }
+.cv .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--col-gap);
+  align-items: start;
+}
+.cv .panel {
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 36px);
+  background: var(--surface);
+}
+.cv .panel + .panel { background: var(--bg); outline: 1px solid var(--surface-2); outline-offset: -1px; }
+.cv h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 24px;
+  font: 400 var(--t-head)/1.15 var(--font-book);
+}
+.cv h2 span { font: 500 var(--t-small)/1 var(--font-ui); color: var(--muted); }
+.cv .muted, .cv small { color: var(--muted); }
+.cv .note { margin: 12px 0 0; font-size: var(--t-small); line-height: 1.5; color: var(--muted); }
+
+/* Ô thả tệp */
+.cv .drop {
+  display: block;
+  padding: 32px 20px;
+  border: 2px dashed #999999;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.cv .drop b { font-weight: 500; font-size: 1.125rem; }
+.cv .drop:hover, .cv .drop.over { border-color: var(--ink); background: #fff7ec; }
+.cv input[type=file] { display: none; }
+#info { margin: 10px 0 0; }
+
+/* Nhãn và ô nhập */
+.cv label.field { display: block; margin: 18px 0 6px; font-weight: 500; }
+.cv label.field input[type=checkbox] { margin: 0 8px 0 0; width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--ink); }
+.cv select, .cv input[type=number], .cv textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #bbbbbb;
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--font-ui);
+}
+.cv textarea { min-height: 120px; resize: vertical; }
+.cv select:focus-visible, .cv input:focus-visible, .cv textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.cv input[type=range] { width: 100%; accent-color: var(--ink); }
+.cv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cv .two label.field { margin-top: 18px; }
+
+/* Khối gập (OCR, bản đồ vùng) */
+.cv details { margin: 20px 0 0; }
+.cv details.cv-box { padding: 4px 16px 16px; background: var(--bg); }
+.cv .panel + .panel details { padding: 4px 16px 16px; background: var(--surface); }
+.cv summary { padding: 12px 0 4px; cursor: pointer; }
+.cv summary b { font-weight: 500; }
+
+/* Nút: góc vuông như trang chủ, cam chỉ ở nút Convert */
+.cv .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.cv button {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 500 1rem/1.2 var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.cv .panel + .panel button { background: var(--surface); }
+.cv button:hover:not(:disabled) { background: #cccccc; }
+.cv button.primary { background: var(--accent); color: var(--accent-ink); }
+.cv button.primary:hover:not(:disabled) { background: var(--accent-press); }
+.cv button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cv progress { display: block; width: 100%; height: 8px; margin-top: 20px; accent-color: var(--ink); }
+#status { min-height: 30px; margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#download { display: inline-flex; margin-top: 12px; }
+
+/* Xem trước */
+.cv .nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.cv .nav button { min-height: 40px; padding: 0 14px; }
+.cv .nav span { font-weight: 500; }
+#overview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 420px;
+  margin: 12px auto;
+  border: 1px solid #bbbbbb;
+  background: var(--bg);
+  touch-action: none;
+  cursor: crosshair;
+}
+#ocrLines { max-height: 200px; overflow: auto; font-size: var(--t-small); }
+#view {
+  display: block;
+  max-width: 100%;
+  max-height: 560px;
+  margin: 20px auto 12px;
+  object-fit: contain;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+}
+
+.cv-foot { margin-top: 32px; }
+.cv-foot p { margin: 0; max-width: 70ch; font-size: var(--t-small); color: var(--muted); }
+
+@media (max-width: 960px) {
+  .cv .layout { grid-template-columns: 1fr; }
+  .cv-steps { grid-template-columns: 1fr; }
+}
