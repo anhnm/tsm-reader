@@ -3,6 +3,7 @@
  */
 import { createTsmInstaller } from './tsm-installer.js?v=20261211a';
 import { createTsmBackup } from './tsm-backup.js?v=20261211a';
+import { initFeedback } from './feedback.js?v=20261211b';
 
 const SCREENS = [
   {
@@ -491,3 +492,4 @@ setupRise();
 setupHomeStyles(setupGallery());
 setupBrowserCapabilityBadge();
 initFirmwareAndInstaller();
+initFeedback();
