@@ -6,7 +6,7 @@
  */
 import { require, parsePartitions, runningApp, appImageLength, appInfo } from './metalio-flash-core.js?v=20261209b';
 import { connectS31, prepareS31Flash, connectionMessage } from './metalio-connection.js';
-import { readS31Flash } from './metalio-flash-reader.js';
+import { readS31Flash } from './metalio-flash-reader.js?v=20261211a';
 
 const STEP_KEYS = ['connect', 'inspect', 'read', 'save'];
 const hex = (data) => Array.from(data, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -183,7 +183,7 @@ export function createTsmBackup(dialogEl, getManifest = () => null) {
       appendLog(`Đã nhận diện ESP32-S31 · MAC: ${await loader.chip.readMac(loader)} · Flash: ${capacity}`);
       setProgress(10);
       const read = (address, size, onProgress) =>
-        readS31Flash(loader, address, size, onProgress, Math.max(60000, Math.ceil(size / 8192) * 1000));
+        readS31Flash(loader, address, size, onProgress);
       const readWithStatus = (address, size, label) => {
         const started = performance.now();
         let lastUi = 0;

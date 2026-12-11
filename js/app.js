@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: LicenseRef-Kiikoread-Personal-Study-1.0
  * Điều khiển giao diện trang giới thiệu & cài đặt TSM Reader.
  */
-import { createTsmInstaller } from './tsm-installer.js';
-import { createTsmBackup } from './tsm-backup.js?v=20261209d';
+import { createTsmInstaller } from './tsm-installer.js?v=20261211a';
+import { createTsmBackup } from './tsm-backup.js?v=20261211a';
 
 const SCREENS = [
   {

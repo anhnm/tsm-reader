@@ -10,7 +10,7 @@ import {
   installationParts,
 } from './metalio-flash-core.js';
 import { connectS31, prepareS31Flash, connectionMessage } from './metalio-connection.js';
-import { readS31Flash, verifyS31Flash } from './metalio-flash-reader.js';
+import { readS31Flash, verifyS31Flash } from './metalio-flash-reader.js?v=20261211a';
 import { prepareFirmwareBundle } from './flasher-integrity.js';
 
 const STEP_KEYS = ['verify', 'connect', 'inspect', 'write', 'reboot'];

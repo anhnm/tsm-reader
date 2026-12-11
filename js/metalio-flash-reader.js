@@ -45,7 +45,7 @@ export async function readS31Flash(
   address,
   size,
   onProgress = () => {},
-  timeoutMs = Math.max(15000, Math.ceil(size / 65536) * 1000)
+  idleMs = 45000
 ) {
   require(loader.chip?.IMAGE_CHIP_ID === 32 && loader.IS_STUB, 'Cần S31 RAM stub đã chạy.');
   require(!failed.has(loader), 'Phiên đọc đã bị gián đoạn, hãy đóng hộp thoại và kết nối lại.');
@@ -66,7 +66,16 @@ export async function readS31Flash(
   [address, size, packetSize, windowSize].forEach((value, index) =>
     view.setUint32(index * 4, value, true)
   );
+  // Chỉ báo hết giờ khi dữ liệu ngừng về: máy tính chậm đọc 16 MB mất cả tiếng vẫn phải xong.
   let timer;
+  let fail;
+  const arm = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      stopped = true;
+      fail(Error(`Hết thời gian chờ đọc Flash: ${Math.round(idleMs / 1000)} giây không nhận được dữ liệu.`));
+    }, idleMs);
+  };
   let received = 0;
   let phase = 'chờ xác nhận lệnh đọc';
   let stopped = false;
@@ -108,6 +117,7 @@ export async function readS31Flash(
           data.set(bytes, received);
           hash.append(bytes.slice().buffer);
           received += bytes.length;
+          arm();
           phase = 'gửi xác nhận nhận gói';
           running();
           await loader.transport.write(word(received));
@@ -120,10 +130,8 @@ export async function readS31Flash(
         require(hash.end() === hex(digest), 'MD5 dữ liệu đọc về không khớp, đã dừng an toàn.');
       })(),
       new Promise((_, reject) => {
-        timer = setTimeout(() => {
-          stopped = true;
-          reject(Error('Hết thời gian chờ đọc Flash.'));
-        }, timeoutMs);
+        fail = reject;
+        arm();
       }),
     ]);
     return data;
