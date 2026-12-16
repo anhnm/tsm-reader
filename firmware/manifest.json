@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.4.1)",
+  "display_version": "TSM Reader VI (1.4.2)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-15T17:14:16+07:00",
+  "updated_at": "2026-12-16T16:50:48+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.4.1",
+    "base_version": "1.4.2",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,20 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4922880,
-          "sha256": "7e03bcab6841f40f34fab755d2089a1cc8deb943cc020b901d7731214024e409"
+          "size": 4949200,
+          "sha256": "b08b89a6094d1fc0ea60fca895d555985679ccacf702f815d2145124a1edb328"
         }
       ]
     }
   ],
   "release_notes": [
+    "1.4.2: trang chủ Tự chọn có 4 đồng hồ và 2 thời tiết mới vẽ bằng chấm; màn khoá thêm Chấm bi, Vòng gợn và trang chọn kiểu dạng lưới ảnh; màn đọc căn giữa, hai lề bằng nhau.",
+    "Trang chủ Tự chọn › Sửa › chạm một ô: thêm Đồng hồ chấm, Đồng hồ ren, Đồng hồ vòng, Đồng hồ rộng (nhóm Thời gian) và Thời tiết chấm, Thời tiết rộng (nhóm Nội dung). Chạm đồng hồ mở Đồng hồ, chạm thời tiết mở Thời tiết.",
+    "Widget thời tiết dùng dữ liệu đã lưu trong ứng dụng Thời tiết, tự bỏ các giờ đã qua; khi dữ liệu đã cũ thì nhắc mở Thời tiết để cập nhật.",
+    "Màn khoá có thêm hai kiểu Chấm bi và Vòng gợn. Cài đặt › Cá nhân hoá › Kiểu màn hình khóa giờ là lưới ảnh thu nhỏ, giống trang chọn kiểu trang chủ.",
+    "Đọc sách: vùng chữ nằm giữa màn, lề trái và lề phải bằng nhau (trước đây lề phải rộng hơn).",
+    "Đồng hồ › mặt Chấm: chấm tròn mịn mép hơn.",
+    "Trang web chuyển sách qua Wi-Fi có hình xem trước cho các khối mới khi sắp xếp trang chủ.",
     "1.4.1: sửa cập nhật qua mạng (OTA) hay báo “Bộ nhớ đang bận”/lỗi kết nối; đưa lại Khung trang và Dòng dẫn đọc; đọc ngang tra từ không quay dọc; có thông báo “Đang mở…” khi bấm.",
     "Sửa lỗi cập nhật qua mạng (OTA): hay báo “Bộ nhớ đang bận” hoặc “Chưa kiểm tra được”, phải khởi động lại mới kiểm tra được. Giờ kiểm tra và tải ổn định ngay lần đầu, có DNS dự phòng khi mạng nhà chập chờn.",
     "Máy đang ở bản cũ (1.3.x, 1.4.0) mà cập nhật qua mạng không được: cài 1.4.1 qua web bằng cáp USB, hoặc chép Metalio-S31-update.bin vào thư mục gốc thẻ nhớ rồi vào Cài đặt › Cập nhật hệ thống › Từ thẻ TF.",
