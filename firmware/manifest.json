@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.4.2)",
+  "display_version": "TSM Reader VI (1.5.0)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-16T16:50:48+07:00",
+  "updated_at": "2026-12-22T14:26:02+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.4.2",
+    "base_version": "1.5.0",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,23 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 4949200,
-          "sha256": "b08b89a6094d1fc0ea60fca895d555985679ccacf702f815d2145124a1edb328"
+          "size": 4979056,
+          "sha256": "94bad8a2bbd4fc64256e218ee39958b3d40483133e0e44de68a67da05e64bcc7"
         }
       ]
     }
   ],
   "release_notes": [
+    "1.5.0: giao diện làm lại toàn bộ, chuyển màn và mở sách nhanh hơn nhiều; trang chủ Ba bìa, tìm trong sách, chỉnh nhanh sáng – ấm – cỡ chữ khi đọc, nghe sách khi khoá màn.",
+    "Trang chủ mới “Ba bìa”: vuốt ngang qua 5 cuốn đang đọc gần nhất, chạm bìa giữa để đọc tiếp. Chọn ở Cài đặt › Kiểu trang chủ.",
+    "Tìm trong sách (menu ⋯ khi đọc): gõ không dấu cũng tìm được, kết quả có trích đoạn và % vị trí, chữ tìm thấy được tô đen, có nút sang kết quả kế.",
+    "Khi đọc, mở thanh công cụ là chỉnh được ngay độ sáng, độ ấm và cỡ chữ.",
+    "Màn khoá Ghép bìa › Lưới nghiêng: ngày, số cuốn và sách đang đọc nằm trên nhãn nghiêng theo bìa.",
+    "Nghe sách: khoá màn vẫn nghe tiếp, có bìa sách trên màn khoá; nghỉ theo dấu câu; hết rè và giật tiếng; bật tắt được gạch chân câu đang đọc.",
+    "Trang Ứng dụng mới dạng bảng: thống kê đọc, ghi chú, việc cần làm, ứng dụng và ván đang chơi. Kho ứng dụng có công tắc Đang hiện / Đã ẩn.",
+    "Giao diện dùng font Bokerlam ở mọi nơi, chữ to và đậm hơn, thanh điều hướng nổi; Cài đặt và Cài đặt đọc gọn lại.",
+    "Nhanh hơn: mở sách, sang chương, khoá máy, đổi tab, về Trang chủ, kết nối Wi-Fi. Bớt nháy và bớt lưu bóng khi chuyển màn.",
+    "Nhảy theo % chuyển vào Nhảy tới; chân trang có thêm kiểu hiện % cả sách; vuốt hai mép chỉnh sáng và ấm từng 1%.",
     "1.4.2: trang chủ Tự chọn có 4 đồng hồ và 2 thời tiết mới vẽ bằng chấm; màn khoá thêm Chấm bi, Vòng gợn và trang chọn kiểu dạng lưới ảnh; màn đọc căn giữa, hai lề bằng nhau.",
     "Trang chủ Tự chọn › Sửa › chạm một ô: thêm Đồng hồ chấm, Đồng hồ ren, Đồng hồ vòng, Đồng hồ rộng (nhóm Thời gian) và Thời tiết chấm, Thời tiết rộng (nhóm Nội dung). Chạm đồng hồ mở Đồng hồ, chạm thời tiết mở Thời tiết.",
     "Widget thời tiết dùng dữ liệu đã lưu trong ứng dụng Thời tiết, tự bỏ các giờ đã qua; khi dữ liệu đã cũ thì nhắc mở Thời tiết để cập nhật.",
