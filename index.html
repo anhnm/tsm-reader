@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#ffffff">
   <meta
     name="description"
-    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
   >
   <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
   <link rel="canonical" href="https://anhnm.github.io/tsm-reader/">
@@ -43,7 +43,7 @@
    "price": "0",
    "priceCurrency": "VND"
   },
-  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh XTC, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
+  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
  },
  {
   "@context": "https://schema.org",
@@ -114,17 +114,17 @@
   <meta property="og:locale" content="vi_VN">
   <meta property="og:url" content="https://anhnm.github.io/tsm-reader/">
   <meta property="og:title" content="TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus">
-  <meta property="og:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus: đọc EPUB, truyện tranh, chép sách qua Wi-Fi, tự cập nhật qua mạng. Cài ngay trên trình duyệt.">
-  <meta property="og:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261211">
-  <meta property="og:image:secure_url" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261211">
+  <meta property="og:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus: đọc EPUB, truyện tranh, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi. Cài ngay trên trình duyệt.">
+  <meta property="og:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
+  <meta property="og:image:secure_url" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TSM Reader trên máy Metalio E-Ink 4 Plus: trang chủ, thư viện và trang đọc sách">
+  <meta property="og:image:alt" content="TSM Reader trên máy Metalio E-Ink 4 Plus: trang chủ Ba bìa, màn khoá Lưới nghiêng và tìm trong sách">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus">
   <meta name="twitter:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus. Cài ngay trên trình duyệt.">
-  <meta name="twitter:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261211">
+  <meta name="twitter:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
   <link rel="icon" href="./favicon.ico?v=20261204" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261204" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261204" sizes="180x180">
@@ -137,7 +137,7 @@
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
 
   <main id="main">
-    <!-- Bìa: tên TSM Reader làm logo; 24 màn chụp từ máy xếp thành quạt, màn giữa lớn hơn; bấm màn bên cạnh thì quạt xoay -->
+    <!-- Bìa: tên TSM Reader làm logo; 25 màn chụp từ máy xếp thành quạt, màn giữa lớn hơn; bấm màn bên cạnh thì quạt xoay -->
     <section class="cover" id="bia" aria-labelledby="cover-title">
       <header class="topbar wrap">
         <p class="logo"><a href="#bia">TSM Reader</a></p>
@@ -154,38 +154,38 @@
       </header>
 
       <div class="fan" data-fan role="group" aria-label="25 màn hình của TSM Reader. Bấm màn bên cạnh để xoay quạt, bấm màn giữa để xem cỡ thật; phím mũi tên trái phải cũng xoay được.">
-          <button type="button" class="fan-card is-center" style="--sgn:0;--kabs:0;--o:10;--fx:-44vmax;--fy:44vmax;--j:-1.2deg" data-intro tabindex="0" data-screen-id="home-blocks" data-name="Tự chọn" data-where="Trang chủ" data-caption="Xếp trang chủ từ hơn 40 khối: sách đang đọc, từ vựng, thời tiết, lối tắt."><img src="./assets/previews/sm/home-blocks.jpg" width="342" height="608" fetchpriority="high" alt="Trang chủ tự chọn với khối Giáng sinh, thời gian đọc hôm nay, sách đang đọc và lối tắt"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:1;--o:8;--fx:-47vmax;--fy:-40vmax;--j:-0.6deg" data-intro tabindex="-1" data-screen-id="timer-hourglass" data-name="Hẹn giờ" data-where="Tab Ứng dụng" data-caption="Đếm ngược kiểu đồng hồ cát hoặc vòng tròn, có giờ xong và +1 phút."><img src="./assets/previews/sm/timer-hourglass.jpg" width="342" height="608" alt="Hẹn giờ đếm ngược kiểu đồng hồ cát"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:2;--o:6;--fx:36vmax;--fy:-51vmax;--j:0.0deg" data-intro tabindex="-1" data-screen-id="clock-cham" data-name="Đồng hồ Chấm" data-where="Tab Ứng dụng" data-caption="Số to kiểu ô vuông, thanh 24 giờ và dải ngày trong tuần."><img src="./assets/previews/sm/clock-cham.jpg" width="342" height="608" alt="Đồng hồ mặt Chấm với số ô vuông"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:3;--o:4;--fx:54vmax;--fy:31vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="le-hoi-cac-dip" data-name="13 dịp lễ" data-where="Khối Lễ hội" data-caption="Giáng sinh, Năm mới, Tết, Valentine, Trung thu… mỗi dịp một hình vẽ nét đen trắng, tính cả âm lịch."><img src="./assets/previews/sm/le-hoi-cac-dip.jpg" width="342" height="608" alt="Bốn khối Lễ hội: Giáng sinh, Chào năm 2027, Chúc mừng năm mới, Ngày của yêu thương"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:4;--o:2;--fx:-26vmax;--fy:56vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="game-sudoku" data-name="Sudoku" data-where="Trò chơi" data-caption="Bốn mức khó, máy tự ra đề, ván dở được lưu lại."><img src="./assets/previews/sm/game-sudoku.jpg" width="342" height="608" alt="Sudoku"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:5;--o:0;--fx:-58vmax;--fy:-21vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="game-minesweeper" data-name="Dò mìn" data-where="Trò chơi" data-caption="Mở ô, cắm cờ; ván dở được lưu lại."><img src="./assets/previews/sm/game-minesweeper.jpg" width="342" height="608" alt="Dò mìn"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:6" tabindex="-1" data-screen-id="game-2048" data-name="2048" data-where="Trò chơi" data-caption="Vuốt bốn hướng để gộp số; ván dở được lưu lại."><img src="./assets/previews/sm/game-2048.jpg" width="342" height="608" loading="lazy" alt="2048"></button>
+          <button type="button" class="fan-card is-center" style="--sgn:0;--kabs:0;--o:10;--fx:-44vmax;--fy:44vmax;--j:-1.2deg" data-intro tabindex="0" data-screen-id="home-three" data-name="Ba bìa" data-where="Trang chủ" data-caption="Vuốt ngang qua năm cuốn đang đọc gần nhất, chạm bìa giữa để đọc tiếp."><img src="./assets/previews/sm/home-three.jpg" width="342" height="608" fetchpriority="high" alt="Trang chủ Ba bìa: bìa Phép Lạ Của Sự Tỉnh Thức ở giữa, hai cuốn khác ló ra hai bên"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:1;--o:8;--fx:-47vmax;--fy:-40vmax;--j:-0.6deg" data-intro tabindex="-1" data-screen-id="find-results" data-name="Tìm trong sách" data-where="Đọc sách" data-caption="Gõ không dấu cũng ra; mỗi kết quả có trích đoạn và vị trí trong sách."><img src="./assets/previews/sm/find-results.jpg" width="342" height="608" alt="Trang Tìm trong sách với 42 kết quả cho Thuy than"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:2;--o:6;--fx:36vmax;--fy:-51vmax;--j:0.0deg" data-intro tabindex="-1" data-screen-id="lock-slant" data-name="Lưới nghiêng" data-where="Màn khoá" data-caption="Ghép bìa sách trong máy, kèm ngày, âm lịch, số cuốn và sách đang đọc."><img src="./assets/previews/sm/lock-slant.jpg" width="342" height="608" alt="Màn khoá Lưới nghiêng ghép nhiều bìa sách, nhãn ghi ngày 22, Thứ ba"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:3;--o:4;--fx:54vmax;--fy:31vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="reader-quick" data-name="Chỉnh nhanh" data-where="Đọc sách" data-caption="Độ sáng, độ ấm và cỡ chữ nằm ngay trên thanh công cụ khi đọc."><img src="./assets/previews/sm/reader-quick.jpg" width="342" height="608" alt="Trang đọc với bảng chỉnh nhanh độ sáng, độ ấm, cỡ chữ"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:4;--o:2;--fx:-26vmax;--fy:56vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="library" data-name="Thư viện" data-where="Tab Thư viện" data-caption="Xem theo tất cả sách, tác giả, bộ sưu tập hoặc thư mục trên thẻ nhớ."><img src="./assets/previews/sm/library.jpg" width="342" height="608" alt="Tab Thư viện xếp theo tất cả sách"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:5;--o:0;--fx:-58vmax;--fy:-21vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="footnote" data-name="Chú thích" data-where="Đọc sách" data-caption="Số chú thích nhỏ và nằm cao; chạm vào là ô chú thích mở ngay trên trang."><img src="./assets/previews/sm/footnote.jpg" width="342" height="608" alt="Ô chú thích số 4 mở trên trang đọc"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:6" tabindex="-1" data-screen-id="home-blocks" data-name="Tự chọn" data-where="Trang chủ" data-caption="Xếp trang chủ từ hơn 40 khối: sách đang đọc, từ vựng, thời tiết, lối tắt."><img src="./assets/previews/sm/home-blocks.jpg" width="342" height="608" loading="lazy" alt="Trang chủ tự chọn với khối Giáng sinh, thời gian đọc hôm nay, sách đang đọc và lối tắt"></button>
           <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:7" tabindex="-1" data-screen-id="home-simple" data-name="Đơn giản" data-where="Trang chủ" data-caption="Bìa lớn, thời gian đọc, ngày dự kiến đọc xong, một câu trích dẫn và chuỗi ngày đọc."><img src="./assets/previews/sm/home-simple.jpg" width="342" height="608" loading="lazy" alt="Trang chủ Đơn giản"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:8" tabindex="-1" data-screen-id="library" data-name="Thư viện" data-where="Tab Thư viện" data-caption="Xem theo tất cả sách, tác giả, bộ sưu tập hoặc thư mục trên thẻ nhớ."><img src="./assets/previews/sm/library.jpg" width="342" height="608" loading="lazy" alt="Tab Thư viện xếp theo tất cả sách"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:9" tabindex="-1" data-screen-id="reader-select" data-name="Trang đọc" data-where="Đọc sách" data-caption="Bôi đen một câu để ghi chú, đánh dấu, tô sáng hoặc tra từ."><img src="./assets/previews/sm/reader-select.jpg" width="342" height="608" loading="lazy" alt="Trang đọc đang bôi đen một câu, hiện thanh Ghi chú, Dấu trang, Tô sáng, Tra từ"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:10" tabindex="-1" data-screen-id="dictionary" data-name="Tra từ điển" data-where="Đọc sách" data-caption="Chạm giữ một từ để tra từ điển Việt–Việt hoặc Anh–Việt lưu sẵn trên thẻ nhớ."><img src="./assets/previews/sm/dictionary.jpg" width="342" height="608" loading="lazy" alt="Bảng tra từ điển hiện nghĩa từ uốn mình"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:11" tabindex="-1" data-screen-id="reader-bar" data-name="Thanh công cụ đọc" data-where="Đọc sách" data-caption="Kéo tới chương khác, đổi cỡ chữ, mở mục lục, phông chữ, đọc to và đèn ngay dưới trang."><img src="./assets/previews/sm/reader-bar.jpg" width="342" height="608" loading="lazy" alt="Thanh công cụ đọc ở đáy trang"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:12" tabindex="-1" data-screen-id="read-aloud" data-name="Đọc thành tiếng" data-where="Đọc sách" data-caption="Máy đọc sách tiếng Việt qua loa trong và gạch chân câu đang đọc."><img src="./assets/previews/sm/read-aloud.jpg" width="342" height="608" loading="lazy" alt="Trang đọc đang đọc thành tiếng, câu đang đọc được gạch chân"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:13" tabindex="-1" data-screen-id="comic" data-name="Truyện tranh" data-where="Đọc sách" data-caption="Truyện XTC chép vào là đọc; chạm đúp khung nào phóng to khung đó."><img src="./assets/previews/sm/comic.jpg" width="342" height="608" loading="lazy" alt="Đọc truyện tranh trên máy"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:14" tabindex="-1" data-screen-id="todo" data-name="Việc cần làm" data-where="Tab Ứng dụng" data-caption="Danh sách việc, chạm để đánh dấu xong."><img src="./assets/previews/sm/todo.jpg" width="342" height="608" loading="lazy" alt="Danh sách Việc cần làm Quà Noel"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:13" tabindex="-1" data-screen-id="settings" data-name="Cài đặt" data-where="Tab Cài đặt" data-caption="Kết nối, hiển thị, cá nhân hoá, nguồn, đọc to và cập nhật gọn trên một trang."><img src="./assets/previews/sm/settings.jpg" width="342" height="608" loading="lazy" alt="Trang Cài đặt"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:8" tabindex="-1" data-screen-id="reader-select" data-name="Trang đọc" data-where="Đọc sách" data-caption="Bôi đen một câu để ghi chú, đánh dấu, tô sáng hoặc tra từ."><img src="./assets/previews/sm/reader-select.jpg" width="342" height="608" loading="lazy" alt="Trang đọc đang bôi đen một câu, hiện thanh Ghi chú, Dấu trang, Tô sáng, Tra từ"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:9" tabindex="-1" data-screen-id="dictionary" data-name="Tra từ điển" data-where="Đọc sách" data-caption="Chạm giữ một từ để tra từ điển Việt–Việt hoặc Anh–Việt lưu sẵn trên thẻ nhớ."><img src="./assets/previews/sm/dictionary.jpg" width="342" height="608" loading="lazy" alt="Bảng tra từ điển hiện nghĩa từ uốn mình"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:10" tabindex="-1" data-screen-id="comic" data-name="Truyện tranh" data-where="Đọc sách" data-caption="Truyện XTC chép vào là đọc; chạm đúp khung nào phóng to khung đó."><img src="./assets/previews/sm/comic.jpg" width="342" height="608" loading="lazy" alt="Đọc truyện tranh trên máy"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:11" tabindex="-1" data-screen-id="reader-tools" data-name="Chữ" data-where="Đọc sách" data-caption="Cỡ chữ, phông, độ đậm, giãn dòng, lề trang, chỉnh ngay khi đang đọc."><img src="./assets/previews/sm/reader-tools.jpg" width="342" height="608" loading="lazy" alt="Bảng Chữ với cỡ chữ, phông chữ, độ đậm và giãn dòng"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:12" tabindex="-1" data-screen-id="todo" data-name="Việc cần làm" data-where="Tab Ứng dụng" data-caption="Danh sách việc, chạm để đánh dấu xong."><img src="./assets/previews/sm/todo.jpg" width="342" height="608" loading="lazy" alt="Danh sách Việc cần làm Quà Noel"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:13" tabindex="-1" data-screen-id="clock-cham" data-name="Đồng hồ Chấm" data-where="Tab Ứng dụng" data-caption="Số to kiểu ô vuông, thanh 24 giờ và dải ngày trong tuần."><img src="./assets/previews/sm/clock-cham.jpg" width="342" height="608" loading="lazy" alt="Đồng hồ mặt Chấm với số ô vuông"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:14" tabindex="-1" data-screen-id="le-hoi-cac-dip" data-name="13 dịp lễ" data-where="Khối Lễ hội" data-caption="Giáng sinh, Năm mới, Tết, Valentine, Trung thu… mỗi dịp một hình vẽ nét đen trắng, tính cả âm lịch."><img src="./assets/previews/sm/le-hoi-cac-dip.jpg" width="342" height="608" loading="lazy" alt="Bốn khối Lễ hội: Giáng sinh, Chào năm 2027, Chúc mừng năm mới, Ngày của yêu thương"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:13" tabindex="-1" data-screen-id="timer-hourglass" data-name="Hẹn giờ" data-where="Tab Ứng dụng" data-caption="Đếm ngược kiểu đồng hồ cát hoặc vòng tròn, có giờ xong và +1 phút."><img src="./assets/previews/sm/timer-hourglass.jpg" width="342" height="608" loading="lazy" alt="Hẹn giờ đếm ngược kiểu đồng hồ cát"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:12" tabindex="-1" data-screen-id="web-transfer" data-name="Chuyển tệp" data-where="Qua Wi-Fi" data-caption="Gửi sách, phông, ảnh và chỉnh máy từ điện thoại cùng mạng."><img src="./assets/previews/sm/web-transfer.jpg" width="342" height="608" loading="lazy" alt="Trang Chuyển tệp mở trên điện thoại"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:11" tabindex="-1" data-screen-id="lock-cover" data-name="Bìa sách" data-where="Màn khoá" data-caption="Bìa cuốn đang đọc ở giữa, tên sách và tiến độ bên dưới."><img src="./assets/previews/sm/lock-cover.jpg" width="342" height="608" loading="lazy" alt="Màn khoá kiểu bìa sách"></button>
-          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:10" tabindex="-1" data-screen-id="lock-clock" data-name="Đồng hồ" data-where="Màn khoá" data-caption="Giờ thật lớn, ngày âm lịch và một câu trích dẫn."><img src="./assets/previews/sm/lock-clock.jpg" width="342" height="608" loading="lazy" alt="Màn khoá kiểu đồng hồ 21:40"></button>
+          <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:10" tabindex="-1" data-screen-id="pomodoro" data-name="Hẹn giờ" data-where="Tab Ứng dụng" data-caption="25 phút học, 5 phút nghỉ, hoặc tự đặt."><img src="./assets/previews/sm/pomodoro.jpg" width="342" height="608" loading="lazy" alt="Hẹn giờ Pomodoro 25 phút"></button>
           <button type="button" class="fan-card is-far" style="--sgn:-1;--kabs:7" tabindex="-1" data-screen-id="notes" data-name="Ghi chú ghim" data-where="Màn khoá" data-caption="Một câu nhắc hoặc trích dẫn trong khung giấy nhớ."><img src="./assets/previews/sm/notes.jpg" width="342" height="608" loading="lazy" alt="Ghi chú trích dẫn trong khung giấy nhớ"></button>
-          <button type="button" class="fan-card" style="--sgn:-1;--kabs:5;--o:1;--fx:57vmax;--fy:-24vmax;--j:0.0deg" data-intro tabindex="-1" data-screen-id="pomodoro" data-name="Hẹn giờ" data-where="Tab Ứng dụng" data-caption="25 phút học, 5 phút nghỉ, hoặc tự đặt."><img src="./assets/previews/sm/pomodoro.jpg" width="342" height="608" alt="Hẹn giờ Pomodoro 25 phút"></button>
+          <button type="button" class="fan-card" style="--sgn:-1;--kabs:5;--o:1;--fx:57vmax;--fy:-24vmax;--j:0.0deg" data-intro tabindex="-1" data-screen-id="game-sudoku" data-name="Sudoku" data-where="Trò chơi" data-caption="Bốn mức khó, máy tự ra đề, ván dở được lưu lại."><img src="./assets/previews/sm/game-sudoku.jpg" width="342" height="608" alt="Sudoku"></button>
           <button type="button" class="fan-card" style="--sgn:-1;--kabs:4;--o:3;--fx:-19vmax;--fy:-59vmax;--j:-0.6deg" data-intro tabindex="-1" data-screen-id="game-caro" data-name="Cờ Caro" data-where="Trò chơi" data-caption="Bàn 15×15, đấu máy hoặc hai người, có hoàn tác."><img src="./assets/previews/sm/game-caro.jpg" width="342" height="608" alt="Cờ Caro"></button>
-          <button type="button" class="fan-card" style="--sgn:-1;--kabs:3;--o:5;--fx:-61vmax;--fy:13vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="game-nonogram" data-name="Nonogram" data-where="Trò chơi" data-caption="5×5, 8×8, 10×10, giải được bằng suy luận."><img src="./assets/previews/sm/game-nonogram.jpg" width="342" height="608" alt="Nonogram"></button>
-          <button type="button" class="fan-card" style="--sgn:-1;--kabs:2;--o:7;--fx:8vmax;--fy:61vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="game-sea-battle" data-name="Sea Battle" data-where="Trò chơi" data-caption="Xếp hạm đội tự do hoặc ngẫu nhiên rồi bắn tàu."><img src="./assets/previews/sm/game-sea-battle.jpg" width="342" height="608" alt="Sea Battle"></button>
-          <button type="button" class="fan-card" style="--sgn:-1;--kabs:1;--o:9;--fx:62vmax;--fy:-3vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="game-tetris" data-name="Xếp gạch" data-where="Trò chơi" data-caption="Trò mới: xếp khối cho kín hàng để xoá, có điểm kỷ lục và lưu ván dở."><img src="./assets/previews/sm/game-tetris.jpg" width="342" height="608" alt="Xếp gạch"></button>
+          <button type="button" class="fan-card" style="--sgn:-1;--kabs:3;--o:5;--fx:-61vmax;--fy:13vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="game" data-name="Trò chơi" data-where="Tab Ứng dụng" data-caption="Tám trò chơi; ván dở được lưu lại, vào là chơi tiếp."><img src="./assets/previews/sm/game.jpg" width="342" height="608" alt="Trang Trò chơi với Sudoku, Dò mìn, Cờ caro, Nonogram, Sea Battle, 2048, Xếp gạch, Xúc xắc"></button>
+          <button type="button" class="fan-card" style="--sgn:-1;--kabs:2;--o:7;--fx:8vmax;--fy:61vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="apps" data-name="Ứng dụng" data-where="Tab Ứng dụng" data-caption="Thống kê đọc, ghi chú, việc cần làm, ứng dụng và ván game gần nhất trên một trang."><img src="./assets/previews/sm/apps.jpg" width="342" height="608" alt="Trang Ứng dụng dạng bảng với biểu đồ phút đọc trong tuần"></button>
+          <button type="button" class="fan-card" style="--sgn:-1;--kabs:1;--o:9;--fx:62vmax;--fy:-3vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="read-aloud" data-name="Nghe sách" data-where="Đọc sách" data-caption="Máy đọc tiếng Việt qua loa trong, gạch chân câu đang đọc; khoá màn vẫn nghe tiếp."><img src="./assets/previews/sm/read-aloud.jpg" width="342" height="608" alt="Trang đọc đang phát giọng đọc, câu đang đọc được gạch chân"></button>
           <span class="fan-device" aria-hidden="true"></span>
       </div>
       <p class="sr-only" aria-live="polite" data-fan-live></p>
 
       <div class="cover-text wrap">
         <h1 class="cover-title" id="cover-title">Biến Metalio&nbsp;4&nbsp;Plus thành chiếc máy đọc sách tiếng Việt đáng dùng nhất.</h1>
-        <p class="lede">Đọc EPUB sắc nét tới từng chữ, truyện tranh XTC mượt không chớp, nghe sách tự lật trang, chọn trang chủ Đơn giản hoặc tự xếp. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
+        <p class="lede">Đọc EPUB sắc nét tới từng chữ, truyện tranh XTC mượt không chớp, nghe sách cả khi khoá màn, tìm một câu trong sách mà không cần gõ dấu. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
         <p class="free"><mark>Miễn phí trọn đời&nbsp;· Không tài khoản&nbsp;· Sao lưu nguyên bản an toàn.</mark></p>
         <div class="cover-actions">
           <a class="btn btn-primary" href="#cai-dat">Cài đặt miễn phí ngay</a>
@@ -203,26 +203,27 @@
           <h3>Đọc sách</h3>
           <ul>
             <li><button type="button" data-screen="library" data-desc="Sách vài nghìn chương vẫn mở được; phông riêng chép vào thẻ nhớ là dùng.">EPUB và TXT</button></li>
+            <li><button type="button" data-screen="find-results" data-desc="Gõ không dấu cũng tìm được. Kết quả có trích đoạn và vị trí; mở ra thì chữ tìm thấy được tô đen, có nút sang kết quả kế.">Tìm trong sách</button></li>
             <li><button type="button" data-screen="reader-paper" data-desc="Viền như mép sách giấy, góc gấp bên phải; tên chương và phần trăm đã đọc ở đáy trang.">Trang mép giấy</button></li>
             <li><button type="button" data-screen="reader-tools" data-desc="Cỡ chữ từ 20 đến 120 px, giãn dòng từ 100 đến 300%, chỉnh độ đậm và cách đoạn ngay khi đang đọc.">Chữ và bố cục</button></li>
-            <li><button type="button" data-screen="reader-bar" data-desc="Mở thanh công cụ, mục lục hay tiêu đề, chữ trên trang vẫn đứng yên và không nhảy trang.">Menu không xô chữ</button></li>
+            <li><button type="button" data-screen="reader-quick" data-desc="Mở thanh công cụ là chỉnh được độ sáng, độ ấm và cỡ chữ, không phải vào Cài đặt.">Chỉnh nhanh khi đọc</button></li>
             <li><button type="button" data-screen="comic" data-desc="Truyện XTC chép vào là đọc, lật trang gần như tức thì; chạm đúp khung nào phóng to khung đó. Có CBZ thì đổi sang XTC ở trang Chuyển truyện tranh.">Truyện tranh XTC</button></li>
-            <li><button type="button" data-screen="read-aloud" data-desc="Máy đọc sách tiếng Việt qua loa trong, tốc độ 0,8 đến 1,6 lần, tự lật trang khi đọc tới cuối.">Đọc thành tiếng</button></li>
+            <li><button type="button" data-screen="read-aloud" data-desc="Máy đọc sách tiếng Việt qua loa trong, tốc độ 0,8 đến 1,6 lần, tự lật trang; khoá màn vẫn nghe tiếp.">Nghe sách</button></li>
             <li><button type="button" data-screen="reader-select" data-desc="Bôi đen câu hay để lưu làm trích dẫn, máy ghi kèm tên sách và tác giả.">Trích dẫn</button></li>
-            <li><button type="button" data-screen="reader-bar" data-desc="Thanh chương trong menu đọc đánh số theo đúng Mục lục của sách.">Mục lục đánh số</button></li>
+            <li><button type="button" data-screen="footnote" data-desc="Số chú thích nhỏ và nằm cao như sách in; chạm vào là đọc được ngay trên trang.">Chú thích</button></li>
           </ul>
-          <p class="index-sum">Lật trang không chớp đen, bật menu không làm xô dòng, đọc cả truyện tranh.</p>
+          <p class="index-sum">Đọc, nghe, tìm và tra ngay trên trang sách.</p>
         </div>
         <div class="index-col" data-rise>
           <h3>Trên máy</h3>
           <ul>
-            <li><button type="button" data-screen="home-styles" data-desc="Đơn giản: bìa lớn, thời gian đọc, ngày dự kiến xong. Tự chọn: tự xếp từ hơn 40 khối.">Hai kiểu trang chủ</button></li>
+            <li><button type="button" data-screen="home-three" data-desc="Ba bìa: vuốt qua năm cuốn đang đọc. Đơn giản: bìa lớn và thời gian đọc. Tự chọn: tự xếp từ hơn 40 khối.">Ba kiểu trang chủ</button></li>
             <li><button type="button" data-screen="home-blocks" data-desc="Máy chọn dịp gần nhất trong 13 dịp của năm, tính cả âm lịch, đếm từng ngày tới hôm lễ.">Khối Lễ hội</button></li>
-            <li><button type="button" data-screen="lock-cover" data-desc="Thẻ nhân viên, bảng tên, ghi chú ghim, bìa sách; màn mực giữ hình mà gần như không tốn pin.">Tám kiểu màn khoá</button></li>
+            <li><button type="button" data-screen="lock-slant" data-desc="Ghép bìa sách, Chấm bi, Vòng gợn, Lịch và trích dẫn, Cuống vé, Lễ hội, hình nền riêng; màn mực giữ hình mà gần như không tốn pin.">Mười kiểu màn khoá</button></li>
             <li><button type="button" data-screen="notes" data-desc="Gõ như trên điện thoại, đầu câu tự viết hoa; bấm Shift chỉ làm mới hàng phím nên màn không chớp.">Bàn phím Telex</button></li>
-            <li><button type="button" data-screen="settings" data-desc="Vuốt từ mép trên: đèn nền, độ ấm, Wi-Fi, nền tối, xoay màn hình, chụp màn hình.">Cài đặt nhanh</button></li>
+            <li><button type="button" data-desc="Vuốt từ mép trên: đèn nền, độ ấm, Wi-Fi, nền tối, xoay màn hình, chụp màn hình.">Cài đặt nhanh</button></li>
             <li><button type="button" data-screen="game" data-desc="Cờ caro, Nonogram, Sea Battle, Sudoku, Dò mìn, 2048, Xếp gạch và Xúc xắc.">Tám trò chơi</button></li>
-            <li><button type="button" data-screen="timer-hourglass" data-desc="Đồng hồ, hẹn giờ Pomodoro, thói quen, việc cần làm và thống kê phút đọc mỗi ngày.">Tiện ích để bàn</button></li>
+            <li><button type="button" data-screen="apps" data-desc="Một trang gồm thống kê đọc, ghi chú, việc cần làm, hẹn giờ, đồng hồ, thời tiết và ván đang chơi.">Trang Ứng dụng</button></li>
           </ul>
           <p class="index-sum">Lúc không đọc, máy dựng trên bàn vẫn có việc để làm.</p>
         </div>
@@ -234,7 +235,7 @@
             <li><button type="button" data-desc="Cài đặt → Cập nhật hệ thống → Kiểm tra cập nhật; máy tự tải, kiểm tra rồi khởi động lại.">Cập nhật qua Wi-Fi</button></li>
             <li><button type="button" data-desc="Không có Wi-Fi thì dùng điểm phát của máy, hoặc cắm cáp để máy thành ổ USB.">Điểm phát và ổ USB</button></li>
             <li><button type="button" data-desc="Có sẵn Kho Sách tiếng Việt; thêm Calibre hay máy chủ OPDS khác.">Thư viện OPDS</button></li>
-            <li><button type="button" data-screen="apps" data-desc="Theo giờ và 7 ngày, độ ẩm, gió, chỉ số UV, lấy từ Open-Meteo.">Thời tiết</button></li>
+            <li><button type="button" data-desc="Theo giờ và 7 ngày, độ ẩm, gió, chỉ số UV, lấy từ Open-Meteo.">Thời tiết</button></li>
             <li><button type="button" data-desc="Lật trang bằng tay bấm Bluetooth, khỏi phải chạm màn hình.">Tay bấm Bluetooth</button></li>
           </ul>
           <p class="index-sum">Chép sách, chỉnh máy và cập nhật mà không cần cáp.</p>
@@ -247,7 +248,7 @@
       </div>
     </section>
 
-    <!-- Trên máy: sáu chức năng kể ngắn, chia ba cột như trang tạp chí; mỗi mục mở màn hình của nó ở cỡ thật -->
+    <!-- Trên máy: chín chức năng kể ngắn, chia ba cột như trang tạp chí; mỗi mục mở màn hình của nó ở cỡ thật -->
     <section class="features wrap" id="tren-may" aria-labelledby="tren-may-title">
       <div class="features-head" data-rise>
         <h2 id="tren-may-title">Trên máy</h2>
@@ -255,9 +256,24 @@
       </div>
       <div class="features-grid">
         <article class="feature" data-rise>
-          <h3>Lật trang không chớp, chữ nằm yên</h3>
-          <p>Phông Bokerlam có sẵn trong máy, dấu đặt gọn ở mọi cỡ chữ từ 20 đến 120 px. Lật trang không chớp đen; mở thanh công cụ hay mục lục thì chữ trên trang vẫn nằm yên chỗ cũ.</p>
-          <button type="button" class="text-link" data-show="reader-bar">Xem màn hình</button>
+          <h3>Vuốt qua ba bìa sách</h3>
+          <p>Trang chủ Ba bìa để cuốn đang đọc ở giữa, hai cuốn khác ló ra hai bên. Vuốt ngang qua năm cuốn gần nhất, chạm bìa giữa là đọc tiếp. Vẫn còn kiểu Đơn giản và kiểu Tự chọn với hơn 40 khối.</p>
+          <button type="button" class="text-link" data-show="home-three">Xem màn hình</button>
+        </article>
+        <article class="feature" data-rise>
+          <h3>Tìm một câu trong sách</h3>
+          <p>Gõ không dấu cũng ra kết quả có dấu. Mỗi kết quả kèm trích đoạn và vị trí trong sách; mở ra thì chữ tìm thấy được tô đen, có nút sang kết quả kế.</p>
+          <button type="button" class="text-link" data-show="find-results">Xem màn hình</button>
+        </article>
+        <article class="feature" data-rise>
+          <h3>Chỉnh ngay khi đang đọc</h3>
+          <p>Mở thanh công cụ là thấy độ sáng, độ ấm và cỡ chữ. Phông Bokerlam có sẵn trong máy, dấu đặt gọn ở mọi cỡ chữ từ 20 đến 120 px.</p>
+          <button type="button" class="text-link" data-show="reader-quick">Xem màn hình</button>
+        </article>
+        <article class="feature" data-rise>
+          <h3>Nghe sách, khoá màn vẫn nghe</h3>
+          <p>Máy đọc tiếng Việt qua loa trong, nhanh chậm từ 0,8 đến 1,6 lần, nghỉ theo dấu câu, gạch chân câu đang đọc và tự lật trang. Nằm nghe trước khi ngủ thì hẹn tắt sau 15 phút, 30 phút hoặc hết chương.</p>
+          <button type="button" class="text-link" data-show="read-aloud">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
           <h3>Bôi đen một câu</h3>
@@ -270,19 +286,19 @@
           <button type="button" class="text-link" data-show="dictionary">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
-          <h3>Nghe máy đọc</h3>
-          <p>Máy đọc sách tiếng Việt qua loa trong, nhanh chậm từ 0,8 đến 1,6 lần, gạch chân câu đang đọc và tự lật trang. Nằm nghe trước khi ngủ thì hẹn tắt sau 15 phút, 30 phút hoặc hết chương.</p>
-          <button type="button" class="text-link" data-show="read-aloud">Xem màn hình</button>
+          <h3>Chú thích ngay trên trang</h3>
+          <p>Số chú thích nhỏ và nằm cao như sách in. Chạm vào số là ô chú thích mở ngay trên trang, đọc xong chạm để đóng, không bị nhảy sang cuối sách.</p>
+          <button type="button" class="text-link" data-show="footnote">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
-          <h3>Trang chủ tự xếp</h3>
-          <p>Chọn kiểu Đơn giản, hoặc tự xếp từ hơn 40 khối: sách đang đọc, từ vựng, thời tiết, lối tắt. Khối Lễ hội đếm từng ngày tới dịp gần nhất trong 13 dịp của năm, tính cả âm lịch.</p>
-          <button type="button" class="text-link" data-show="home-blocks">Xem màn hình</button>
+          <h3>Màn khoá ghép từ bìa sách</h3>
+          <p>Kiểu Lưới nghiêng ghép bìa sách trong máy, kèm ngày, âm lịch và cuốn đang đọc. Có mười kiểu để chọn, gồm Chấm bi, Vòng gợn, Lịch và trích dẫn, Cuống vé.</p>
+          <button type="button" class="text-link" data-show="lock-slant">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
-          <h3>Màn khoá thành biển để bàn</h3>
-          <p>Khoá máy, màn mực giữ nguyên hình mà gần như không tốn pin: bìa cuốn đang đọc, đồng hồ cỡ lớn, thẻ nhân viên, hay bảng Đang họp, Đi vắng.</p>
-          <button type="button" class="text-link" data-show="lock-cover">Xem màn hình</button>
+          <h3>Mọi tiện ích trên một trang</h3>
+          <p>Trang Ứng dụng gom thống kê phút đọc trong tuần, ghi chú, việc cần làm, đồng hồ, thời tiết và tám trò chơi. Ứng dụng không dùng thì ẩn đi.</p>
+          <button type="button" class="text-link" data-show="apps">Xem màn hình</button>
         </article>
       </div>
     </section>
@@ -442,7 +458,7 @@
       <div class="news-col">
         <h2 class="news-title" id="moi-title" data-rise>Có gì mới</h2>
         <p class="news-meta" data-rise>
-          Bản <span data-fw-short>1.3.10</span>, đóng gói <span data-fw-updated>…</span>.
+          Bản <span data-fw-short>1.5.1</span>, đóng gói <span data-fw-updated>…</span>.
         </p>
         <div class="bars" id="release-notes" data-rise>
           <details class="bar" open>
@@ -494,7 +510,7 @@
             <div class="fb-field">
               <label for="fb-version" class="sr-only">Phiên bản trên máy</label>
               <input id="fb-version" name="version" type="text" maxlength="40" autocomplete="off"
-                     spellcheck="false" placeholder="Phiên bản trên máy, ví dụ 1.4.0" aria-describedby="fb-version-help">
+                     spellcheck="false" placeholder="Phiên bản trên máy, ví dụ 1.5.1" aria-describedby="fb-version-help">
               <small id="fb-version-help" class="sr-only">Xem ở Cài đặt › Cập nhật hệ thống.</small>
             </div>
           </div>

@@ -7,6 +7,9 @@ Chuyển truyện tranh sang XTC: https://anhnm.github.io/tsm-reader/chuyen-truy
 
 ## Tính năng chính
 - Đọc sách EPUB và TXT; truyện tranh XTC, XTCH (đổi CBZ sang XTC bằng trang Chuyển truyện tranh). PDF, MOBI, AZW3 chưa hỗ trợ (chuyển sang EPUB bằng Calibre).
+- Tìm trong sách (gõ không dấu cũng được), tra từ điển không cần mạng, chú thích mở ngay trên trang.
+- Nghe sách tiếng Việt qua loa trong, khoá màn vẫn nghe tiếp.
+- Ba kiểu trang chủ (Ba bìa, Đơn giản, Tự chọn) và mười kiểu màn khoá, có kiểu ghép từ bìa sách.
 - Giao diện và phông chữ tiếng Việt, có tiếng Anh.
 - Chép sách qua Wi-Fi, tự cập nhật firmware qua mạng.
 - Trò chơi, đồng hồ, hẹn giờ, việc cần làm, thời tiết, âm lịch.
