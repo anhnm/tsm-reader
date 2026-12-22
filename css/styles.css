@@ -163,7 +163,7 @@ kbd {
   padding-bottom: clamp(32px, 4vw, 56px);
   /* Cỡ quạt: --cw là bề ngang một màn bên cạnh, --R bán kính vòng quạt (tính tới tâm mỗi màn). */
   --cw: min(11.8vw, 15svh);
-  --R: calc(var(--cw) * 4.5);
+  --R: calc(var(--cw) * 5.05);
   --step: 17deg;
   --extra: 6deg;
   --center-scale: 1.35;
@@ -198,7 +198,7 @@ kbd {
 /* Quạt: mỗi màn đặt ở tâm vòng tròn rồi xoay đi một góc và đẩy ra bằng bán kính. */
 .fan {
   position: relative;
-  height: calc(var(--fh) + 24px);
+  height: calc(var(--fh) + 24px + var(--cw) * 0.22);
 }
 .fan-card {
   --a: calc(var(--sgn) * (var(--extra) + var(--kabs) * var(--step)));
