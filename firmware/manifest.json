@@ -1,18 +1,18 @@
 {
   "name": "TSM Reader · Metalio E-Ink 4 Plus",
-  "display_version": "TSM Reader VI (1.5.3)",
+  "display_version": "TSM Reader VI (1.5.4)",
   "edition": "Bản Việt hóa cộng đồng (phi thương mại)",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "board": "metalio47",
   "project": "Kiikoread_Metalio_S31",
   "idf_version": "v6.1-dirty",
   "requires_bootloader_update": false,
   "new_install_prompt_erase": true,
-  "updated_at": "2026-12-24T15:34:00+07:00",
+  "updated_at": "2026-12-24T17:56:10+07:00",
   "tf_filename": "Metalio-S31-update.bin",
   "pico_ota": {
     "layout": "metalio-s31-dual-5m-v1",
-    "base_version": "1.5.3",
+    "base_version": "1.5.4",
     "minimum_base_version": "0.3.3-rc98",
     "rollback": true
   },
@@ -41,13 +41,18 @@
         {
           "path": "Metalio-S31-update.bin",
           "offset": 65536,
-          "size": 5022672,
-          "sha256": "c6181f9c98f25cb18f422b7ec9bf6f6a934d4b623bd369c684adf416d913ac3b"
+          "size": 5031824,
+          "sha256": "f062b4cc799d19246fe4087f3f651af0462b20885763360b430351844b19444e"
         }
       ]
     }
   ],
   "release_notes": [
+    "1.5.4: tên chương dài hiện đủ ở Mục lục, đầu chương và chân trang; bấm tên chương ở trang mục lục trong sách để tới chương đó; nhảy xong có nút Về trang trước và Ở lại đây.",
+    "Mục lục: tên chương dài xuống dòng, hiện đủ chữ. Tiêu đề đầu chương cũng xuống dòng thay vì bị cắt.",
+    "Chân trang: tên chương dài tự thu nhỏ và chia hai dòng trong đúng chiều cao cũ, không lấn sang phần chữ. Tên quá dài mới có dấu …",
+    "Trang mục lục in trong sách: chạm vào tên chương là tới chương đó. Liên kết khác trong sách cũng chạm được; chú thích vẫn mở thẻ như trước.",
+    "Nhảy tới chương khác, dấu trang, ghi chú hay số trang: chân trang có nút Về trang trước và Ở lại đây. Đọc tiếp 5 trang thì thanh này tự ẩn.",
     "1.5.3: giọng đọc rõ và lên xuống giọng tự nhiên hơn, đọc đúng DNA, FBI, số La Mã; thêm giọng nam; dò được AirPods, đổi qua lại với loa; tìm trong sách hết để lại vệt trên màn.",
     "Nghe sách: hết rè và đục, câu lên xuống giọng nhiều hơn, nghỉ hợp lý hơn trong câu. Đọc đúng từ viết tắt (DNA, FBI, UBND), số La Mã, đơn vị, danh xưng và tên nước ngoài có dấu.",
     "Thêm Giọng nam. Vào Cài đặt › Cá nhân › Tải giọng, từ điển, chữ Trung để tải; gói gồm Giọng nữ, Giọng nam và Giọng tiếng Anh (6,8 MB). Tên giọng dễ phân biệt, có ghi chú từng giọng.",
