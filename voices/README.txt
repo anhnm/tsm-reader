@@ -3,13 +3,13 @@ Giọng đọc cho TSM Reader (Metalio E-Ink 4 Plus)
 Cách cài:
 1. Giải nén tệp zip, được thư mục "voices".
 2. Chép nguyên thư mục "voices" vào gốc thẻ nhớ, để thẻ có /voices/<tên tệp>. Giữ nguyên tên tệp.
-3. Trên máy: Cài đặt > Đọc thành tiếng > Giọng đọc để chọn giọng.
-   Hoặc không cần chép: Cài đặt > Đọc thành tiếng > Tải giọng đọc (máy tự tải qua Wi-Fi).
+3. Trên máy: Cài đặt > Cá nhân > Đọc to & từ điển > Giọng đọc để chọn giọng.
+   Hoặc không cần chép: Cài đặt > Cá nhân > Tải giọng, từ điển, chữ Trung (máy tự tải qua Wi-Fi).
 
 Các tệp:
-- vtts-vien-nuen-s-v0.13.q8.vtts: tiếng Việt, đọc được cả từ tiếng Anh (nên dùng)
-- vtts-vien-nu10-s-v0.11.q8.vtts: tiếng Việt, giọng nữ khác
-- vtts-en-nuen-s-v0.11.q8.vtts: tiếng Anh
+- vtts-vien-nuen-s-v0.13.q8.vtts: "Giọng nữ", sách tiếng Việt, đọc được từ tiếng Anh
+- vtts-vien-nam1-m-v0.11.q8.vtts: "Giọng nam", sách tiếng Việt, đọc được từ tiếng Anh
+- vtts-en-nuen-s-v0.11.q8.vtts: "Giọng tiếng Anh", chỉ dùng cho sách tiếng Anh
 - lex_en.bin: từ điển phát âm tiếng Anh
 
 Giọng là tiếng nói do máy tổng hợp từ mô hình vtts, không phải giọng thu âm người thật.
