@@ -14,7 +14,7 @@ Chuyển truyện tranh sang XTC: https://anhnm.github.io/tsm-reader/chuyen-truy
 - Giao diện và phông chữ tiếng Việt, có tiếng Anh.
 - Chép sách qua Wi-Fi, tự cập nhật firmware qua mạng.
 - Trò chơi, đồng hồ, hẹn giờ, việc cần làm, thời tiết, âm lịch.
-- Trình cài trên web: kiểm tra SHA-256 trước khi ghi, đối chiếu lại sau khi ghi, có chế độ cài sạch; Metalio có thêm sao lưu và khôi phục 16 MB.
+- Trình cài trên web: kiểm tra SHA-256 trước khi ghi, đối chiếu lại sau khi ghi, có chế độ cài sạch, có sao lưu và khôi phục 16 MB cho cả hai máy.
 - Mỗi máy một bộ tệp riêng, không dùng lẫn.
 
 ## Hỏi đáp
@@ -34,7 +34,7 @@ Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và 
 Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó đối chiếu lại dữ liệu trong máy rồi mới khởi động lại.
 
 ### Có bản sao lưu 16 MB cũ, khôi phục thế nào?
-Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
+Chọn đúng máy ở phần cài đặt, bấm Khôi phục bản sao lưu 16 MB rồi chọn tệp .bin. Trang kiểm tra tệp trước: đúng loại máy, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Chỉ dùng bản sao lưu của chính máy đó. Riêng Metalio, bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
 
 ### Sao không cài được trên điện thoại hay Safari?
 Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy. PICO đang chạy KiikoRead thì cài bằng thẻ nhớ, không cần cáp.

@@ -133,6 +133,7 @@ kbd {
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s var(--ease);
 }
+.btn[hidden] { display: none; }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent-press); }
@@ -362,7 +363,7 @@ kbd {
 .stage { margin-bottom: 64px; }
 .stage:last-child { margin-bottom: 0; }
 .stage > p { margin: 0; }
-.stage > * + *, .stage > .pkg + .note, .stage > .install-actions + p { margin-top: 20px; }
+.stage > * + *, .stage > .pkg + .note, .stage > .capability + .note, .stage > .install-actions + p { margin-top: 20px; }
 .runin { font-family: var(--font-ui); font-weight: 500; }
 .nowrap { white-space: nowrap; }
 

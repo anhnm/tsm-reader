@@ -5,7 +5,8 @@ import { createTsmInstaller } from './tsm-installer.js?v=20261211b';
 import { createTsmBackup } from './tsm-backup.js?v=20261211c';
 import { initFeedback } from './feedback.js?v=20261225a';
 import { createTsmRestore } from './tsm-restore.js?v=20261211e';
-import { createPicoInstaller } from './pico-installer.js?v=20261225a';
+import { createPicoInstaller } from './pico-installer.js?v=20261225b';
+import { createPicoBackup, createPicoRestore } from './pico-backup.js?v=20261225b';
 
 // Hai máy, hai bộ tệp riêng. Máy đang chọn ghi ở <html data-machine>; phần tử có data-for chỉ hiện với máy đó.
 const MACHINES = {
@@ -363,6 +364,10 @@ function initFirmwareAndInstaller() {
   document.getElementById('open-backup-btn').addEventListener('click', () => backup.open());
   const restore = createTsmRestore(document.getElementById('restore-dialog'));
   document.getElementById('open-restore-btn').addEventListener('click', () => restore.open());
+  const picoBackup = createPicoBackup(document.getElementById('pico-backup-dialog'));
+  document.getElementById('open-pico-backup-btn').addEventListener('click', () => picoBackup.open());
+  const picoRestore = createPicoRestore(document.getElementById('pico-restore-dialog'));
+  document.getElementById('open-pico-restore-btn').addEventListener('click', () => picoRestore.open());
 
   // Số bản, ngày và ghi chú ở "Có gì mới" đổi theo máy đang chọn.
   const showNews = () => {

@@ -94,7 +94,7 @@
     "name": "Có bản sao lưu 16 MB cũ, khôi phục thế nào?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF."
+     "text": "Chọn đúng máy ở phần cài đặt, bấm Khôi phục bản sao lưu 16 MB rồi chọn tệp .bin. Trang kiểm tra tệp trước: đúng loại máy, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Chỉ dùng bản sao lưu của chính máy đó. Riêng Metalio, bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF."
     }
    },
    {
@@ -137,7 +137,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261204" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261204" sizes="180x180">
   <link rel="preload" href="./assets/fonts/bokerlam.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/styles.css?v=20261225a">
+  <link rel="stylesheet" href="./css/styles.css?v=20261225b">
   <script>
     // Máy đang chọn: theo liên kết ?may=pico, không có thì theo lần chọn trước. Đặt sớm để phần của máy kia không nháy lên.
     (function (root) {
@@ -147,7 +147,7 @@
     })(document.documentElement);
   </script>
   <script>document.documentElement.classList.add('js','intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},2500);</script>
-  <script type="module" src="./js/app.js?v=20261225a"></script>
+  <script type="module" src="./js/app.js?v=20261225b"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -477,11 +477,17 @@
           </div>
           <div class="install-actions">
             <button type="button" data-fw-install class="btn btn-quiet" disabled>Kết nối PICO và cài qua cáp</button>
+            <button type="button" id="open-pico-backup-btn" class="btn btn-quiet">Sao lưu 16 MB</button>
+            <button type="button" id="open-pico-restore-btn" class="btn btn-quiet">Khôi phục bản sao lưu 16 MB</button>
           </div>
           <p class="capability" data-tone="warn">
-            Cài qua cáp cho PICO là phần mới, chưa thử trên máy thật. Từ phần mềm gốc của hãng thì phải
-            cài mới toàn phần: bộ nhớ trong bị xoá sạch, và trang này chưa có cách đưa máy về phần mềm gốc.
-            Thẻ nhớ không bị đụng tới.
+            Bạn bấm Sao lưu 16 MB trước khi cài. Từ phần mềm gốc của hãng thì phải cài mới toàn phần, bộ nhớ trong
+            bị xoá sạch, và tệp sao lưu là cách duy nhất để đưa máy về phần mềm gốc. Thẻ nhớ không bị đụng tới.
+            Cả ba nút qua cáp này là phần mới, chưa thử trên máy thật.
+          </p>
+          <p class="note">
+            Sao lưu đọc cả bộ nhớ 16 MB ra tệp .bin mà không ghi gì vào máy, máy đang chạy TSM Reader cũng dùng được.
+            Khôi phục ghi lại tệp đó, đưa máy về đúng như lúc sao lưu. Tệp có cả mật khẩu Wi-Fi, đừng gửi cho ai.
           </p>
         </div>
 
@@ -557,9 +563,10 @@
       <div class="faq-row" data-rise>
         <h3>Có bản sao lưu 16 MB cũ, khôi phục thế nào?</h3>
         <p>
-          Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp
-          .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản
-          sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
+          Chọn đúng máy ở phần cài đặt, bấm Khôi phục bản sao lưu 16 MB rồi chọn tệp .bin. Trang kiểm tra
+          tệp trước: đúng loại máy, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Chỉ dùng bản sao
+          lưu của chính máy đó. Riêng Metalio, bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật
+          hệ thống → Cập nhật thẻ TF.
         </p>
       </div>
       <div class="faq-row" data-rise>
@@ -700,7 +707,7 @@
       <div class="footer-legal-text">
         <p>
           <b>Giấy phép.</b> TSM Reader được cung cấp nguyên trạng, có thể còn lỗi và không kèm bảo hành. Bạn tự
-          chịu trách nhiệm khi cài và dùng, kể cả khi máy hỏng hay mất dữ liệu; với Metalio nên sao lưu 16&nbsp;MB
+          chịu trách nhiệm khi cài và dùng, kể cả khi máy hỏng hay mất dữ liệu; nên sao lưu 16&nbsp;MB
           trước lần cài đầu. Phần mã mới theo giấy phép
           <a href="./notices.html#personal-study">LicenseRef-Kiikoread-Personal-Study-1.0</a>: được học tập và chia sẻ
           phi thương mại; không bán, không cài thu phí, không đính kèm sản phẩm thương mại khi chưa có văn bản cho phép.
@@ -848,6 +855,110 @@
     <div class="dialog-actions">
       <button type="button" class="btn btn-quiet" data-flash-close>Đóng</button>
       <button type="button" class="btn btn-primary" data-flash-start autofocus>Chọn cổng USB và cài đặt</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại sao lưu 16 MB cho PICO (pico-backup.js dùng các data-* bên trong) -->
+  <dialog id="pico-backup-dialog" class="flash-dialog" closedby="closerequest" aria-labelledby="pico-backup-dialog-title">
+    <div class="dialog-head">
+      <h1 id="pico-backup-dialog-title">Sao lưu PICO</h1>
+      <p class="dialog-subtitle">Đọc cả bộ nhớ 16 MB ra một tệp .bin. Không ghi gì vào máy.</p>
+    </div>
+
+    <div class="dialog-body">
+      <ol class="dialog-steps is-four" aria-label="Tiến trình sao lưu">
+        <li data-step="connect" data-state="pending">Kết nối PICO</li>
+        <li data-step="read" data-state="pending">Đọc 16 MB</li>
+        <li data-step="check" data-state="pending">Kiểm tra</li>
+        <li data-step="save" data-state="pending">Lưu tệp</li>
+      </ol>
+
+      <p class="dialog-mode-note" data-tone="warn">
+        Tệp có mọi thứ trong máy, kể cả mật khẩu Wi-Fi: bạn cất kỹ, đừng gửi cho ai. Sách trên thẻ nhớ không nằm
+        trong tệp này.
+      </p>
+
+      <div class="status-box" data-flash-status-wrap data-tone="neutral">
+        <span data-flash-status role="status" aria-live="polite">Mở khoá máy, cắm cáp rồi bấm nút bên dưới.</span>
+      </div>
+
+      <div class="progress-row">
+        <progress data-flash-progress max="100" value="0" aria-label="Tiến độ sao lưu"></progress>
+        <span class="progress-percent" data-flash-percent>0%</span>
+      </div>
+
+      <details class="log-details">
+        <summary>Xem nhật ký kết nối và kiểm tra chi tiết</summary>
+        <div class="log-toolbar">
+          <button type="button" class="text-link" data-flash-copy-log>Chép nhật ký</button>
+        </div>
+        <pre class="log-output" data-flash-log></pre>
+      </details>
+
+      <p class="dialog-guard-msg" data-flash-guard>
+        Đang đọc máy, đừng đóng tab hoặc rút cáp USB.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <a class="btn btn-quiet" data-flash-save hidden>Tải lại tệp</a>
+      <button type="button" class="btn btn-quiet" data-flash-close>Đóng</button>
+      <button type="button" class="btn btn-primary" data-flash-start autofocus>Chọn cổng USB và sao lưu</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại khôi phục bản sao lưu 16 MB cho PICO (pico-backup.js dùng các data-* bên trong) -->
+  <dialog id="pico-restore-dialog" class="flash-dialog" closedby="closerequest" aria-labelledby="pico-restore-dialog-title">
+    <div class="dialog-head">
+      <h1 id="pico-restore-dialog-title">Khôi phục PICO</h1>
+      <p class="dialog-subtitle">Ghi lại cả 16 MB từ tệp sao lưu của chính máy này.</p>
+    </div>
+
+    <div class="dialog-body">
+      <ol class="dialog-steps" aria-label="Tiến trình khôi phục">
+        <li data-step="file" data-state="pending">Kiểm tra tệp</li>
+        <li data-step="connect" data-state="pending">Kết nối PICO</li>
+        <li data-step="inspect" data-state="pending">Đọc thử</li>
+        <li data-step="write" data-state="pending">Ghi và so lại</li>
+        <li data-step="reboot" data-state="pending">Khởi động lại</li>
+      </ol>
+
+      <p class="dialog-mode-note" data-tone="warn">
+        Máy sẽ về đúng như lúc sao lưu: phần mềm, cài đặt, Wi-Fi và tiến độ đọc lưu trong máy. Mọi thứ đang có trong
+        bộ nhớ máy bị ghi đè, thẻ nhớ không bị đụng tới. Chỉ dùng bản sao lưu của chính máy này.
+      </p>
+
+      <div class="restore-file">
+        <input id="pico-restore-file" type="file" accept=".bin,application/octet-stream" data-restore-file>
+        <label for="pico-restore-file" class="btn btn-quiet btn-sm" data-restore-pick>Chọn tệp sao lưu…</label>
+        <dl class="restore-summary" data-restore-summary hidden></dl>
+      </div>
+
+      <div class="status-box" data-flash-status-wrap data-tone="neutral">
+        <span data-flash-status role="status" aria-live="polite">Chọn tệp sao lưu 16 MB.</span>
+      </div>
+
+      <div class="progress-row">
+        <progress data-flash-progress max="100" value="0" aria-label="Tiến độ khôi phục"></progress>
+        <span class="progress-percent" data-flash-percent>0%</span>
+      </div>
+
+      <details class="log-details">
+        <summary>Xem nhật ký kết nối và kiểm tra chi tiết</summary>
+        <div class="log-toolbar">
+          <button type="button" class="text-link" data-flash-copy-log>Chép nhật ký</button>
+        </div>
+        <pre class="log-output" data-flash-log></pre>
+      </details>
+
+      <p class="dialog-guard-msg" data-flash-guard>
+        Đang làm việc với máy, đừng đóng tab hoặc rút cáp USB: dừng giữa chừng thì máy không khởi động được.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" data-flash-close>Đóng</button>
+      <button type="button" class="btn btn-primary" data-flash-start disabled>Chọn cổng USB và khôi phục</button>
     </div>
   </dialog>
 
