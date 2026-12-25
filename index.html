@@ -13,9 +13,9 @@
   <meta name="theme-color" content="#ffffff">
   <meta
     name="description"
-    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng. Cài lần đầu ngay trên trình duyệt."
+    content="TSM Reader là firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus và PICO (MindReset Read Pico), làm trên nền KiikoRead. Đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, chép sách qua Wi-Fi, tám trò chơi, tự cập nhật qua mạng; Metalio có thêm nghe sách tiếng Việt. Cài lần đầu ngay trên trình duyệt."
   >
-  <title>TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus</title>
+  <title>TSM Reader · Firmware tiếng Việt cho Metalio 4 Plus và PICO</title>
   <link rel="canonical" href="https://anhnm.github.io/tsm-reader/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="alternate" type="text/plain" title="Tóm tắt cho AI" href="./llms.txt">
@@ -33,7 +33,7 @@
   "@type": "SoftwareApplication",
   "name": "TSM Reader",
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Metalio E-Ink 4 Plus (ESP32-S31)",
+  "operatingSystem": "Metalio E-Ink 4 Plus (ESP32-S31), MindReset Read Pico RDP-G01-W (ESP32-S3)",
   "inLanguage": "vi",
   "url": "https://anhnm.github.io/tsm-reader/",
   "image": "https://anhnm.github.io/tsm-reader/og-image.png",
@@ -43,7 +43,7 @@
    "price": "0",
    "priceCurrency": "VND"
   },
-  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus: đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt."
+  "description": "Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus và PICO (MindReset Read Pico): đọc EPUB, TXT và truyện tranh XTC, tìm trong sách, chép sách qua Wi-Fi, trò chơi, tự cập nhật qua mạng, cài ngay trên trình duyệt. Metalio có thêm nghe sách tiếng Việt."
  },
  {
   "@context": "https://schema.org",
@@ -51,10 +51,18 @@
   "mainEntity": [
    {
     "@type": "Question",
+    "name": "Máy PICO có dùng được không?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Được. PICO ở đây là MindReset Read Pico, mã RDP-G01-W (ESP32-S3). Giao diện, cách đọc sách, ứng dụng và trò chơi giống trên Metalio. Máy không có loa, micro và đèn nền nên không có nghe sách, ghi âm, chỉnh sáng và tai nghe Bluetooth. Ở phần cài đặt, bạn chọn PICO để lấy đúng tệp."
+    }
+   },
+   {
+    "@type": "Question",
     "name": "Máy đọc được những định dạng nào?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy."
+     "text": "Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này bạn chuyển sang EPUB bằng Calibre trước khi chép vào máy."
     }
    },
    {
@@ -62,7 +70,7 @@
     "name": "Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác."
+     "text": "Metalio: cổng USB chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. PICO: mở khoá máy rồi cắm cáp là có cổng, máy không có nút BOOT; vẫn không kết nối được thì vào Cài đặt → Hệ thống → Nâng cao → Nạp BOOT, bấm Vào chế độ BOOT. Không thấy cổng nào thì thử cáp khác."
     }
    },
    {
@@ -70,7 +78,7 @@
     "name": "Cài đặt có làm mất sách hay ván game không?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn."
+     "text": "Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì xoá sạch dữ liệu của firmware cũ trong máy (hệ số VCOM của màn hình vẫn giữ), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn."
     }
    },
    {
@@ -78,7 +86,7 @@
     "name": "Trình cài đặt có an toàn cho máy không?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó so mã MD5 rồi mới khởi động lại."
+     "text": "Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó đối chiếu lại dữ liệu trong máy rồi mới khởi động lại."
     }
    },
    {
@@ -86,7 +94,7 @@
     "name": "Có bản sao lưu 16 MB cũ, khôi phục thế nào?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF."
+     "text": "Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF."
     }
    },
    {
@@ -94,7 +102,7 @@
     "name": "Sao không cài được trên điện thoại hay Safari?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy."
+     "text": "Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy. PICO đang chạy KiikoRead thì cài bằng thẻ nhớ, không cần cáp."
     }
    },
    {
@@ -102,7 +110,7 @@
     "name": "Máy bị treo hoặc lỗi sau khi cài?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi máy đang chạy: tín hiệu mở cổng làm ESP32-S31 khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm tệp log."
+     "text": "PICO treo thì giữ nút nguồn 10 giây cho tắt hẳn rồi bật lại. Vẫn lỗi thì cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi Metalio đang chạy: tín hiệu mở cổng làm máy khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm tệp log."
     }
    }
   ]
@@ -113,25 +121,33 @@
   <meta property="og:site_name" content="TSM Reader">
   <meta property="og:locale" content="vi_VN">
   <meta property="og:url" content="https://anhnm.github.io/tsm-reader/">
-  <meta property="og:title" content="TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus">
-  <meta property="og:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus: đọc EPUB, truyện tranh, tìm trong sách, nghe sách tiếng Việt, chép sách qua Wi-Fi. Cài ngay trên trình duyệt.">
-  <meta property="og:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
-  <meta property="og:image:secure_url" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
+  <meta property="og:title" content="TSM Reader · Firmware tiếng Việt cho Metalio 4 Plus và PICO">
+  <meta property="og:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus và PICO: đọc EPUB, truyện tranh, tìm trong sách, chép sách qua Wi-Fi, trò chơi. Cài ngay trên trình duyệt.">
+  <meta property="og:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261225">
+  <meta property="og:image:secure_url" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261225">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TSM Reader trên máy Metalio E-Ink 4 Plus: trang chủ Ba bìa, màn khoá Lưới nghiêng và tìm trong sách">
+  <meta property="og:image:alt" content="TSM Reader, firmware tiếng Việt cho Metalio 4 Plus và PICO: trang chủ Ba bìa, màn khoá Lưới nghiêng và tìm trong sách">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TSM Reader · Firmware tiếng Việt cho Metalio E-Ink 4 Plus">
-  <meta name="twitter:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus. Cài ngay trên trình duyệt.">
-  <meta name="twitter:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261222">
+  <meta name="twitter:title" content="TSM Reader · Firmware tiếng Việt cho Metalio 4 Plus và PICO">
+  <meta name="twitter:description" content="Firmware tiếng Việt miễn phí cho Metalio E-Ink 4 Plus và PICO. Cài ngay trên trình duyệt.">
+  <meta name="twitter:image" content="https://anhnm.github.io/tsm-reader/og-image.png?v=20261225">
   <link rel="icon" href="./favicon.ico?v=20261204" sizes="16x16 32x32 48x48">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261204" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=20261204" sizes="180x180">
   <link rel="preload" href="./assets/fonts/bokerlam.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./css/styles.css?v=20261222a">
+  <link rel="stylesheet" href="./css/styles.css?v=20261225a">
+  <script>
+    // Máy đang chọn: theo liên kết ?may=pico, không có thì theo lần chọn trước. Đặt sớm để phần của máy kia không nháy lên.
+    (function (root) {
+      var id = new URLSearchParams(location.search).get('may');
+      try { if (id === 'pico' || id === 'metalio') localStorage.setItem('tsm-machine', id); else id = localStorage.getItem('tsm-machine'); } catch (e) {}
+      root.dataset.machine = id === 'pico' ? 'pico' : 'metalio';
+    })(document.documentElement);
+  </script>
   <script>document.documentElement.classList.add('js','intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},2500);</script>
-  <script type="module" src="./js/app.js?v=20261215a"></script>
+  <script type="module" src="./js/app.js?v=20261225a"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển thẳng tới nội dung chính</a>
@@ -157,7 +173,7 @@
           <button type="button" class="fan-card is-center" style="--sgn:0;--kabs:0;--o:10;--fx:-44vmax;--fy:44vmax;--j:-1.2deg" data-intro tabindex="0" data-screen-id="home-three" data-name="Ba bìa" data-where="Trang chủ" data-caption="Vuốt ngang qua năm cuốn đang đọc gần nhất, chạm bìa giữa để đọc tiếp."><img src="./assets/previews/sm/home-three.jpg" width="342" height="608" fetchpriority="high" alt="Trang chủ Ba bìa: bìa Phép Lạ Của Sự Tỉnh Thức ở giữa, hai cuốn khác ló ra hai bên"></button>
           <button type="button" class="fan-card" style="--sgn:1;--kabs:1;--o:8;--fx:-47vmax;--fy:-40vmax;--j:-0.6deg" data-intro tabindex="-1" data-screen-id="find-results" data-name="Tìm trong sách" data-where="Đọc sách" data-caption="Gõ không dấu cũng ra; mỗi kết quả có trích đoạn và vị trí trong sách."><img src="./assets/previews/sm/find-results.jpg" width="342" height="608" alt="Trang Tìm trong sách với 42 kết quả cho Thuy than"></button>
           <button type="button" class="fan-card" style="--sgn:1;--kabs:2;--o:6;--fx:36vmax;--fy:-51vmax;--j:0.0deg" data-intro tabindex="-1" data-screen-id="lock-slant" data-name="Lưới nghiêng" data-where="Màn khoá" data-caption="Ghép bìa sách trong máy, kèm ngày, âm lịch, số cuốn và sách đang đọc."><img src="./assets/previews/sm/lock-slant.jpg" width="342" height="608" alt="Màn khoá Lưới nghiêng ghép nhiều bìa sách, nhãn ghi ngày 22, Thứ ba"></button>
-          <button type="button" class="fan-card" style="--sgn:1;--kabs:3;--o:4;--fx:54vmax;--fy:31vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="reader-quick" data-name="Chỉnh nhanh" data-where="Đọc sách" data-caption="Độ sáng, độ ấm và cỡ chữ nằm ngay trên thanh công cụ khi đọc."><img src="./assets/previews/sm/reader-quick.jpg" width="342" height="608" alt="Trang đọc với bảng chỉnh nhanh độ sáng, độ ấm, cỡ chữ"></button>
+          <button type="button" class="fan-card" style="--sgn:1;--kabs:3;--o:4;--fx:54vmax;--fy:31vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="reader-quick" data-name="Chỉnh nhanh" data-where="Đọc sách" data-caption="Độ sáng, độ ấm và cỡ chữ nằm ngay trên thanh công cụ khi đọc. PICO không có đèn nền nên chỉ có cỡ chữ."><img src="./assets/previews/sm/reader-quick.jpg" width="342" height="608" alt="Trang đọc với bảng chỉnh nhanh độ sáng, độ ấm, cỡ chữ"></button>
           <button type="button" class="fan-card" style="--sgn:1;--kabs:4;--o:2;--fx:-26vmax;--fy:56vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="library" data-name="Thư viện" data-where="Tab Thư viện" data-caption="Xem theo tất cả sách, tác giả, bộ sưu tập hoặc thư mục trên thẻ nhớ."><img src="./assets/previews/sm/library.jpg" width="342" height="608" alt="Tab Thư viện xếp theo tất cả sách"></button>
           <button type="button" class="fan-card" style="--sgn:1;--kabs:5;--o:0;--fx:-58vmax;--fy:-21vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="footnote" data-name="Chú thích" data-where="Đọc sách" data-caption="Số chú thích nhỏ và nằm cao; chạm vào là ô chú thích mở ngay trên trang."><img src="./assets/previews/sm/footnote.jpg" width="342" height="608" alt="Ô chú thích số 4 mở trên trang đọc"></button>
           <button type="button" class="fan-card is-far" style="--sgn:1;--kabs:6" tabindex="-1" data-screen-id="home-blocks" data-name="Tự chọn" data-where="Trang chủ" data-caption="Xếp trang chủ từ hơn 40 khối: sách đang đọc, từ vựng, thời tiết, lối tắt."><img src="./assets/previews/sm/home-blocks.jpg" width="342" height="608" loading="lazy" alt="Trang chủ Tự chọn với khối Giáng sinh, đồng hồ chấm, thời tiết, sách đang đọc và lối tắt"></button>
@@ -178,15 +194,15 @@
           <button type="button" class="fan-card" style="--sgn:-1;--kabs:4;--o:3;--fx:-19vmax;--fy:-59vmax;--j:-0.6deg" data-intro tabindex="-1" data-screen-id="game-caro" data-name="Cờ Caro" data-where="Trò chơi" data-caption="Bàn 15×15, đấu máy hoặc hai người, có hoàn tác."><img src="./assets/previews/sm/game-caro.jpg" width="342" height="608" alt="Cờ Caro"></button>
           <button type="button" class="fan-card" style="--sgn:-1;--kabs:3;--o:5;--fx:-61vmax;--fy:13vmax;--j:-1.2deg" data-intro tabindex="-1" data-screen-id="game" data-name="Trò chơi" data-where="Tab Ứng dụng" data-caption="Tám trò chơi; ván dở được lưu lại, vào là chơi tiếp."><img src="./assets/previews/sm/game.jpg" width="342" height="608" alt="Trang Trò chơi với Sudoku, Dò mìn, Cờ caro, Nonogram, Sea Battle, 2048, Xếp gạch, Xúc xắc"></button>
           <button type="button" class="fan-card" style="--sgn:-1;--kabs:2;--o:7;--fx:8vmax;--fy:61vmax;--j:1.2deg" data-intro tabindex="-1" data-screen-id="apps" data-name="Ứng dụng" data-where="Tab Ứng dụng" data-caption="Thống kê đọc, ghi chú, việc cần làm, ứng dụng và ván game gần nhất trên một trang."><img src="./assets/previews/sm/apps.jpg" width="342" height="608" alt="Trang Ứng dụng dạng bảng với biểu đồ phút đọc trong tuần"></button>
-          <button type="button" class="fan-card" style="--sgn:-1;--kabs:1;--o:9;--fx:62vmax;--fy:-3vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="read-aloud" data-name="Nghe sách" data-where="Đọc sách" data-caption="Máy đọc tiếng Việt qua loa trong, gạch chân câu đang đọc; khoá màn vẫn nghe tiếp."><img src="./assets/previews/sm/read-aloud.jpg" width="342" height="608" alt="Trang đọc đang phát giọng đọc, câu đang đọc được gạch chân"></button>
+          <button type="button" class="fan-card" style="--sgn:-1;--kabs:1;--o:9;--fx:62vmax;--fy:-3vmax;--j:0.6deg" data-intro tabindex="-1" data-screen-id="read-aloud" data-name="Nghe sách" data-where="Đọc sách" data-caption="Metalio đọc tiếng Việt qua loa trong, gạch chân câu đang đọc; khoá màn vẫn nghe tiếp. PICO không có loa nên không có phần này."><img src="./assets/previews/sm/read-aloud.jpg" width="342" height="608" alt="Trang đọc đang phát giọng đọc, câu đang đọc được gạch chân"></button>
           <span class="fan-device" aria-hidden="true"></span>
       </div>
       <p class="sr-only" aria-live="polite" data-fan-live></p>
 
       <div class="cover-text wrap">
-        <h1 class="cover-title" id="cover-title">Biến Metalio&nbsp;4&nbsp;Plus thành chiếc máy đọc sách tiếng Việt đáng dùng nhất.</h1>
-        <p class="lede">Đọc EPUB sắc nét tới từng chữ, truyện tranh XTC mượt không chớp, nghe sách cả khi khoá màn, tìm một câu trong sách mà không cần gõ dấu. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
-        <p class="free"><mark>Miễn phí trọn đời&nbsp;· Không tài khoản&nbsp;· Sao lưu nguyên bản an toàn.</mark></p>
+        <h1 class="cover-title" id="cover-title">Biến Metalio&nbsp;4&nbsp;Plus và PICO thành máy đọc sách tiếng Việt đáng dùng nhất.</h1>
+        <p class="lede">Đọc EPUB sắc nét tới từng chữ, truyện tranh XTC mượt không chớp, tìm một câu trong sách mà không cần gõ dấu; Metalio còn đọc thành tiếng cả khi khoá màn. Lúc không đọc, đặt lên bàn làm đồng hồ, bảng tên, hay chơi vài ván game giải trí.</p>
+        <p class="free"><mark>Miễn phí trọn đời&nbsp;· Không tài khoản&nbsp;· <span data-for="metalio">Sao lưu nguyên bản an toàn.</span><span data-for="pico">Tự cập nhật qua Wi-Fi.</span></mark></p>
         <div class="cover-actions">
           <a class="btn btn-primary" href="#cai-dat">Cài đặt miễn phí ngay</a>
           <a class="btn btn-quiet" href="#muc-luc">Khám phá</a>
@@ -206,9 +222,9 @@
             <li><button type="button" data-screen="find-results" data-desc="Gõ không dấu cũng tìm được. Kết quả có trích đoạn và vị trí; mở ra thì chữ tìm thấy được tô đen, có nút sang kết quả kế.">Tìm trong sách</button></li>
             <li><button type="button" data-screen="reader-paper" data-desc="Hàng chấm mảnh dưới mỗi dòng để mắt khỏi lạc, hoặc chọn khung trang như mép sách giấy; tắt được cả hai.">Dòng dẫn và khung trang</button></li>
             <li><button type="button" data-screen="reader-tools" data-desc="Cỡ chữ từ 20 đến 120 px, giãn dòng từ 100 đến 300%, chỉnh độ đậm và cách đoạn ngay khi đang đọc.">Chữ và bố cục</button></li>
-            <li><button type="button" data-screen="reader-quick" data-desc="Mở thanh công cụ là chỉnh được độ sáng, độ ấm và cỡ chữ, không phải vào Cài đặt.">Chỉnh nhanh khi đọc</button></li>
+            <li><button type="button" data-screen="reader-quick" data-desc="Mở thanh công cụ là chỉnh được độ sáng, độ ấm và cỡ chữ, không phải vào Cài đặt. PICO không có đèn nền nên chỉ có cỡ chữ.">Chỉnh nhanh khi đọc</button></li>
             <li><button type="button" data-screen="comic" data-desc="Truyện XTC chép vào là đọc, lật trang gần như tức thì; chạm đúp khung nào phóng to khung đó. Có CBZ thì đổi sang XTC ở trang Chuyển truyện tranh.">Truyện tranh XTC</button></li>
-            <li><button type="button" data-screen="read-aloud" data-desc="Máy đọc sách tiếng Việt qua loa trong, tốc độ 0,8 đến 1,6 lần, tự lật trang; khoá màn vẫn nghe tiếp.">Nghe sách</button></li>
+            <li><button type="button" data-screen="read-aloud" data-desc="Chỉ có trên Metalio: máy đọc sách tiếng Việt qua loa trong, tốc độ 0,8 đến 1,6 lần, tự lật trang; khoá màn vẫn nghe tiếp.">Nghe sách</button></li>
             <li><button type="button" data-screen="reader-select" data-desc="Bôi đen câu hay để lưu làm trích dẫn, máy ghi kèm tên sách và tác giả.">Trích dẫn</button></li>
             <li><button type="button" data-screen="footnote" data-desc="Số chú thích nhỏ và nằm cao như sách in; chạm vào là đọc được ngay trên trang.">Chú thích</button></li>
           </ul>
@@ -221,7 +237,7 @@
             <li><button type="button" data-screen="home-blocks" data-desc="Máy chọn dịp gần nhất trong 13 dịp của năm, tính cả âm lịch, đếm từng ngày tới hôm lễ.">Khối Lễ hội</button></li>
             <li><button type="button" data-screen="lock-slant" data-desc="Ghép bìa sách, Sách đang đọc, Vòng gợn, Lịch và trích dẫn, Cuống vé, Lễ hội, hình nền riêng; màn mực giữ hình mà gần như không tốn pin.">Mười kiểu màn khoá</button></li>
             <li><button type="button" data-screen="keyboard" data-desc="Gõ như trên điện thoại, đầu câu tự viết hoa; bấm Shift chỉ làm mới hàng phím nên màn không chớp.">Bàn phím Telex</button></li>
-            <li><button type="button" data-desc="Vuốt từ mép trên: đèn nền, độ ấm, Wi-Fi, nền tối, xoay màn hình, chụp màn hình.">Cài đặt nhanh</button></li>
+            <li><button type="button" data-desc="Vuốt từ mép trên: Wi-Fi, nền tối, xoay màn hình, chụp màn hình; Metalio có thêm đèn nền và độ ấm.">Cài đặt nhanh</button></li>
             <li><button type="button" data-screen="game" data-desc="Cờ caro, Nonogram, Sea Battle, Sudoku, Dò mìn, 2048, Xếp gạch và Xúc xắc.">Tám trò chơi</button></li>
             <li><button type="button" data-screen="apps" data-desc="Một trang gồm thống kê đọc, ghi chú, việc cần làm, hẹn giờ, đồng hồ, thời tiết và ván đang chơi.">Trang Ứng dụng</button></li>
           </ul>
@@ -252,7 +268,7 @@
     <section class="features wrap" id="tren-may" aria-labelledby="tren-may-title">
       <div class="features-head" data-rise>
         <h2 id="tren-may-title">Trên máy</h2>
-        <p class="features-lead">Vài chức năng nên thử ngay sau khi cài.</p>
+        <p class="features-lead">Vài chức năng nên thử ngay sau khi cài. Hình chụp từ Metalio, PICO dùng cùng giao diện.</p>
       </div>
       <div class="features-grid">
         <article class="feature" data-rise>
@@ -267,12 +283,12 @@
         </article>
         <article class="feature" data-rise>
           <h3>Chỉnh ngay khi đang đọc</h3>
-          <p>Mở thanh công cụ là thấy độ sáng, độ ấm và cỡ chữ. Phông Bokerlam có sẵn trong máy, dấu đặt gọn ở mọi cỡ chữ từ 20 đến 120 px.</p>
+          <p>Mở thanh công cụ là thấy độ sáng, độ ấm và cỡ chữ; PICO không có đèn nền nên chỉ có cỡ chữ. Phông Bokerlam có sẵn trong máy, dấu đặt gọn ở mọi cỡ chữ từ 20 đến 120 px.</p>
           <button type="button" class="text-link" data-show="reader-quick">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
           <h3>Nghe sách, khoá màn vẫn nghe</h3>
-          <p>Máy đọc tiếng Việt qua loa trong, nhanh chậm từ 0,8 đến 1,6 lần, nghỉ theo dấu câu, gạch chân câu đang đọc và tự lật trang. Nằm nghe trước khi ngủ thì hẹn tắt sau 15 phút, 30 phút hoặc hết chương.</p>
+          <p>Máy đọc tiếng Việt qua loa trong, nhanh chậm từ 0,8 đến 1,6 lần, nghỉ theo dấu câu, gạch chân câu đang đọc và tự lật trang. Nằm nghe trước khi ngủ thì hẹn tắt sau 15 phút, 30 phút hoặc hết chương. Phần này chỉ có trên Metalio.</p>
           <button type="button" class="text-link" data-show="read-aloud">Xem màn hình</button>
         </article>
         <article class="feature" data-rise>
@@ -309,24 +325,51 @@
       <div class="install-head" data-rise>
         <h2 id="cai-dat-title">Cài TSM Reader lên máy</h2>
         <p class="install-scope">
-          Chỉ dành cho Metalio E-Ink 4 Plus V1.5 (ESP32-S31), không dùng cho máy Pico ESP32-S3. Miễn phí,
-          phi thương mại, không trực thuộc Metalio.
+          Có bản cho Metalio E-Ink 4 Plus V1.5 <span class="nowrap">(ESP32-S31)</span> và PICO, tức MindReset
+          Read Pico <span class="nowrap">RDP-G01-W</span> <span class="nowrap">(ESP32-S3).</span> Mỗi máy một bộ
+          tệp riêng, không dùng lẫn. Miễn phí, phi thương mại, không trực thuộc Metalio hay MindReset.
         </p>
       </div>
       <div class="install-col">
 
-        <div class="stage" data-rise>
+        <!-- Chọn máy: các phần có data-for bên dưới đổi theo ô đang chọn (app.js: setupMachinePicker) -->
+        <fieldset class="stage machines" data-rise>
+          <legend class="runin">Bạn dùng máy nào?</legend>
+          <label class="machine">
+            <input type="radio" name="install-machine" value="metalio" data-machine-pick checked>
+            <span class="machine-card">
+              <img class="machine-pic" src="./assets/device.svg" width="436" height="738" alt="">
+              <span class="machine-text">
+                <strong>Metalio 4 Plus</strong>
+                <span>Phím tròn màu cam, có đèn nền và loa.</span>
+              </span>
+            </span>
+          </label>
+          <label class="machine">
+            <input type="radio" name="install-machine" value="pico" data-machine-pick>
+            <span class="machine-card">
+              <img class="machine-pic machine-pic-pico" src="./assets/device-pico.svg" width="400" height="701" alt="">
+              <span class="machine-text">
+                <strong>PICO</strong>
+                <span>MindReset Read Pico, mã <span class="nowrap">RDP-G01-W.</span></span>
+              </span>
+            </span>
+          </label>
+        </fieldset>
+
+        <!-- ===== Metalio ===== -->
+        <div class="stage" data-for="metalio" data-rise>
           <p>
             <span class="runin">Trước tiên,</span> mở trang này bằng Chrome hoặc Edge trên máy tính và cắm
             cáp USB-C truyền được dữ liệu. Nhiều cáp sạc điện thoại chỉ có dây nguồn.
           </p>
-          <div id="webserial-status" class="capability" role="status">
+          <div class="capability" data-webserial role="status">
             <strong>Đang kiểm tra trình duyệt…</strong>
             <span>Cần Chrome hoặc Edge trên máy tính, mở qua HTTPS hoặc localhost.</span>
           </div>
         </div>
 
-        <div class="stage" data-rise>
+        <div class="stage" data-for="metalio" data-rise>
           <p>
             <span class="runin">Rồi mở cổng USB trên máy đọc.</span> Metalio tắt cổng USB khoảng một giây
             sau khi bật để đỡ tốn pin. Máy đang chạy KiikoRead hoặc TSM Reader: vào Cài đặt → Khôi phục
@@ -334,25 +377,25 @@
           </p>
         </div>
 
-        <div class="stage" data-rise>
+        <div class="stage" data-for="metalio" data-rise>
           <p>
             <span class="runin">Bấm cài đặt và chọn cổng.</span> Trình cài kiểm tra gói tải về và đúng chip,
             ghi trong khoảng 40 giây, đọc lại để đối chiếu rồi mới khởi động máy. Cập nhật thì giữ nguyên cài
             đặt và tiến độ đọc; cài mới toàn phần xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), còn sách trên thẻ nhớ vẫn nguyên.
           </p>
           <div class="install-actions">
-            <button type="button" id="open-flasher-btn" class="btn btn-primary" disabled>Kết nối máy và cài đặt</button>
+            <button type="button" data-fw-install class="btn btn-primary" disabled>Kết nối máy và cài đặt</button>
             <button type="button" id="open-backup-btn" class="btn btn-quiet">Sao lưu</button>
             <button type="button" id="open-restore-btn" class="btn btn-quiet">Khôi phục bản sao lưu 16 MB</button>
           </div>
           <dl class="pkg">
             <div><dt>Phiên bản</dt><dd data-fw-version>Đang đọc…</dd></div>
-            <div><dt>Dung lượng</dt><dd id="fw-size">Đang đọc…</dd></div>
+            <div><dt>Dung lượng</dt><dd data-fw-size>Đang đọc…</dd></div>
             <div><dt>Đóng gói</dt><dd data-fw-updated>Đang đọc…</dd></div>
             <div class="pkg-sha">
               <dt>SHA-256</dt>
-              <dd><span id="fw-sha256" class="sha-value">Đang đọc…</span></dd>
-              <button type="button" id="copy-sha-btn" class="text-link" disabled>Chép mã</button>
+              <dd><span data-fw-sha256 class="sha-value">Đang đọc…</span></dd>
+              <button type="button" data-fw-copy class="text-link" disabled>Chép mã</button>
             </div>
           </dl>
           <p class="note">
@@ -361,22 +404,22 @@
           </p>
         </div>
 
-        <div class="stage" data-rise>
+        <div class="stage" data-for="metalio" data-rise>
           <p>
             <span class="runin">Từ đó về sau,</span> máy tự cập nhật qua Wi-Fi: Cài đặt → Cập nhật hệ thống →
             Kiểm tra cập nhật. Không có Wi-Fi thì tải tệp dưới đây, giữ nguyên tên, chép vào gốc thẻ nhớ rồi
             chọn Cập nhật thẻ TF.
           </p>
           <a
-            id="tf-download-btn"
             class="btn btn-quiet is-disabled"
             href="./firmware/Metalio-S31-update.bin"
             download="Metalio-S31-update.bin"
+            data-fw-tf
             aria-disabled="true"
           >Tải tệp cập nhật cho thẻ TF</a>
         </div>
 
-        <div class="stage" id="voices" data-rise>
+        <div class="stage" id="voices" data-for="metalio" data-rise>
           <p>
             <span class="runin">Giọng đọc thành tiếng</span> cài thêm một lần: trên máy vào Cài đặt → Cá
             nhân → Tải giọng, từ điển, chữ Trung, hoặc tải tệp zip, giải nén rồi chép thư mục voices vào gốc thẻ nhớ.
@@ -386,6 +429,75 @@
             Ba giọng: Giọng nữ và Giọng nam cho sách tiếng Việt, đọc được cả từ tiếng Anh; Giọng tiếng Anh cho sách tiếng Anh. Giọng tổng hợp bằng
             <a href="https://github.com/tuanpmt/vtts">vtts</a> (Apache-2.0); từ điển phát âm dựng từ CMU
             Pronouncing Dictionary (BSD-2-Clause). Giấy phép kèm trong tệp zip.
+          </p>
+        </div>
+
+        <!-- ===== PICO ===== -->
+        <div class="stage" data-for="pico" data-rise>
+          <p>
+            <span class="runin">Máy đang chạy KiikoRead hoặc TSM Reader</span> thì cài bằng thẻ nhớ, không
+            cần cáp. Tải tệp dưới đây, giữ nguyên tên, chép vào gốc thẻ nhớ. Trên máy vào Cài đặt → Cập nhật
+            hệ thống, bấm Từ thẻ rồi bấm Cập nhật.
+          </p>
+          <div class="install-actions">
+            <a
+              class="btn btn-primary is-disabled"
+              href="./firmware/Pico-update.bin"
+              download="Pico-update.bin"
+              data-fw-tf
+              aria-disabled="true"
+            >Tải tệp cài cho thẻ nhớ</a>
+          </div>
+          <dl class="pkg">
+            <div><dt>Phiên bản</dt><dd data-fw-version>Đang đọc…</dd></div>
+            <div><dt>Dung lượng</dt><dd data-fw-size>Đang đọc…</dd></div>
+            <div><dt>Đóng gói</dt><dd data-fw-updated>Đang đọc…</dd></div>
+            <div class="pkg-sha">
+              <dt>SHA-256</dt>
+              <dd><span data-fw-sha256 class="sha-value">Đang đọc…</span></dd>
+              <button type="button" data-fw-copy class="text-link" disabled>Chép mã</button>
+            </div>
+          </dl>
+          <p class="note">
+            KiikoRead cần từ bản 0.3.3-rc72; để tiếng Anh thì vào Settings → Updates &amp; recovery → System
+            update → TF card update. Sách, tiến độ đọc và cài đặt giữ nguyên. Sạc pin trên 50% trước khi cài, lên
+            được Trang chủ thì để máy yên khoảng 30 giây.
+          </p>
+        </div>
+
+        <div class="stage" data-for="pico" data-rise>
+          <p>
+            <span class="runin">Máy còn phần mềm gốc của hãng</span> thì cài qua cáp. Mở trang này bằng Chrome
+            hoặc Edge trên máy tính, mở khoá máy rồi cắm cáp USB-C truyền được dữ liệu. PICO không có nút BOOT,
+            chỉ cần bấm nút dưới đây và chọn cổng của máy.
+          </p>
+          <div class="capability" data-webserial role="status">
+            <strong>Đang kiểm tra trình duyệt…</strong>
+            <span>Cần Chrome hoặc Edge trên máy tính, mở qua HTTPS hoặc localhost.</span>
+          </div>
+          <div class="install-actions">
+            <button type="button" data-fw-install class="btn btn-quiet" disabled>Kết nối PICO và cài qua cáp</button>
+          </div>
+          <p class="capability" data-tone="warn">
+            Cài qua cáp cho PICO là phần mới, chưa thử trên máy thật. Từ phần mềm gốc của hãng thì phải
+            cài mới toàn phần: bộ nhớ trong bị xoá sạch, và trang này chưa có cách đưa máy về phần mềm gốc.
+            Thẻ nhớ không bị đụng tới.
+          </p>
+        </div>
+
+        <div class="stage" data-for="pico" data-rise>
+          <p>
+            <span class="runin">Từ đó về sau,</span> máy tự cập nhật qua Wi-Fi: Cài đặt → Cập nhật hệ thống →
+            Kiểm tra cập nhật. Khi Wi-Fi đang bật, máy tự xem có bản mới không và báo ở Trang chủ.
+          </p>
+        </div>
+
+        <div class="stage" data-for="pico" data-rise>
+          <p>
+            <span class="runin">Khác với Metalio,</span> PICO không có nghe sách, ghi âm, đèn nền và tai nghe
+            Bluetooth, vì máy không có loa, micro và đèn. Từ điển và gói chữ Trung vẫn tải được ngay trên máy:
+            Cài đặt → Cá nhân → Tải từ điển, chữ Trung. Bản cho PICO còn mới, gặp lỗi bạn gửi
+            <a href="#gop-y">phiếu góp ý</a>.
           </p>
         </div>
       </div>
@@ -398,57 +510,73 @@
         <h2 id="hoi-dap-title">Hỏi đáp</h2>
       </div>
       <div class="faq-row" data-rise>
+        <h3>Máy PICO có dùng được không?</h3>
+        <p>
+          Được. PICO ở đây là MindReset Read Pico, mã RDP-G01-W (ESP32-S3). Giao diện, cách đọc sách,
+          ứng dụng và trò chơi giống trên Metalio. Máy không có loa, micro và đèn nền nên không có nghe
+          sách, ghi âm, chỉnh sáng và tai nghe Bluetooth. Ở phần cài đặt, bạn chọn PICO để lấy đúng
+          tệp.
+        </p>
+      </div>
+      <div class="faq-row" data-rise>
         <h3>Máy đọc được những định dạng nào?</h3>
         <p>
-          Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI
-          dạng ảnh thì đổi sang XTC bằng trang <a href="./chuyen-truyen-tranh.html">Chuyển truyện tranh</a>. PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang
-          EPUB bằng Calibre trước khi chép vào máy.
+          Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay
+          MOBI dạng ảnh thì đổi sang XTC bằng trang <a href="./chuyen-truyen-tranh.html">Chuyển truyện
+          tranh</a>. PDF, MOBI và AZW3 chưa đọc được; sách dạng này bạn chuyển sang EPUB bằng
+          Calibre trước khi chép vào máy.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?</h3>
         <p>
-          Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM
-          Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT,
-          cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác.
+          Metalio: cổng USB chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM
+          Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút
+          BOOT, cắm lại, giữ thêm một giây rồi thả. PICO: mở khoá máy rồi cắm cáp là có cổng, máy không
+          có nút BOOT; vẫn không kết nối được thì vào Cài đặt → Hệ thống → Nâng cao → Nạp BOOT, bấm Vào
+          chế độ BOOT. Không thấy cổng nào thì thử cáp khác.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Cài đặt có làm mất sách hay ván game không?</h3>
         <p>
-          Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì
-          xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
+          Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần
+          thì xoá sạch dữ liệu của firmware cũ trong máy (hệ số VCOM của màn hình vẫn giữ), nhưng sách,
+          phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Trình cài đặt có an toàn cho máy không?</h3>
         <p>
-          Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước
-          khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure
-          Boot hay mã hoá Flash. Ghi xong, nó so mã MD5 rồi mới khởi động lại.
+          Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif.
+          Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không
+          bật Secure Boot hay mã hoá Flash. Ghi xong, nó đối chiếu lại dữ liệu trong máy rồi mới khởi
+          động lại.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Có bản sao lưu 16 MB cũ, khôi phục thế nào?</h3>
         <p>
-          Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ
-          16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF:
-          Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
+          Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp
+          .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản
+          sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Sao không cài được trên điện thoại hay Safari?</h3>
         <p>
-          Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM
-          Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy.
+          Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài
+          TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy. PICO đang chạy
+          KiikoRead thì cài bằng thẻ nhớ, không cần cáp.
         </p>
       </div>
       <div class="faq-row" data-rise>
         <h3>Máy bị treo hoặc lỗi sau khi cài?</h3>
         <p>
-          Cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi máy đang
-          chạy: tín hiệu mở cổng làm ESP32-S31 khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên
-          dưới, kèm tệp log.
+          PICO treo thì giữ nút nguồn 10 giây cho tắt hẳn rồi bật lại. Vẫn lỗi thì cài lại bằng cáp với
+          chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi Metalio đang chạy: tín
+          hiệu mở cổng làm máy khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm
+          tệp log.
         </p>
       </div>
     </section>
@@ -458,7 +586,9 @@
       <div class="news-col">
         <h2 class="news-title" id="moi-title" data-rise>Có gì mới</h2>
         <p class="news-meta" data-rise>
-          Bản <span data-fw-short>1.5.6</span>, đóng gói <span data-fw-updated>…</span>.
+          Bản <span data-fw-short>1.5.6</span> cho <span data-machine-name>Metalio</span>, đóng gói <span data-fw-updated>…</span>.
+          <button type="button" class="text-link" data-for="metalio" data-machine-go="pico">Xem bản cho PICO</button>
+          <button type="button" class="text-link" data-for="pico" data-machine-go="metalio">Xem bản cho Metalio</button>
         </p>
         <div class="bars" id="release-notes" data-rise>
           <details class="bar" open>
@@ -478,14 +608,14 @@
           <h2 id="gop-y-title">Phiếu góp ý và báo lỗi</h2>
           <div class="coupon-text">
             <p>
-              Gặp lỗi, muốn thêm tính năng hay chưa biết dùng chỗ nào, anh chị viết vào phiếu này. Nhóm làm
+              Gặp lỗi, muốn thêm tính năng hay chưa biết dùng chỗ nào, bạn viết vào phiếu này. Nhóm làm
               TSM Reader đọc và trả lời qua email.
             </p>
             <div class="log-how">
               <h3>Lấy tệp log trên máy</h3>
               <ol>
                 <li>Rút thẻ nhớ cắm vào máy tính, hoặc mở Ổ USB trên máy rồi cắm cáp.</li>
-                <li>Bật xem tệp ẩn (Mac: <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>.</kbd>; Windows: Xem › Mục ẩn), mở thư mục <code>.metalio_s31</code>.</li>
+                <li>Bật xem tệp ẩn (Mac: <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>.</kbd>; Windows: Xem › Mục ẩn), mở thư mục <code data-for="metalio">.metalio_s31</code><code data-for="pico">.readpico</code>.</li>
                 <li>Đính kèm <code>book-open.log</code> khi không mở được sách, <code>recovery.log</code> khi máy treo hoặc tự khởi động lại. Ảnh chụp màn hình lúc lỗi cũng giúp nhiều.</li>
               </ol>
             </div>
@@ -500,12 +630,18 @@
             <label class="fb-topic"><input type="radio" name="topic" value="Hỏi cách dùng"><span>Hỏi cách dùng</span></label>
           </fieldset>
 
+          <fieldset class="fb-topics fb-machine">
+            <legend>Máy đang dùng</legend>
+            <label class="fb-topic"><input type="radio" name="machine" value="metalio" data-machine-pick checked><span>Metalio</span></label>
+            <label class="fb-topic"><input type="radio" name="machine" value="pico" data-machine-pick><span>PICO</span></label>
+          </fieldset>
+
           <div class="fb-row">
             <div class="fb-field">
               <label for="fb-email" class="sr-only">Email nhận trả lời</label>
               <input id="fb-email" name="email" type="email" autocomplete="email" inputmode="email" required
                      maxlength="200" placeholder="Email nhận trả lời" aria-describedby="fb-email-help">
-              <small id="fb-email-help" class="sr-only">Chỉ dùng để trả lời anh chị.</small>
+              <small id="fb-email-help" class="sr-only">Chỉ dùng để trả lời bạn.</small>
             </div>
             <div class="fb-field">
               <label for="fb-version" class="sr-only">Phiên bản trên máy</label>
@@ -518,7 +654,7 @@
           <div class="fb-field">
             <label for="fb-message" class="sr-only">Nội dung</label>
             <textarea id="fb-message" name="message" rows="5" maxlength="5000" required
-                      placeholder="Lỗi xảy ra ở màn nào, anh chị làm gì thì gặp, có lặp lại được không…"></textarea>
+                      placeholder="Lỗi xảy ra ở màn nào, bạn làm gì thì gặp, có lặp lại được không…"></textarea>
           </div>
 
           <div class="fb-field">
@@ -563,9 +699,9 @@
     <div class="wrap footer-legal">
       <div class="footer-legal-text">
         <p>
-          <b>Giấy phép.</b> TSM Reader được cung cấp nguyên trạng, có thể còn lỗi và không kèm bảo hành. Anh chị tự
-          chịu trách nhiệm khi cài và dùng, kể cả khi máy hỏng hay mất dữ liệu; nên sao lưu 16&nbsp;MB trước lần cài
-          đầu. Phần mã mới theo giấy phép
+          <b>Giấy phép.</b> TSM Reader được cung cấp nguyên trạng, có thể còn lỗi và không kèm bảo hành. Bạn tự
+          chịu trách nhiệm khi cài và dùng, kể cả khi máy hỏng hay mất dữ liệu; với Metalio nên sao lưu 16&nbsp;MB
+          trước lần cài đầu. Phần mã mới theo giấy phép
           <a href="./notices.html#personal-study">LicenseRef-Kiikoread-Personal-Study-1.0</a>: được học tập và chia sẻ
           phi thương mại; không bán, không cài thu phí, không đính kèm sản phẩm thương mại khi chưa có văn bản cho phép.
         </p>
@@ -574,7 +710,7 @@
           <a href="https://github.com/wegooo-cell/read-pico-reader" target="_blank" rel="noopener noreferrer">KiikoRead</a>
           cùng nhiều thành phần nguồn mở khác (Apache-2.0, MIT, ISC, LGPL-3.0, OFL); mỗi thành phần giữ giấy phép
           riêng: <a href="./notices.html#third-party">danh sách và giấy phép</a>. Đây là dự án cộng đồng, không phải sản
-          phẩm của Metalio, MindReset hay KiikoRead. Màn hình trên trang là ảnh chụp thật từ máy chạy TSM Reader.
+          phẩm của Metalio, MindReset hay KiikoRead. Màn hình trên trang là ảnh chụp thật từ Metalio chạy TSM Reader.
         </p>
         <p>
           <b>Ghi nhận.</b> Phông đọc sách Bokerlam của Lamtaxy; phông giao diện Be Vietnam Pro theo giấy phép OFL.
@@ -642,6 +778,70 @@
 
       <p class="dialog-guard-msg" data-flash-guard>
         Đang làm việc với thiết bị, đừng đóng tab hoặc rút cáp USB.
+      </p>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-quiet" data-flash-close>Đóng</button>
+      <button type="button" class="btn btn-primary" data-flash-start autofocus>Chọn cổng USB và cài đặt</button>
+    </div>
+  </dialog>
+
+  <!-- Hộp thoại cài qua cáp cho PICO (pico-installer.js dùng các data-* bên trong) -->
+  <dialog id="pico-dialog" class="flash-dialog" closedby="closerequest" aria-labelledby="pico-dialog-title">
+    <div class="dialog-head">
+      <h1 id="pico-dialog-title">Cài TSM Reader lên PICO</h1>
+      <p class="dialog-subtitle" data-flash-subtitle>Đang chuẩn bị thông tin gói firmware…</p>
+    </div>
+
+    <div class="dialog-body">
+      <ol class="dialog-steps" aria-label="Tiến trình cài đặt">
+        <li data-step="verify" data-state="pending">SHA-256</li>
+        <li data-step="connect" data-state="pending">Kết nối PICO</li>
+        <li data-step="inspect" data-state="pending">Phân vùng</li>
+        <li data-step="write" data-state="pending">Ghi và đọc lại</li>
+        <li data-step="reboot" data-state="pending">Khởi động lại</li>
+      </ol>
+
+      <fieldset class="mode-fieldset">
+        <legend>Cách cài</legend>
+        <label class="mode-option">
+          <input type="radio" name="pico-install-mode" value="upgrade" checked>
+          <span class="mode-option-card">
+            <strong>Cập nhật</strong>
+            <span>Từ KiikoRead hoặc TSM Reader. Giữ dữ liệu.</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="pico-install-mode" value="fresh">
+          <span class="mode-option-card">
+            <strong>Cài mới toàn phần</strong>
+            <span>Từ phần mềm gốc của hãng. Xoá sạch bộ nhớ trong.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <p class="dialog-mode-note" data-flash-mode-note data-tone="safe"></p>
+
+      <div class="status-box" data-flash-status-wrap data-tone="neutral">
+        <span data-flash-status role="status" aria-live="polite">Mở khoá máy, cắm cáp rồi bấm nút bên dưới.</span>
+      </div>
+
+      <div class="progress-row">
+        <progress data-flash-progress max="100" value="0" aria-label="Tiến độ cài đặt"></progress>
+        <span class="progress-percent" data-flash-percent>0%</span>
+      </div>
+
+      <details class="log-details">
+        <summary>Xem nhật ký kết nối và kiểm tra chi tiết</summary>
+        <div class="log-toolbar">
+          <button type="button" class="text-link" data-flash-copy-log>Chép nhật ký</button>
+        </div>
+        <pre class="log-output" data-flash-log></pre>
+      </details>
+
+      <p class="dialog-guard-msg" data-flash-guard>
+        Đang làm việc với máy, đừng đóng tab hoặc rút cáp USB.
       </p>
     </div>
 

@@ -9,9 +9,9 @@ const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
 const FILE_EXT = /\.(log|txt|json|csv|jpe?g|png|webp|gif|heic)$/i;
 const TIMEOUT_MS = 90000;
 const PLACEHOLDERS = {
-  'Báo lỗi': 'Lỗi xảy ra ở màn nào, anh chị làm gì thì gặp, có lặp lại được không…',
-  'Góp ý': 'Anh chị muốn máy làm thêm gì, hay chỗ nào nên sửa cho dễ dùng hơn…',
-  'Hỏi cách dùng': 'Anh chị đang muốn làm gì trên máy…',
+  'Báo lỗi': 'Lỗi xảy ra ở màn nào, bạn làm gì thì gặp, có lặp lại được không…',
+  'Góp ý': 'Bạn muốn máy làm thêm gì, hay chỗ nào nên sửa cho dễ dùng hơn…',
+  'Hỏi cách dùng': 'Bạn đang muốn làm gì trên máy…',
 };
 
 const formatSize = (n) =>
@@ -126,14 +126,14 @@ export function initFeedback() {
     flag(email, badEmail);
     flag(message, badMessage);
     if (badEmail || badMessage) {
-      say('error', badEmail ? 'Anh chị nhập email để nhóm trả lời nhé.' : 'Anh chị viết nội dung góp ý nhé.');
+      say('error', badEmail ? 'Bạn nhập email để nhóm trả lời nhé.' : 'Bạn viết nội dung góp ý nhé.');
       (badEmail ? email : message).focus();
       return;
     }
     const problem = fileProblem(files);
     if (problem) return say('error', problem);
     const endpoint = form.dataset.endpoint;
-    if (!endpoint) return say('error', 'Phiếu góp ý chưa mở, anh chị quay lại sau nhé.');
+    if (!endpoint) return say('error', 'Phiếu góp ý chưa mở, bạn quay lại sau nhé.');
 
     submit.disabled = true;
     say('working', files.length ? 'Đang gửi kèm tệp…' : 'Đang gửi…');
@@ -143,7 +143,8 @@ export function initFeedback() {
       const payload = {
         topic: data.get('topic'),
         email: emailValue,
-        version: String(data.get('version') || '').trim(),
+        // Bảng nhận góp ý chưa có cột máy, nên ghi máy trước số bản: "PICO 1.5.7".
+        version: `${data.get('machine') === 'pico' ? 'PICO' : 'Metalio'} ${String(data.get('version') || '').trim()}`.trim(),
         message: messageValue,
         website: String(data.get('website') || ''),
         userAgent: navigator.userAgent,
@@ -156,15 +157,15 @@ export function initFeedback() {
       message.placeholder = PLACEHOLDERS['Báo lỗi'];
       files = [];
       renderFiles();
-      say('success', 'Đã gửi. Cảm ơn anh chị, nhóm sẽ trả lời qua email.');
+      say('success', 'Đã gửi. Cảm ơn bạn, nhóm sẽ trả lời qua email.');
       window.gtag?.('event', 'feedback_sent', { topic: payload.topic });
     } catch (error) {
       say(
         'error',
         error.name === 'AbortError'
-          ? 'Gửi lâu quá chưa xong, anh chị kiểm tra mạng rồi thử lại.'
+          ? 'Gửi lâu quá chưa xong, bạn kiểm tra mạng rồi thử lại.'
           : error instanceof TypeError
-            ? 'Không kết nối được, anh chị kiểm tra mạng rồi thử lại.'
+            ? 'Không kết nối được, bạn kiểm tra mạng rồi thử lại.'
             : `Chưa gửi được: ${error.message}`,
       );
     } finally {

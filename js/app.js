@@ -3,10 +3,17 @@
  */
 import { createTsmInstaller } from './tsm-installer.js?v=20261211b';
 import { createTsmBackup } from './tsm-backup.js?v=20261211c';
-import { initFeedback } from './feedback.js?v=20261211b';
+import { initFeedback } from './feedback.js?v=20261225a';
 import { createTsmRestore } from './tsm-restore.js?v=20261211e';
+import { createPicoInstaller } from './pico-installer.js?v=20261225a';
 
-const MANIFEST_URL = new URL('./firmware/manifest.json', window.location.href).href;
+// Hai máy, hai bộ tệp riêng. Máy đang chọn ghi ở <html data-machine>; phần tử có data-for chỉ hiện với máy đó.
+const MACHINES = {
+  metalio: { name: 'Metalio', manifest: './firmware/manifest.json', tf: 'Metalio-S31-update.bin' },
+  pico: { name: 'PICO', manifest: './firmware/pico-manifest.json', tf: 'Pico-update.bin' },
+};
+const root = document.documentElement;
+const currentMachine = () => (root.dataset.machine === 'pico' ? 'pico' : 'metalio');
 const TZ = 'Asia/Ho_Chi_Minh';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -20,12 +27,6 @@ function formatDateVi(iso) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
   return new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short', timeZone: TZ }).format(d);
-}
-
-function formatMonthVi(iso) {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  return new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric', timeZone: TZ }).format(d);
 }
 
 const fullSrc = (frame) => frame.querySelector('img').getAttribute('src').replace('/previews/sm/', '/previews/');
@@ -256,26 +257,21 @@ function setupRise() {
 }
 
 function setupBrowserCapabilityBadge() {
-  const badge = document.getElementById('webserial-status');
-  const openBtn = document.getElementById('open-flasher-btn');
-  if (!badge || !openBtn) return;
-
-  const isSecure = window.isSecureContext;
-  const hasSerial = 'serial' in navigator;
-
-  if (hasSerial && isSecure) {
-    badge.dataset.tone = 'safe';
-    badge.innerHTML =
-      '<strong>Trình duyệt này cài được</strong><span>Có hỗ trợ cổng USB trực tiếp (WebSerial). Cắm cáp dữ liệu rồi làm bước tiếp theo.</span>';
-  } else if (!isSecure) {
-    badge.dataset.tone = 'warn';
-    badge.innerHTML =
+  let tone = 'warn';
+  let html =
+    '<strong>Trình duyệt này chưa cài được qua cáp</strong><span>Hãy mở trang trên máy tính bằng Google Chrome hoặc Microsoft Edge, hoặc dùng tệp cập nhật cho thẻ nhớ.</span>';
+  if (!window.isSecureContext) {
+    html =
       '<strong>Cần mở qua HTTPS hoặc localhost</strong><span>WebSerial bị khoá khi mở trực tiếp file://. Hãy mở trang trên web hoặc chạy <code>python3 tools/sync_web_tsm.py --serve</code>.</span>';
-  } else {
-    badge.dataset.tone = 'warn';
-    badge.innerHTML =
-      '<strong>Trình duyệt này chưa cài được qua cáp</strong><span>Hãy mở trang trên máy tính bằng Google Chrome hoặc Microsoft Edge, hoặc dùng tệp cập nhật cho thẻ TF bên dưới.</span>';
+  } else if ('serial' in navigator) {
+    tone = 'safe';
+    html =
+      '<strong>Trình duyệt này cài được</strong><span>Có hỗ trợ cổng USB trực tiếp (WebSerial). Cắm cáp dữ liệu rồi làm bước tiếp theo.</span>';
   }
+  document.querySelectorAll('[data-webserial]').forEach((badge) => {
+    badge.dataset.tone = tone;
+    badge.innerHTML = html;
+  });
 }
 
 // Ghi chú phát hành là một danh sách phẳng, mới nhất ở đầu; chia thành ba thanh mở ra tại chỗ.
@@ -318,109 +314,154 @@ function renderReleaseNotes(notes) {
   });
 }
 
-async function initFirmwareAndInstaller() {
-  const versionEls = document.querySelectorAll('[data-fw-version]');
-  const shortEls = document.querySelectorAll('[data-fw-short]');
-  const monthEls = document.querySelectorAll('[data-fw-month]');
-  const updatedEls = document.querySelectorAll('[data-fw-updated]');
-  const sizeEl = document.getElementById('fw-size');
-  const shaEl = document.getElementById('fw-sha256');
-  const copyShaBtn = document.getElementById('copy-sha-btn');
-  const tfDownloadBtn = document.getElementById('tf-download-btn');
-  const openBtn = document.getElementById('open-flasher-btn');
-  const flashDialog = document.getElementById('flash-dialog');
-
-  const installer = createTsmInstaller(flashDialog);
-  let snapshot = null;
-  // Sao lưu không cần manifest; chỉ dùng nó để báo tệp trùng khớp với bản trên trang.
-  const backupBtn = document.getElementById('open-backup-btn');
-  const backupDialog = document.getElementById('backup-dialog');
-  if (backupBtn && backupDialog) {
-    const backup = createTsmBackup(backupDialog, () => snapshot?.manifest);
-    backupBtn.addEventListener('click', () => backup.open());
-  }
-  const restoreBtn = document.getElementById('open-restore-btn');
-  const restoreDialog = document.getElementById('restore-dialog');
-  if (restoreBtn && restoreDialog) {
-    const restore = createTsmRestore(restoreDialog);
-    restoreBtn.addEventListener('click', () => restore.open());
-  }
-
-  try {
-    const res = await fetch(MANIFEST_URL, { cache: 'no-store' });
-    if (!res.ok) throw Error(`HTTP ${res.status}`);
-    const manifest = await res.json();
-    const appPart = manifest.builds?.[0]?.parts?.find((p) => p.offset === 0x10000);
-    if (!appPart) throw Error('Thiếu thông tin tệp ứng dụng trong manifest.');
-
-    snapshot = { manifest, manifestURL: MANIFEST_URL };
-
-    const displayVer = manifest.display_version || manifest.version;
-    versionEls.forEach((el) => {
-      el.textContent = displayVer;
-    });
-    if (manifest.version) {
-      shortEls.forEach((el) => {
-        el.textContent = manifest.version;
-      });
-    }
-    const month = formatMonthVi(manifest.updated_at);
-    if (month) {
-      monthEls.forEach((el) => {
-        el.textContent = month;
-      });
-    }
-    const formattedDate = formatDateVi(manifest.updated_at);
-    updatedEls.forEach((el) => {
-      el.textContent = formattedDate;
-    });
-    if (sizeEl) sizeEl.textContent = formatBytes(appPart.size);
-    if (shaEl) {
-      shaEl.textContent = appPart.sha256;
-      shaEl.title = appPart.sha256;
-    }
-    if (copyShaBtn) {
-      copyShaBtn.disabled = false;
-      copyShaBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(appPart.sha256);
-          const old = copyShaBtn.textContent;
-          copyShaBtn.textContent = 'Đã chép';
-          setTimeout(() => {
-            copyShaBtn.textContent = old;
-          }, 1500);
-        } catch {
-          // Bỏ qua.
-        }
-      });
-    }
-    if (tfDownloadBtn) {
-      tfDownloadBtn.href = `./firmware/${appPart.path}`;
-      tfDownloadBtn.download = manifest.tf_filename || 'Metalio-S31-update.bin';
-      tfDownloadBtn.classList.remove('is-disabled');
-      tfDownloadBtn.addEventListener('click', () => window.gtag?.('event', 'download_bin', { firmware_version: manifest.version }));
-      tfDownloadBtn.removeAttribute('aria-disabled');
-    }
-
-    if (Array.isArray(manifest.release_notes)) renderReleaseNotes(manifest.release_notes);
-
-    openBtn.disabled = false;
-  } catch (error) {
-    versionEls.forEach((el) => {
-      el.textContent = 'Chưa tải được manifest';
-    });
-    const notesList = document.getElementById('release-notes-list');
-    if (notesList) {
-      notesList.innerHTML = `<li>Không đọc được <code>firmware/manifest.json</code> (${error.message}). Nếu mở trực tiếp bằng <code>file://</code>, hãy chạy qua máy chủ cục bộ hoặc HTTPS.</li>`;
-    }
-    openBtn.disabled = true;
-  }
-
-  openBtn.addEventListener('click', () => {
-    if (!snapshot) return;
-    window.gtag?.('event', 'open_flasher', { mode: 'upgrade', firmware_version: snapshot.manifest.version });
-    installer.open(snapshot, 'upgrade');
+// Phần tử của riêng một máy nằm trong [data-for]; phần tử dùng chung thì theo máy đang chọn.
+function machineEls(id, selector) {
+  return [...document.querySelectorAll(selector)].filter((el) => {
+    const owner = el.closest('[data-for]')?.dataset.for;
+    return owner ? owner === id : id === currentMachine();
   });
+}
+
+function paintFirmware(id, manifest) {
+  const app = manifest.builds[0].parts.find((part) => part.offset === 0x10000);
+  const text = {
+    '[data-fw-version]': manifest.display_version || manifest.version,
+    '[data-fw-short]': manifest.version,
+    '[data-fw-updated]': formatDateVi(manifest.updated_at),
+    '[data-fw-size]': formatBytes(app.size),
+    '[data-fw-sha256]': app.sha256,
+  };
+  for (const [selector, value] of Object.entries(text)) {
+    machineEls(id, selector).forEach((el) => {
+      el.textContent = value;
+    });
+  }
+  machineEls(id, '[data-fw-copy]').forEach((btn) => {
+    btn.disabled = false;
+    btn.dataset.fwCopy = app.sha256;
+  });
+  machineEls(id, '[data-fw-tf]').forEach((link) => {
+    link.href = `./firmware/${app.path}`;
+    link.download = manifest.tf_filename || MACHINES[id].tf;
+    link.classList.remove('is-disabled');
+    link.removeAttribute('aria-disabled');
+  });
+  machineEls(id, '[data-fw-install]').forEach((btn) => {
+    btn.disabled = false;
+  });
+}
+
+function initFirmwareAndInstaller() {
+  const installers = {
+    metalio: createTsmInstaller(document.getElementById('flash-dialog')),
+    pico: createPicoInstaller(document.getElementById('pico-dialog')),
+  };
+  const snapshots = {};
+  const failures = {};
+  // Sao lưu không cần manifest; chỉ dùng nó để báo tệp trùng khớp với bản trên trang.
+  const backup = createTsmBackup(document.getElementById('backup-dialog'), () => snapshots.metalio?.manifest);
+  document.getElementById('open-backup-btn').addEventListener('click', () => backup.open());
+  const restore = createTsmRestore(document.getElementById('restore-dialog'));
+  document.getElementById('open-restore-btn').addEventListener('click', () => restore.open());
+
+  // Số bản, ngày và ghi chú ở "Có gì mới" đổi theo máy đang chọn.
+  const showNews = () => {
+    const id = currentMachine();
+    document.querySelectorAll('[data-machine-name]').forEach((el) => {
+      el.textContent = MACHINES[id].name;
+    });
+    if (snapshots[id]) {
+      paintFirmware(id, snapshots[id].manifest);
+      renderReleaseNotes(snapshots[id].manifest.release_notes || []);
+    } else if (failures[id]) {
+      const li = document.createElement('li');
+      li.textContent = `Không đọc được thông tin bản cho ${MACHINES[id].name} (${failures[id]}). Bạn tải lại trang nhé.`;
+      document.getElementById('release-notes-list')?.replaceChildren(li);
+    }
+  };
+
+  const load = async (id) => {
+    const url = new URL(MACHINES[id].manifest, window.location.href).href;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw Error(`HTTP ${res.status}`);
+      const manifest = await res.json();
+      if (!manifest.builds?.[0]?.parts?.some((part) => part.offset === 0x10000)) throw Error('thiếu tệp ứng dụng');
+      snapshots[id] = { manifest, manifestURL: url };
+      paintFirmware(id, manifest);
+    } catch (error) {
+      failures[id] = error.message;
+      machineEls(id, '[data-fw-version]').forEach((el) => {
+        el.textContent = 'Chưa tải được thông tin';
+      });
+    }
+    if (id === currentMachine()) showNews();
+  };
+  Object.keys(MACHINES).forEach(load);
+
+  document.addEventListener('machinechange', showNews);
+  document.querySelectorAll('[data-fw-install]').forEach((btn) => {
+    const id = btn.closest('[data-for]').dataset.for;
+    btn.addEventListener('click', () => {
+      if (!snapshots[id]) return;
+      window.gtag?.('event', 'open_flasher', { machine: id, mode: 'upgrade', firmware_version: snapshots[id].manifest.version });
+      installers[id].open(snapshots[id], 'upgrade');
+    });
+  });
+  document.querySelectorAll('[data-fw-tf]').forEach((link) => {
+    const id = link.closest('[data-for]').dataset.for;
+    link.addEventListener('click', () =>
+      window.gtag?.('event', 'download_bin', { machine: id, firmware_version: snapshots[id]?.manifest.version }),
+    );
+  });
+  document.querySelectorAll('[data-fw-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.fwCopy);
+        const old = btn.textContent;
+        btn.textContent = 'Đã chép';
+        setTimeout(() => {
+          btn.textContent = old;
+        }, 1500);
+      } catch {
+        // Bỏ qua.
+      }
+    });
+  });
+}
+
+// Chọn máy: mọi ô chọn trên trang (phần cài đặt, phiếu góp ý) luôn cùng một máy; lần sau mở trang vẫn nhớ.
+function setupMachinePicker() {
+  const inputs = [...document.querySelectorAll('[data-machine-pick]')];
+  const sync = () => {
+    inputs.forEach((input) => {
+      input.checked = input.value === currentMachine();
+    });
+  };
+  const choose = (id) => {
+    if (id === currentMachine()) return;
+    root.dataset.machine = id;
+    try {
+      localStorage.setItem('tsm-machine', id);
+    } catch {
+      // Trình duyệt chặn lưu thì lần sau chọn lại.
+    }
+    sync();
+    // Đổi máy là hiện ngay, không chạy lại hiệu ứng hiện dần của các bước vừa đổi.
+    document.querySelectorAll('[data-for][data-rise]').forEach((el) => {
+      el.classList.add('is-in');
+      el.style.animation = 'none';
+    });
+    document.dispatchEvent(new Event('machinechange'));
+    window.gtag?.('event', 'choose_machine', { machine: id });
+  };
+  inputs.forEach((input) => input.addEventListener('change', () => choose(input.value)));
+  document.querySelectorAll('[data-machine-go]').forEach((el) => {
+    el.addEventListener('click', () => choose(el.dataset.machineGo));
+  });
+  // form.reset() của phiếu góp ý trả ô chọn về mặc định; đặt lại đúng máy đang chọn.
+  document.addEventListener('reset', () => setTimeout(sync));
+  sync();
 }
 
 const openLightbox = setupLightbox();
@@ -431,5 +472,6 @@ releaseIntro();
 setupFeatures(openLightbox);
 setupIndex();
 setupBrowserCapabilityBadge();
+setupMachinePicker();
 initFirmwareAndInstaller();
 initFeedback();

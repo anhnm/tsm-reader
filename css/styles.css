@@ -362,8 +362,31 @@ kbd {
 .stage { margin-bottom: 64px; }
 .stage:last-child { margin-bottom: 0; }
 .stage > p { margin: 0; }
-.stage > * + * { margin-top: 20px; }
+.stage > * + *, .stage > .pkg + .note, .stage > .install-actions + p { margin-top: 20px; }
 .runin { font-family: var(--font-ui); font-weight: 500; }
+.nowrap { white-space: nowrap; }
+
+/* Phần của máy không được chọn thì ẩn; không có JavaScript thì hiện cả hai. */
+.js:not([data-machine="pico"]) [data-for="pico"], .js[data-machine="pico"] [data-for="metalio"] { display: none; }
+
+/* Chọn máy: hai ô có hình máy, ô đang chọn đảo màu như các ô chọn khác. */
+.machines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-width: 0; padding: 0; border: 0; margin-inline: 0; }
+.machines legend { padding: 0; margin-bottom: 16px; font-size: var(--t-lead); }
+.machines > .machine { margin-top: 0; }
+.machine { position: relative; display: flex; cursor: pointer; }
+.machine input { position: absolute; opacity: 0; pointer-events: none; }
+.machine-card { flex: 1; display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); min-width: 0; padding: clamp(16px, 1.7vw, 24px); background: var(--bg); font-family: var(--font-ui); transition: background-color 0.15s ease; }
+.machine:hover .machine-card { background: #f7f7f7; }
+/* Lỗ màn hình của hình máy (37,35 353×631 trong 436×738) hở, nên lót ảnh trang chủ phía sau. */
+.machine-pic { --w: clamp(76px, 7vw, 104px); flex: none; display: block; width: var(--w); height: auto; background: url(../assets/previews/sm/home-three.jpg) 44.6% 32.7% / 81% 85.6% no-repeat; }
+/* PICO cùng tỉ lệ vẽ với Metalio, lỗ màn hình 22,22 353×628 trong 400×701. */
+.machine-pic-pico { width: calc(var(--w) * 0.9174); background-size: 88.25% 89.6%; background-position: 46.8% 30.1%; }
+.machine-text { min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.machine-text strong { font-size: var(--t-lead); font-weight: 500; line-height: 1.2; color: var(--ink); }
+.machine input:checked + .machine-card { background: var(--ink); }
+.machine input:checked + .machine-card .machine-text { color: #cccccc; }
+.machine input:checked + .machine-card strong { color: var(--bg); }
+.machine input:focus-visible + .machine-card { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .capability {
   display: flex;
@@ -416,6 +439,7 @@ kbd {
 .news-col { width: min(560px, 100%); margin-inline: auto; }
 .news-title { margin: 0; font-size: var(--t-head); line-height: 1.12; }
 .news-meta { margin: 20px 0; font-size: var(--t-small); color: var(--muted); }
+.news-meta .text-link { font-size: inherit; }
 .bars { display: flex; flex-direction: column; gap: 6px; }
 .bar { background: var(--surface); }
 .bar summary {
@@ -502,6 +526,8 @@ kbd {
 .fb-topic:hover span { background: #f7f7f7; }
 .fb-topic input:checked + span { background: var(--ink); color: var(--bg); }
 .fb-topic input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fb-machine { align-items: center; }
+.fb-machine legend { float: left; margin-right: 10px; padding: 0; font-size: var(--t-small); }
 .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .fb-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .fb-field input[type="text"], .fb-field input[type="email"], .fb-field textarea {
@@ -758,6 +784,8 @@ dialog::backdrop { background: rgb(17 17 17 / 55%); }
   .install-head { margin-bottom: 40px; }
   .stage { margin-bottom: 56px; }
   .pkg { grid-template-columns: 1fr 1fr; }
+  .machine-card { flex-direction: column; align-items: flex-start; }
+  .machine-pic-pico { margin-top: calc(var(--w) * 0.085); }
 
   .coupon { grid-template-columns: 1fr; margin-inline: calc(12px - var(--m)); }
   .feedback-form { border-left: 0; border-top: 5px dotted var(--bg); }

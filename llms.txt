@@ -1,43 +1,49 @@
 # TSM Reader
 
-> Firmware tiếng Việt miễn phí cho máy đọc sách Metalio E-Ink 4 Plus (ESP32-S31), làm trên nền KiikoRead. Cài lần đầu ngay trên trình duyệt (Chrome/Edge trên máy tính, qua cáp USB); các bản sau tự cập nhật qua Wi-Fi.
+> Firmware tiếng Việt miễn phí cho hai máy đọc sách: Metalio E-Ink 4 Plus (ESP32-S31) và PICO, tức MindReset Read Pico RDP-G01-W (ESP32-S3), làm trên nền KiikoRead. Metalio cài lần đầu ngay trên trình duyệt (Chrome/Edge trên máy tính, qua cáp USB); PICO đang chạy KiikoRead thì cài bằng thẻ nhớ. Các bản sau tự cập nhật qua Wi-Fi.
 
 Trang chính: https://anhnm.github.io/tsm-reader/
+Mở sẵn phần cài cho PICO: https://anhnm.github.io/tsm-reader/?may=pico#cai-dat
 Chuyển truyện tranh sang XTC: https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html
 
 ## Tính năng chính
 - Đọc sách EPUB và TXT; truyện tranh XTC, XTCH (đổi CBZ sang XTC bằng trang Chuyển truyện tranh). PDF, MOBI, AZW3 chưa hỗ trợ (chuyển sang EPUB bằng Calibre).
 - Tìm trong sách (gõ không dấu cũng được), tra từ điển không cần mạng, chú thích mở ngay trên trang.
-- Nghe sách tiếng Việt qua loa trong, khoá màn vẫn nghe tiếp.
+- Nghe sách tiếng Việt qua loa trong, khoá màn vẫn nghe tiếp (chỉ Metalio, PICO không có loa).
 - Ba kiểu trang chủ (Ba bìa, Đơn giản, Tự chọn) và mười kiểu màn khoá, có kiểu ghép từ bìa sách.
 - Giao diện và phông chữ tiếng Việt, có tiếng Anh.
 - Chép sách qua Wi-Fi, tự cập nhật firmware qua mạng.
 - Trò chơi, đồng hồ, hẹn giờ, việc cần làm, thời tiết, âm lịch.
-- Trình cài trên web: kiểm tra SHA-256 trước khi ghi, so MD5 sau khi ghi, có sao lưu và khôi phục 16 MB, có chế độ cài sạch.
+- Trình cài trên web: kiểm tra SHA-256 trước khi ghi, đối chiếu lại sau khi ghi, có chế độ cài sạch; Metalio có thêm sao lưu và khôi phục 16 MB.
+- Mỗi máy một bộ tệp riêng, không dùng lẫn.
 
 ## Hỏi đáp
+### Máy PICO có dùng được không?
+Được. PICO ở đây là MindReset Read Pico, mã RDP-G01-W (ESP32-S3). Giao diện, cách đọc sách, ứng dụng và trò chơi giống trên Metalio. Máy không có loa, micro và đèn nền nên không có nghe sách, ghi âm, chỉnh sáng và tai nghe Bluetooth. Ở phần cài đặt, bạn chọn PICO để lấy đúng tệp.
+
 ### Máy đọc được những định dạng nào?
-Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này anh chị chuyển sang EPUB bằng Calibre trước khi chép vào máy.
+Sách chữ: EPUB và TXT. Truyện tranh: XTC và XTCH dựng sẵn cho màn mực; truyện CBZ, EPUB hay MOBI dạng ảnh thì đổi sang XTC bằng trang Chuyển truyện tranh (https://anhnm.github.io/tsm-reader/chuyen-truyen-tranh.html). PDF, MOBI và AZW3 chưa đọc được; sách dạng này bạn chuyển sang EPUB bằng Calibre trước khi chép vào máy.
 
 ### Cắm cáp rồi mà cửa sổ chọn cổng vẫn trống?
-Cổng USB của Metalio chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. Vẫn không thấy thì thử cáp khác.
+Metalio: cổng USB chỉ bật khoảng một giây sau khi khởi động. Máy đang chạy KiikoRead hoặc TSM Reader: cứ cắm cáp, rồi vào Cài đặt → Khôi phục cổng. Máy còn firmware gốc: rút cáp, giữ nút BOOT, cắm lại, giữ thêm một giây rồi thả. PICO: mở khoá máy rồi cắm cáp là có cổng, máy không có nút BOOT; vẫn không kết nối được thì vào Cài đặt → Hệ thống → Nâng cao → Nạp BOOT, bấm Vào chế độ BOOT. Không thấy cổng nào thì thử cáp khác.
 
 ### Cài đặt có làm mất sách hay ván game không?
-Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì xoá sạch dữ liệu của firmware cũ trong máy (chỉ giữ hệ số VCOM của màn hình), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
+Không. Cập nhật (kể cả qua Wi-Fi) giữ nguyên cài đặt, Wi-Fi và tiến độ đọc. Cài mới toàn phần thì xoá sạch dữ liệu của firmware cũ trong máy (hệ số VCOM của màn hình vẫn giữ), nhưng sách, phông chữ, ảnh và ván game nằm trên thẻ nhớ nên vẫn còn.
 
 ### Trình cài đặt có an toàn cho máy không?
-Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó so mã MD5 rồi mới khởi động lại.
+Trình cài dùng esptool-js, bản chạy trên trình duyệt của công cụ nạp chính hãng Espressif. Trước khi ghi, nó kiểm tra mã SHA-256 của cả bốn tệp, đúng chip, đủ 16 MB Flash và máy không bật Secure Boot hay mã hoá Flash. Ghi xong, nó đối chiếu lại dữ liệu trong máy rồi mới khởi động lại.
 
 ### Có bản sao lưu 16 MB cũ, khôi phục thế nào?
-Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
+Phần này chỉ có cho Metalio. Bấm Khôi phục bản sao lưu 16 MB ở phần cài đặt rồi chọn tệp .bin. Trang kiểm tra tệp trước, đủ 16 MB và firmware bên trong còn nguyên mới cho ghi. Bản sao lưu 5 MB thì cài lại qua thẻ TF: Cài đặt → Cập nhật hệ thống → Cập nhật thẻ TF.
 
 ### Sao không cài được trên điện thoại hay Safari?
-Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy.
+Cài qua cáp cần WebSerial, hiện chỉ Chrome, Edge, Brave và Opera trên máy tính có. Máy đã cài TSM Reader thì không cần máy tính nữa: cập nhật qua Wi-Fi ngay trên máy. PICO đang chạy KiikoRead thì cài bằng thẻ nhớ, không cần cáp.
 
 ### Máy bị treo hoặc lỗi sau khi cài?
-Cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi máy đang chạy: tín hiệu mở cổng làm ESP32-S31 khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm tệp log.
+PICO treo thì giữ nút nguồn 10 giây cho tắt hẳn rồi bật lại. Vẫn lỗi thì cài lại bằng cáp với chế độ cập nhật, dữ liệu vẫn giữ nguyên. Đừng mở Serial Monitor khi Metalio đang chạy: tín hiệu mở cổng làm máy khởi động lại liên tục. Lỗi vẫn còn thì gửi phiếu góp ý bên dưới, kèm tệp log.
 
 ## Liên kết
 - [Trang cài đặt và giới thiệu](https://anhnm.github.io/tsm-reader/)
 - [Giấy phép và nguồn mở](https://anhnm.github.io/tsm-reader/notices.html)
-- [Thông tin bản cập nhật mới nhất (JSON)](https://anhnm.github.io/tsm-reader/firmware/metalio-s31-update.json)
+- [Thông tin bản mới nhất cho Metalio (JSON)](https://anhnm.github.io/tsm-reader/firmware/metalio-s31-update.json)
+- [Thông tin bản mới nhất cho PICO (JSON)](https://anhnm.github.io/tsm-reader/firmware/pico-update.json)

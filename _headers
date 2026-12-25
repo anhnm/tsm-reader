@@ -6,5 +6,8 @@
 /firmware/manifest.json
   Cache-Control: no-store
 
+/firmware/pico-manifest.json
+  Cache-Control: no-store
+
 /firmware/*.bin
   Cache-Control: public, max-age=3600
